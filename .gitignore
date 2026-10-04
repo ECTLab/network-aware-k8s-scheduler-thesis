@@ -1,0 +1,77 @@
+# -------------------------
+# Windows / OS
+# -------------------------
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# -------------------------
+# VS Code / IDE
+# -------------------------
+.vscode/
+.idea/
+
+# -------------------------
+# Secrets / local environment
+# -------------------------
+.env
+.env.*
+*.pem
+*.key
+
+# -------------------------
+# Python
+# -------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# -------------------------
+# Go
+# -------------------------
+*.exe
+*.test
+*.out
+bin/
+
+# -------------------------
+# LaTeX generated files
+# -------------------------
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+
+# -------------------------
+# Temporary files
+# -------------------------
+*.tmp
+*.temp
+*.bak
+~*
+
+# -------------------------
+# Runtime SQLite files
+# -------------------------
+*.db-shm
+*.db-wal
+
+# -------------------------
+# Large/local runtime output
+# -------------------------
+logs/
+tmp/

@@ -1,0 +1,8 @@
+"timestamp_utc","scenario","worker","interface","configured_delay_ms"
+"2026-09-27T08:35:33.5882063Z","bursty","desktop-worker2","eth0","0"
+"2026-09-27T08:36:03.7109829Z","bursty","desktop-worker2","eth0","50"
+"2026-09-27T08:36:13.8142166Z","bursty","desktop-worker2","eth0","0"
+"2026-09-27T08:36:43.9183619Z","bursty","desktop-worker2","eth0","50"
+"2026-09-27T08:36:54.0342393Z","bursty","desktop-worker2","eth0","0"
+"2026-09-27T08:37:24.1491239Z","bursty","desktop-worker2","eth0","50"
+"2026-09-27T08:37:34.2507411Z","bursty","desktop-worker2","eth0","0"

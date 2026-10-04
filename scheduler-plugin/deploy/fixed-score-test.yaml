@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: fixed-score-test
+  namespace: thesis
+
+spec:
+  schedulerName: network-aware-scheduler
+
+  containers:
+    - name: test
+
+      image: thesis-service-b:1.0
+      imagePullPolicy: Never
+
+      resources:
+        requests:
+          cpu: 100m
+          memory: 64Mi
+
+        limits:
+          cpu: 250m
+          memory: 128Mi

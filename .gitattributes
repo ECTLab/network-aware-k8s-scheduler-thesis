@@ -1,0 +1,27 @@
+# Default text handling
+* text=auto
+
+# Go
+*.go text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+
+# Kubernetes / Docker / scripts
+*.yaml text eol=lf
+*.yml text eol=lf
+Dockerfile text eol=lf
+*.sh text eol=lf
+
+# Python
+*.py text eol=lf
+
+# LaTeX / Markdown / data
+*.tex text eol=lf
+*.bib text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+
+# Windows-specific scripts
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
