@@ -64,7 +64,50 @@
     \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}
     \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}
 }
+% برای تعریف الگوریتم پکیچ های ذیل ضروری است
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 
+%------------------------------------------------
+% Breakable algorithm environment
+%------------------------------------------------
+\newenvironment{breakablealgorithm}[1]
+{%
+    \par
+    \medskip
+    \begingroup
+
+    % Use compact, single-spaced pseudocode locally
+    \linespread{1}\selectfont
+    \setlength{\parskip}{0pt}
+
+    \refstepcounter{algorithm}
+
+    \begin{center}
+        \textbf{الگوریتم~\thealgorithm\quad #1}
+    \end{center}
+
+    \hrule
+    \vspace{4pt}
+}
+{%
+    \vspace{4pt}
+    \hrule
+
+    \endgroup
+    \medskip
+    \par
+}
+
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+%برای جداولی که بیشتر از یک صفحه شود این پکیج ها نیاز است
+\usepackage{longtable}
+\usepackage{array}
+
+%\usepackage{caption}
 % فراخوانی بسته زی‌پرشین و تعریف قلم فارسی و انگلیسی
 \usepackage{xepersian}%[extrafootnotefeatures]
 \DefaultMathDigits
