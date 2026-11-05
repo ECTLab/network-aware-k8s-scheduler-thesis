@@ -1,7 +1,7 @@
 {
   "scenario": {
-    "name": "non-network",
-    "description": "Stable network; at 120 s w1-w3 improves slightly (+30 -> +8 ms, so a tiny positive gain of about 2*(10-8) = 4 ms becomes available for the remote C replica); at 180 s service-b gets a 250 ms non-CPU processing delay (slow backend), an SLO violation that no move can fix. The proposed rule must not move (gain < max(delta, rho*E)); a rule acting on any positive improvement moves (RQ5).",
+    "name": "degradation",
+    "description": "Stable start as in 'stable'; 180 s after the load starts, every path between the node of service-b and the nodes of remote service-c replicas degrades to +150 ms. Tests adaptive redeployment (RQ3, RQ4, RQ6).",
     "warmup_s": 150,
     "settle_s": 30,
     "rate": 20,
@@ -30,36 +30,26 @@
     "pulses": [],
     "events": [
       {
-        "at_s": 120,
-        "type": "net",
-        "pairs": [
-          {
-            "a": "worker1",
-            "b": "worker3",
-            "delay_ms": 8
-          }
-        ]
-      },
-      {
         "at_s": 180,
-        "type": "service",
-        "service": "service-b",
-        "sleep_ms": 250
+        "type": "net-between",
+        "from_service": "service-b",
+        "to_service": "service-c",
+        "delay_ms": 150
       }
     ]
   },
-  "scheduler": "netaware-p95",
-  "mode": "proposed",
+  "scheduler": "netaware-marchese",
+  "mode": "marchese",
   "rep": 1,
   "tag": "",
   "rate": 20,
-  "duration_s": 360,
+  "duration_s": 480,
   "loadgen_warmup_s": 30,
-  "t_network": 1793881462.0714295,
-  "t_job": 1793881652.001277,
-  "t_end": 1793882047.1618562,
-  "measure_start_host": 1793881682.001277,
-  "clock_offset_cluster_minus_host_s": -0.007302522659301758,
+  "t_network": 1793882678.8470047,
+  "t_job": 1793882861.7426553,
+  "t_end": 1793883374.9125023,
+  "measure_start_host": 1793882891.7426553,
+  "clock_offset_cluster_minus_host_s": -0.0046253204345703125,
   "nodes": {
     "worker1": {
       "name": "desktop-worker",
@@ -87,7 +77,7 @@
   "scheduler_args": {},
   "w_net": null,
   "controller_env": {
-    "MODE": "proposed",
+    "MODE": "marchese",
     "NAMESPACE": "thesis",
     "COLLECTOR_URL": "http://collector.thesis.svc.cluster.local:8000",
     "NODE_SELECTOR": "thesis-worker=true",
@@ -115,47 +105,42 @@
   },
   "events": [
     {
-      "ts": 1793881621.4924333,
+      "ts": 1793882831.634219,
       "kind": "deployed",
-      "seconds": 9.4,
+      "seconds": 2.8,
       "placement": {
-        "service-a-787b78c6cd-g9qcl": "desktop-worker",
-        "service-b-5d978cf46c-65p5g": "desktop-worker",
-        "service-c-67d7fb4d94-bnvkn": "desktop-worker2",
-        "service-c-67d7fb4d94-kgd76": "desktop-worker"
+        "service-a-5c7765fcc8-lwvbt": "desktop-worker",
+        "service-b-7768774f85-l5psd": "desktop-worker",
+        "service-c-6b75dff5f8-m99b9": "desktop-worker",
+        "service-c-6b75dff5f8-m9ncc": "desktop-worker2"
       }
     },
     {
-      "ts": 1793881772.1363828,
-      "kind": "event-net",
+      "ts": 1793883041.9513907,
+      "kind": "event-net-between",
       "pairs": [
         {
           "a": "worker1",
-          "b": "worker3",
-          "delay_ms": 8
+          "b": "worker2",
+          "delay_ms": 150,
+          "jitter_ms": 0
         }
       ]
-    },
-    {
-      "ts": 1793881832.11788,
-      "kind": "event-service",
-      "service": "service-b",
-      "sleep_ms": 250
     }
   ],
   "loadgen_summary": {
-    "count": 7200,
+    "count": 9600,
     "dropped": 0,
-    "duration_s": 360,
-    "end_unix": 1793882043.468705,
+    "duration_s": 480,
+    "end_unix": 1793883372.2028308,
     "error_rate": 0,
     "errors": 0,
-    "mean_ms": 17.095709305555562,
-    "p50_ms": 16.849,
-    "p95_ms": 27.902,
-    "p99_ms": 29.485,
+    "mean_ms": 35.59135989583321,
+    "p50_ms": 35.686,
+    "p95_ms": 67.103,
+    "p99_ms": 305.772,
     "rate": 20,
-    "start_unix": 1793881683.504336,
+    "start_unix": 1793882892.2690725,
     "url": "http://service-a:5000/work"
   }
 }

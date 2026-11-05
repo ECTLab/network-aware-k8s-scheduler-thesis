@@ -20,7 +20,7 @@ spec:
     metadata:
       labels: {app: service-a, app.kubernetes.io/part-of: thesis-app}
     spec:
-      schedulerName: netaware-p95
+      schedulerName: netaware-marchese
       nodeSelector: {thesis-node: worker1}
       terminationGracePeriodSeconds: 20
       containers:
@@ -62,7 +62,7 @@ spec:
     metadata:
       labels: {app: service-b, app.kubernetes.io/part-of: thesis-app}
     spec:
-      schedulerName: netaware-p95
+      schedulerName: netaware-marchese
       nodeSelector: {}
       terminationGracePeriodSeconds: 20
       containers:
@@ -103,7 +103,7 @@ spec:
     metadata:
       labels: {app: service-c, app.kubernetes.io/part-of: thesis-app}
     spec:
-      schedulerName: netaware-p95
+      schedulerName: netaware-marchese
       nodeSelector: {}
       terminationGracePeriodSeconds: 20
       # Replicas of C on different nodes (high availability). This keeps the

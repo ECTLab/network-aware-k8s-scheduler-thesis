@@ -133,10 +133,29 @@ class App:
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
+    def _read_body(self):
+        # The API-server service proxy (kubectl create --raw) forwards request
+        # bodies with chunked transfer encoding and no Content-Length.
+        if "chunked" in (self.headers.get("Transfer-Encoding") or "").lower():
+            chunks = []
+            while True:
+                line = self.rfile.readline(65537)
+                if not line:
+                    break
+                size = int(line.split(b";", 1)[0].strip() or b"0", 16)
+                if size == 0:
+                    while self.rfile.readline(65537) not in (b"\r\n", b"\n", b""):
+                        pass  # optional trailers
+                    break
+                chunks.append(self.rfile.read(size))
+                self.rfile.readline()  # CRLF after the chunk data
+            return b"".join(chunks)
+        length = int(self.headers.get("Content-Length") or 0)
+        return self.rfile.read(length) if length else b""
+
     def _handle(self, method):
         parts = urlsplit(self.path)
-        length = int(self.headers.get("Content-Length") or 0)
-        request.body = self.rfile.read(length) if length else b""
+        request.body = self._read_body()
         request.args = Args({k: v[0] for k, v in parse_qs(parts.query).items()})
         try:
             result = app.dispatch(method, unquote(parts.path))
