@@ -1,376 +1,157 @@
-import os
-import re
+"""Latency agent: monitoring layer of the proposed method.
+
+Runs on every worker node (DaemonSet, hostNetwork). For every other worker
+node it measures the RTT with ICMP ping every SAMPLE_INTERVAL seconds in a
+dedicated thread, so that the sampling period does not depend on the number
+of targets. Samples are sent in batches to the collector.
+
+With SAMPLE_INTERVAL = 0.5 s a 120 s window holds about 240 samples per
+directed path, as required for a stable P95 estimate (Chapter 3,
+"freshness and sufficiency of evidence").
+
+Environment
+  NODE_NAME               this node (downward API, required)
+  SAMPLE_INTERVAL         seconds between probes of one target (default 0.5)
+  PING_TIMEOUT            ping timeout in seconds (default 1)
+  FLUSH_INTERVAL          seconds between batches sent to the collector (default 1)
+  TARGET_REFRESH_SECONDS  node discovery period (default 30)
+  NODE_LABEL_SELECTOR     nodes to probe (default thesis-worker=true)
+  COLLECTOR_URL           collector base URL
+"""
+
 import json
-import time
+import os
+import queue
+import re
 import ssl
 import subprocess
-import urllib.request
+import threading
+import time
 import urllib.parse
-from datetime import datetime, timezone
-
-
-# --------------------------------------------------
-# Basic configuration
-# --------------------------------------------------
+import urllib.request
 
 NODE_NAME = os.environ["NODE_NAME"]
+SAMPLE_INTERVAL = float(os.getenv("SAMPLE_INTERVAL", "0.5"))
+PING_TIMEOUT = int(float(os.getenv("PING_TIMEOUT", "1")))
+FLUSH_INTERVAL = float(os.getenv("FLUSH_INTERVAL", "1"))
+TARGET_REFRESH_SECONDS = float(os.getenv("TARGET_REFRESH_SECONDS", "30"))
+NODE_LABEL_SELECTOR = os.getenv("NODE_LABEL_SELECTOR", "thesis-worker=true")
+COLLECTOR_URL = os.getenv("COLLECTOR_URL", "http://collector.thesis.svc.cluster.local:8000").rstrip("/")
 
-SAMPLE_INTERVAL = float(
-    os.getenv("SAMPLE_INTERVAL", "2")
-)
+API = (f"https://{os.environ['KUBERNETES_SERVICE_HOST']}:"
+       f"{os.environ.get('KUBERNETES_SERVICE_PORT_HTTPS', '443')}")
+SA = "/var/run/secrets/kubernetes.io/serviceaccount"
 
-TARGET_REFRESH_SECONDS = float(
-    os.getenv("TARGET_REFRESH_SECONDS", "30")
-)
+samples = queue.Queue(maxsize=100000)
+TIME_RE = re.compile(r"time[=<]([\d.]+)\s*ms")
 
-COLLECTOR_URL = os.getenv(
-    "COLLECTOR_URL",
-    "http://latency-collector:8000/measurements"
-)
-
-
-# --------------------------------------------------
-# Kubernetes API configuration
-# --------------------------------------------------
-
-KUBERNETES_API_HOST = os.environ[
-    "KUBERNETES_SERVICE_HOST"
-]
-
-KUBERNETES_API_PORT = os.environ.get(
-    "KUBERNETES_SERVICE_PORT_HTTPS",
-    "443"
-)
-
-SERVICE_ACCOUNT_PATH = (
-    "/var/run/secrets/kubernetes.io/serviceaccount"
-)
-
-TOKEN_PATH = (
-    f"{SERVICE_ACCOUNT_PATH}/token"
-)
-
-CA_PATH = (
-    f"{SERVICE_ACCOUNT_PATH}/ca.crt"
-)
-
-
-# --------------------------------------------------
-# Discover current Worker IP addresses
-# --------------------------------------------------
 
 def discover_targets():
-
-    with open(
-        TOKEN_PATH,
-        "r",
-        encoding="utf-8"
-    ) as file:
-
-        token = file.read().strip()
-
-    query = urllib.parse.urlencode({
-        "labelSelector": "thesis-worker=true"
-    })
-
-    url = (
-        f"https://{KUBERNETES_API_HOST}:"
-        f"{KUBERNETES_API_PORT}"
-        f"/api/v1/nodes?"
-        f"{query}"
-    )
-
-    request = urllib.request.Request(
-        url,
-        headers={
-            "Authorization":
-                f"Bearer {token}"
-        }
-    )
-
-    ssl_context = (
-        ssl.create_default_context(
-            cafile=CA_PATH
-        )
-    )
-
-    with urllib.request.urlopen(
-        request,
-        context=ssl_context,
-        timeout=5
-    ) as response:
-
-        data = json.load(response)
-
+    """Return {node_name: internal_ip} of the other worker nodes."""
+    with open(f"{SA}/token", encoding="utf-8") as f:
+        token = f.read().strip()
+    query = urllib.parse.urlencode({"labelSelector": NODE_LABEL_SELECTOR})
+    req = urllib.request.Request(f"{API}/api/v1/nodes?{query}",
+                                 headers={"Authorization": f"Bearer {token}"})
+    ctx = ssl.create_default_context(cafile=f"{SA}/ca.crt")
+    with urllib.request.urlopen(req, context=ctx, timeout=5) as resp:
+        data = json.load(resp)
     targets = {}
-
     for node in data["items"]:
-
-        node_name = (
-            node["metadata"]["name"]
-        )
-
-        # Do not ping the current node itself
-        if node_name == NODE_NAME:
+        name = node["metadata"]["name"]
+        if name == NODE_NAME:
             continue
-
-        internal_ip = None
-
-        for address in (
-            node["status"]["addresses"]
-        ):
-
-            if (
-                address["type"]
-                == "InternalIP"
-            ):
-
-                internal_ip = (
-                    address["address"]
-                )
-
+        for addr in node["status"]["addresses"]:
+            if addr["type"] == "InternalIP":
+                targets[name] = addr["address"]
                 break
-
-        if internal_ip is not None:
-
-            targets[node_name] = (
-                internal_ip
-            )
-
     return targets
 
 
-# --------------------------------------------------
-# Measure RTT using ping
-# --------------------------------------------------
-
-def measure_rtt(ip_address):
-
-    command = [
-        "ping",
-        "-c",
-        "1",
-        "-W",
-        "1",
-        ip_address
-    ]
-
-    result = subprocess.run(
-        command,
-        capture_output=True,
-        text=True
-    )
-
-    if result.returncode != 0:
-        return None
-
-    summary_match = re.search(
-        r"(?:rtt|round-trip).*=\s*"
-        r"([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)",
-        result.stdout
-    )
-
-    if summary_match:
-
-        return float(
-            summary_match.group(2)
-        )
-
-    time_match = re.search(
-        r"time[=<]([\d.]+)\s*ms",
-        result.stdout
-    )
-
-    if time_match:
-
-        return float(
-            time_match.group(1)
-        )
-
-    return None
-
-
-# --------------------------------------------------
-# Send measurement to Collector
-# --------------------------------------------------
-
-def send_to_collector(record):
-
-    payload = json.dumps(
-        record
-    ).encode("utf-8")
-
-    request = urllib.request.Request(
-        COLLECTOR_URL,
-        data=payload,
-        headers={
-            "Content-Type":
-                "application/json"
-        },
-        method="POST"
-    )
-
+def ping(ip):
+    """One ICMP echo; RTT in ms or None."""
     try:
-
-        with urllib.request.urlopen(
-            request,
-            timeout=2
-        ) as response:
-
-            return (
-                response.status == 201
-            )
-
-    except Exception as error:
-
-        print(
-            f"Collector error: {error}",
-            flush=True
-        )
-
-        return False
+        res = subprocess.run(["ping", "-n", "-c", "1", "-W", str(PING_TIMEOUT), ip],
+                             capture_output=True, text=True, timeout=PING_TIMEOUT + 2)
+    except subprocess.TimeoutExpired:
+        return None
+    if res.returncode != 0:
+        return None
+    m = TIME_RE.search(res.stdout)
+    return float(m.group(1)) if m else None
 
 
-# --------------------------------------------------
-# Main program
-# --------------------------------------------------
+class Prober(threading.Thread):
+    """Probes one destination at a fixed period."""
 
-print(
-    f"Latency Agent started on "
-    f"node: {NODE_NAME}",
-    flush=True
-)
+    def __init__(self, dst, ip):
+        super().__init__(daemon=True)
+        self.dst, self.ip = dst, ip
+        self.stop_event = threading.Event()
 
-print(
-    f"Sampling interval: "
-    f"{SAMPLE_INTERVAL} seconds",
-    flush=True
-)
+    def run(self):
+        next_t = time.monotonic()
+        while not self.stop_event.is_set():
+            ts = time.time()
+            value = ping(self.ip)
+            record = {"ts": ts, "src": NODE_NAME, "dst": self.dst, "dst_ip": self.ip,
+                      "rtt_ms": round(value, 3) if value is not None else None,
+                      "status": "ok" if value is not None else "failed"}
+            try:
+                samples.put_nowait(record)
+            except queue.Full:
+                pass
+            next_t += SAMPLE_INTERVAL
+            delay = next_t - time.monotonic()
+            if delay < 0:  # fell behind (e.g. timeouts): resynchronise
+                next_t = time.monotonic()
+                delay = 0
+            self.stop_event.wait(delay)
 
-print(
-    f"Target refresh interval: "
-    f"{TARGET_REFRESH_SECONDS} seconds",
-    flush=True
-)
 
-
-targets = {}
-
-last_target_refresh = 0
-
-
-while True:
-
-    current_time = (
-        time.monotonic()
-    )
-
-    # Refresh Node IP addresses periodically
-    if (
-        not targets
-        or
-        current_time
-        - last_target_refresh
-        >= TARGET_REFRESH_SECONDS
-    ):
-
+def sender():
+    while True:
+        time.sleep(FLUSH_INTERVAL)
+        batch = []
+        while len(batch) < 5000:
+            try:
+                batch.append(samples.get_nowait())
+            except queue.Empty:
+                break
+        if not batch:
+            continue
+        body = json.dumps({"records": batch}).encode()
+        req = urllib.request.Request(f"{COLLECTOR_URL}/rtt", data=body, method="POST",
+                                     headers={"Content-Type": "application/json"})
         try:
+            with urllib.request.urlopen(req, timeout=3):
+                pass
+        except Exception as exc:  # noqa: BLE001 - keep probing even if the collector is down
+            print(f"collector error: {exc} (dropped {len(batch)} samples)", flush=True)
 
-            new_targets = (
-                discover_targets()
-            )
 
-            if new_targets:
+def main():
+    print(f"latency agent on {NODE_NAME}: interval={SAMPLE_INTERVAL}s timeout={PING_TIMEOUT}s "
+          f"collector={COLLECTOR_URL}", flush=True)
+    threading.Thread(target=sender, daemon=True).start()
+    probers = {}
+    while True:
+        try:
+            targets = discover_targets()
+        except Exception as exc:  # noqa: BLE001
+            print(f"target discovery error: {exc}", flush=True)
+            targets = None
+        if targets is not None:
+            for dst in list(probers):
+                if dst not in targets or probers[dst].ip != targets[dst]:
+                    probers.pop(dst).stop_event.set()
+            for dst, ip in targets.items():
+                if dst not in probers:
+                    probers[dst] = Prober(dst, ip)
+                    probers[dst].start()
+                    print(f"probing {dst} ({ip})", flush=True)
+        time.sleep(TARGET_REFRESH_SECONDS)
 
-                targets = new_targets
 
-                print(
-                    f"Discovered targets: "
-                    f"{targets}",
-                    flush=True
-                )
-
-            last_target_refresh = (
-                current_time
-            )
-
-        except Exception as error:
-
-            print(
-                f"Target discovery error: "
-                f"{error}",
-                flush=True
-            )
-
-    # Measure RTT to every other Worker
-    for (
-        destination_node,
-        destination_ip
-    ) in targets.items():
-
-        rtt = measure_rtt(
-            destination_ip
-        )
-
-        timestamp = (
-            datetime.now(
-                timezone.utc
-            ).isoformat()
-        )
-
-        if rtt is not None:
-
-            record = {
-                "timestamp":
-                    timestamp,
-
-                "source_node":
-                    NODE_NAME,
-
-                "destination_node":
-                    destination_node,
-
-                "destination_ip":
-                    destination_ip,
-
-                "rtt_ms":
-                    round(rtt, 3),
-
-                "status":
-                    "ok"
-            }
-
-        else:
-
-            record = {
-                "timestamp":
-                    timestamp,
-
-                "source_node":
-                    NODE_NAME,
-
-                "destination_node":
-                    destination_node,
-
-                "destination_ip":
-                    destination_ip,
-
-                "rtt_ms":
-                    None,
-
-                "status":
-                    "failed"
-            }
-
-        print(
-            json.dumps(record),
-            flush=True
-        )
-
-        send_to_collector(
-            record
-        )
-
-    time.sleep(
-        SAMPLE_INTERVAL
-    )
+if __name__ == "__main__":
+    main()

@@ -11,6 +11,7 @@
 \usepackage{setspace}
 \usepackage{titletoc}
 \usepackage{tocloft}
+\usepackage{float}
 %با فعال کردن بسته زیر فوت‌نوت‌ها در هر صفحه ریست می‌شوند. حالت پیش‌فرض آن ریست شدن در هر فصل می‌باشد.
 %\usepackage[perpage]{footmisc}
 \usepackage{enumitem}
@@ -49,6 +50,9 @@
 \usepackage{makeidx,multicol}
 \setlength{\columnsep}{1.5cm}
 
+% رنگ لینک فهرست مطالب را خاموش میکند
+\hypersetup{hidelinks}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{verbatim}
 \makeindex
@@ -67,6 +71,12 @@
 % برای تعریف الگوریتم پکیچ های ذیل ضروری است
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\algrenewcommand\textproc[1]{\textnormal{#1}}
+% این تنظیمات جلوی تنها افتادن جدول‌ها و شکل‌های کوچک وسط صفحه را در کل پایان‌نامه می‌گیرد.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
 
 %------------------------------------------------
 % Breakable algorithm environment
@@ -106,7 +116,10 @@
 %برای جداولی که بیشتر از یک صفحه شود این پکیج ها نیاز است
 \usepackage{longtable}
 \usepackage{array}
+\usepackage{amssymb}
 
+\usepackage{booktabs}
+\usepackage{colortbl}
 %\usepackage{caption}
 % فراخوانی بسته زی‌پرشین و تعریف قلم فارسی و انگلیسی
 \usepackage{xepersian}%[extrafootnotefeatures]
@@ -115,6 +128,7 @@
 %حتماً از تک لایو 2014 استفاده کنید.
 \settextfont[Scale=1.2]{B Nazanin}
 \setlatintextfont{Times New Roman}
+\newcommand{\fnum}[1]{{\renewcommand*{\DigitsDotDashInterCharToks}{}#1}}
 \providecommand\UseMathForPositioningText{}
 
 \renewcommand{\labelitemi}{$\bullet$}

@@ -55,6 +55,7 @@ bin/
 *.nav
 *.snm
 *.vrb
+*.idx
 
 # -------------------------
 # Temporary files
@@ -75,3 +76,13 @@ bin/
 # -------------------------
 logs/
 tmp/
+
+# -------------------------
+# Experiment artefacts: keep scheduler/controller logs of each run
+# -------------------------
+!results/**/*.log
+
+# -------------------------
+# Published papers (copyrighted, kept locally only)
+# -------------------------
+docs/paper/

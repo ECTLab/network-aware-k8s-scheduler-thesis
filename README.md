@@ -1,4 +1,4 @@
-# Network-Aware Kubernetes Scheduler Thesis
+# Network-Aware Kubernetes Scheduling and Redeployment (Master's Thesis)
 
 ## عنوان پایان‌نامه
 
@@ -6,238 +6,182 @@
 
 ## Overview
 
-This repository contains the implementation, experimental environment,
-datasets, documentation, and evaluation artifacts developed for a master's
-thesis on dependency-aware and network-aware microservice scheduling in
-Kubernetes.
-
-The research investigates how network conditions and microservice
-dependencies can be incorporated into the Kubernetes scheduling process
-with the objective of improving application response time.
-
-The work is inspired by the **Diktyo** network-aware scheduling framework
-and extends the investigation toward a thesis-specific scheduling method
-and experimental environment.
-
-## Current Progress
-
-- Kubernetes experimental cluster completed
-- Experimental microservice application completed
-- Distributed RTT monitoring completed
-- Latency Collector completed
-- Controlled network scenario generation completed
-- RTT datasets collected for Stable, Gradual, Periodic, and Bursty scenarios
-- Short-term latency prediction pilot completed
-- FixedScore Scheduling Framework prototype completed
-- Current-RTT NetworkScore baseline completed
-- Controlled scheduling validation completed
-- Mathematical system model completed
-- Network-aware scheduling cost and scoring formulation completed
-- Formal Chapter 4 LaTeX documentation completed
-- University LaTeX thesis template integrated
-- Final proposed scheduling method under development
-- Final comparative evaluation pending
-
-## Research Stages
-
-The experimental work is organized into three main scheduling stages:
-
-### 1. Default Kubernetes Scheduler
-
-The default Kubernetes scheduler is used as the primary non-network-aware
-reference method.
-
-### 2. Current-RTT Network-Aware Baseline
-
-A dependency-aware scheduling plugin has been implemented using the latest
-measured inter-node Round-Trip Time (RTT).
-
-For a candidate node, the scheduler evaluates the communication cost
-between the candidate and the nodes hosting the dependent microservices.
-
-This implementation is considered a **baseline** and not the final research
-contribution.
-
-### 3. Proposed Method
-
-The final thesis method will extend the current network-aware baseline by
-incorporating additional information about network behavior.
-
-The final method will be evaluated against:
-
-- Default Kubernetes Scheduler
-- Diktyo-based reference method
-- Current-RTT Network-Aware Baseline
-- Proposed thesis method
-
-The primary evaluation metric will be the end-to-end response time of the
-experimental microservice application.
-
-## Main Components
-
-- `microservices/` — experimental microservice application
-- `latency-agent/` — distributed RTT measurement agents
-- `latency-collector/` — RTT collection and storage service
-- `scheduler-plugin/` — custom Kubernetes Scheduling Framework plugins
-- `scenarios/` — controlled network scenarios
-- `datasets/` — experimental RTT datasets
-- `predictor/` — short-term latency prediction experiments
-- `kubernetes/` — Kubernetes deployment and configuration files
-- `docs/` — thesis documentation and progress reports
-- `docs/latex/` — LaTeX source of the thesis report
-
-## Current Scheduler Architecture
-
-The current scheduler baseline is implemented as a custom Kubernetes
-Scheduling Framework plugin.
-
-The plugin uses the `PreScore` and `Score` extension points.
-
-The scheduling workflow is:
-
-1. Kubernetes standard filters determine the feasible nodes.
-2. The plugin extracts the dependencies of the new Pod.
-3. The locations of the dependent microservice replicas are identified.
-4. The latest inter-node RTT measurements are obtained from the Latency Collector.
-5. A network communication cost is calculated for each feasible node.
-6. The costs are normalized into Kubernetes scheduling scores.
-7. Kubernetes selects the highest-scoring node for Pod placement.
-
-The current network cost for Pod `p` on candidate node `n_i` is represented as:
-
-`C(p, n_i, t)`
-
-and the normalized network score as:
-
-`S(p, n_i, t)`.
-
-The formal mathematical model and scheduling formulation are documented
-in Chapter 4 of the thesis report.
-
-## Experimental Environment
-
-The experimental environment currently consists of:
-
-- Kubernetes `v1.36.1`
-- kind-based Kubernetes cluster
-- 1 control-plane node
-- 3 worker nodes
-- Docker Desktop
-- Go-based custom scheduler plugin
-- Python-based latency monitoring and microservices
-- SQLite-based latency storage
-
-The experimental application contains three communicating microservices:
-
-- Service A
-- Service B
-- Service C
-
-Service A communicates with Services B and C, allowing the impact of
-microservice placement and inter-node network latency on application
-response time to be measured.
-
-## Network Monitoring
-
-Each worker node runs a latency measurement agent.
-
-The agents periodically measure RTT between worker nodes and send the
-results to the Latency Collector.
-
-The collected measurements are used to construct the current network
-latency state used by the scheduler.
-
-Controlled network behavior is generated using Linux `netem`.
-
-The main experimental scenarios are:
-
-- Stable
-- Gradual
-- Periodic
-- Bursty
-
-## Prediction Pilot
-
-A preliminary short-term RTT prediction study was performed using:
-
-- Last Value
-- Simple Moving Average (SMA)
-- Exponentially Weighted Moving Average (EWMA)
-- Holt's method
-
-At the tested short prediction horizon, the Last Value persistence
-baseline achieved the best overall prediction performance.
-
-These experiments are treated as a preliminary study and are not considered
-the final scheduling contribution of the thesis.
-
-## Documentation
-
-The formal thesis report is maintained in LaTeX using the official
-Amirkabir University thesis template.
-
-Current documentation includes:
-
-- system architecture
-- mathematical system model
-- microservice dependency model
-- network latency model
-- network cost function
-- node scoring function
-- scheduling objective
-- mapping of the mathematical model to the Kubernetes Scheduling Framework
-
-The current report source is available under:
-
-`docs/latex/`
-
-When a reviewed PDF version is generated, the latest report should be
-published at:
-
-`docs/thesis-report.pdf`
-
-## Research Baseline
-
-The main reference paper for this research is:
-
-**Diktyo: Network-Aware Scheduling in Container-Based Clouds**
-
-Diktyo is used as the principal research baseline because it incorporates
-microservice dependencies and network information into the Kubernetes
-scheduling process.
-
-The thesis does not claim that the current RTT-based scheduler is a full
-implementation of Diktyo. A separate Diktyo-based reference configuration
-will be required for the final comparative evaluation.
-
-## Evaluation Plan
-
-The final evaluation is planned to compare:
-
-1. Default Kubernetes Scheduler
-2. Diktyo-based network-aware scheduling
-3. Current-RTT dependency-aware baseline
-4. Proposed thesis scheduler
-
-Evaluation will be performed under the same workload, cluster topology,
-resource configuration, and controlled network scenarios.
-
-The main metrics will include:
-
-- end-to-end application response time
-- median response time
-- P95 response time
-- P99 response time
-- network communication cost
-- selected worker node
-- scheduling overhead
-
-## Repository Status
-
-This repository represents an active research project.
-
-The infrastructure, monitoring system, experimental workloads, and
-Current-RTT scheduling baseline are implemented and operational.
-
-The final proposed scheduling method and final comparative experiments are
-still under development.
+This repository contains the implementation and experimental environment of
+the method proposed in Chapter 3 of the thesis. Both decision layers use one
+shared cost: **the network delay (ms) that placing a Pod on a node adds to a
+request chain**, computed from the **P95 of the replica-weighted mixture** of
+measured RTT samples, weighted by calls per request and normalised by the
+chain's SLO budget.
+
+| Layer (Chapter 3) | Component | Directory |
+|---|---|---|
+| Network monitoring | latency agent (DaemonSet, ICMP every 0.5 s per path) | `latency-agent/` |
+| Collection and validation | collector (sliding windows, freshness, app telemetry, SQLite export) | `collector/` |
+| Network cost | shared Go package (`D_e`, `N_c`, `J_c`, `J`, scores) | `netaware/pkg/netcost/` |
+| Initial placement (Algorithm 1) | `NetworkAware` Scheduling Framework plugin | `netaware/pkg/plugin/` |
+| Adaptive redeployment (Algorithm 2) | redeployment controller (make-before-break) | `netaware/pkg/rescheduler/` |
+
+## Repository layout
+
+```
+netaware/          Go module: cost model, scheduler plugin, redeployment controller
+  cmd/scheduler/     kube-scheduler + NetworkAware plugin
+  cmd/rescheduler/   controller (modes: observe | proposed | marchese)
+  pkg/appgraph/      chains, edges, SLOs (read from a ConfigMap)
+  pkg/netcost/       Eqs. replica-share ... proposed-network-score (pure, unit-tested)
+  pkg/plugin/        PreFilter / Filter / PreScore / Score
+  pkg/rescheduler/   conditions (a)-(c), kappa, locks, bans, post-check, MBB execution
+  pkg/telemetry/     collector client
+  pkg/cluster/       Kubernetes helpers, operation record
+collector/         collector service (Python standard library)
+latency-agent/     RTT agent (Python)
+microservices/     Go module: generic microservice + open-loop load generator
+deploy/            Kubernetes manifests (+ app/ templates)
+experiments/       netem.py, scenarios/, run_experiment.py, analyze.py
+scripts/           build-images.ps1, setup-cluster.ps1
+datasets/          pilot RTT datasets (Stable, Gradual, Periodic, Bursty)
+results/           experiment outputs (results/<scenario>/<method>/rep<k>/)
+docs/              thesis (LaTeX), presentations, progress log
+```
+
+## Thesis → code map
+
+| Chapter 3 element | Code |
+|---|---|
+| `π_j(q)` replica share (Eq. replica-share) | `netcost.Placement.Shares` |
+| `m_e = r_e / λ_c` (Eq. calls-per-request) | `netcost.BuildPodModel` |
+| `Valid_ij` freshness and N_min (Eq. freshness-condition) | `netcost.Snapshot.Valid` |
+| `D_e` mixture P95 (Eqs. outgoing/incoming-mixture-p95) | `netcost.EdgeDelay`, `netcost.MixtureQuantile` |
+| `N_c`, `J_c`, `J` (Eqs. chain-network-cost, slo-normalized-cost, dependency-aware-general-cost) | `netcost.ChainCost`, `PodModel.Evaluate` |
+| `S_net` min-max score with floor `J_ref` (Eq. proposed-network-score) | `netcost.Scores` |
+| Dependency order with `T_wait` (PreFilter) | `plugin.PreFilter` + `activator` |
+| Pin of the new replica of a move (Filter) | `plugin.PreFilter`/`Filter`, `cluster.PinnedTarget` |
+| Baselines: last value, window mean | scheduler profiles `netaware-last`, `netaware-mean` |
+| `E_c`, `ΔN_c`, conditions (a) (b) (c) | `rescheduler.SelectMove` |
+| Persistence counter `κ_c`, `K` | `rescheduler.State.UpdateKappa` |
+| Make-before-break with `pod-deletion-cost` | `Controller.makeBeforeBreak` |
+| Chain lock `T_cd`, window reset, post-check `η`, ban `T_ban` | `Controller.proposedStep`, `runPostChecks` |
+| Marchese–Tomarchio baseline: cost `Σ k_j·mean RTT·(r_e+1)/S_c`, eviction of the Pod with the largest positive improvement, at most one per review, `minReplicas`=2, delete first | `netcost.MarcheseCost`, profile `netaware-marchese`, `rescheduler.SelectMarchese`, `Controller.evict` |
+| Predicted chain cost vs measured `R_95` (RQ4) | `netcost.ChainTotal`, `review` events |
+
+The numerical example of Chapter 3 is reproduced by unit tests
+(`netaware/pkg/netcost/netcost_test.go`: N = 120.5 / 100 / 61 ms, scores
+0 / 34 / 100; `netaware/pkg/rescheduler/decide_test.go`: ΔN = 51 ms,
+required gain = max(5, 0.3·130) = 39 ms).
+
+## Methods compared
+
+| Method | Scheduler (`schedulerName`) | Controller `MODE` |
+|---|---|---|
+| Default Kubernetes scheduler | `default-scheduler` | `observe` |
+| Last-value baseline | `netaware-last` | `observe` |
+| Window-mean baseline | `netaware-mean` | `observe` |
+| Proposed, initial placement only | `netaware-p95` | `observe` |
+| Marchese–Tomarchio redeployment | `netaware-marchese` | `marchese` |
+| Proposed, placement + redeployment | `netaware-p95` | `proposed` |
+
+All NetworkAware profiles run in one kube-scheduler instance next to the
+default scoring plugins (weight `w_net` = 5). `netaware-p95`, `-mean` and
+`-last` differ only in the edge-delay estimator; `netaware-marchese` uses
+the communication cost of Marchese and Tomarchio (ICSOC 2024): mean
+latency to every replica of the dependent services weighted by
+`(r_e + 1)/S_c`, with plain min-max normalisation.
+
+## Running the experiments
+
+Prerequisites: Docker Desktop with its kind-based Kubernetes cluster
+(1 control-plane + 3 workers), `kubectl`, Go ≥ 1.26, Python 3 with
+`pandas`, `numpy`, `matplotlib` (only for `analyze.py`).
+
+```powershell
+# 1. build the images (Go is cross-compiled on the host)
+powershell -ExecutionPolicy Bypass -File scripts\build-images.ps1
+
+# 2. label workers, remove pilot objects, deploy collector/agents/scheduler/controller
+powershell -ExecutionPolicy Bypass -File scripts\setup-cluster.ps1
+
+# 3. check per-path shaping (htb + netem + u32 per destination)
+python experiments\netem.py setup
+python experiments\netem.py show
+
+# 4. run a scenario for several methods and repetitions
+python experiments\run_experiment.py --scenario experiments\scenarios\tail-heavy.json --preset placement --reps 3
+
+# 5. analyse
+python experiments\analyze.py results\tail-heavy
+```
+
+### Experiment matrix (research questions of Chapter 1)
+
+| RQ | Scenario | Command |
+|---|---|---|
+| RQ2 initial placement | `stable`, `tail-heavy` | `--preset placement` |
+| RQ3 redeployment | `degradation` | `--preset redeploy` |
+| RQ4 model vs measured R95 | all (controller `review` events) | `analyze.py` → `rq4_correlation.csv` |
+| RQ5 non-network violations | `non-network`, `non-network-cpu` | `--preset redeploy` |
+| RQ6 sensitivity | `degradation` | e.g. `--methods netaware-p95:proposed --set RHO=0.5 --tag rho0.5`; `--set K=1`; `--set DELTA_MS=10`; `--set COOLDOWN_SECONDS=300`; `--scheduler-arg windowSeconds=60 --set WINDOW_SECONDS=60 --tag tw60`; `--w-net 2` |
+
+Each repetition stores: per-request latencies (`requests.csv`), collector
+exports (`collector-rtt.csv`, `collector-requests.csv`, `collector-edges.csv`,
+`collector-events.csv`), placements over time, scheduler and controller
+logs, the rendered manifest and `run.json` (all parameters and timings).
+
+## Default parameters
+
+| Symbol | Meaning | Default | Where |
+|---|---|---|---|
+| sampling period | RTT probe period per path | 0.5 s | `deploy/latency-agent.yaml` |
+| `T_W` | latency window | 120 s | scheduler args, `WINDOW_SECONDS` |
+| `T_fresh` | max age of the last sample | 10 s | `freshSeconds`, `FRESH_SECONDS` |
+| `N_min` | min samples per window | 100 | `minSamples`, `MIN_SAMPLES` |
+| `J_ref` | score scale floor | 0.05 | `jRef` |
+| `w_net` | plugin weight | 5 | `weight` |
+| `T_wait` | max wait for predecessors | 60 s | `waitTimeoutSeconds` |
+| `Δ_rev` | review period | 15 s | `REVIEW_SECONDS` |
+| `T_R`, `N^R_min` | response window, min samples | 60 s, 200 | `RESPONSE_WINDOW_SECONDS`, `MIN_RESPONSE_SAMPLES` |
+| `δ`, `ρ`, `β` | gain floor, share of violation, other-chain slack | 5 ms, 0.3, 0.5 | `DELTA_MS`, `RHO`, `BETA` |
+| `K` | consecutive confirmations | 2 | `K` |
+| `T_cd` | chain lock (≥ max(T_R,T_W)+T_ready) | 150 s | `COOLDOWN_SECONDS` |
+| `T_ready^max`, `T_ban`, `η` | ready timeout, ban, post-check ratio | 90 s, 600 s, 0.5 | `READY_TIMEOUT_SECONDS`, `BAN_SECONDS`, `ETA` |
+| `S_95` | SLO of chain `abc` | 200 ms | `deploy/appgraph.yaml` |
+
+## Tests
+
+```bash
+cd netaware && go test ./...        # cost model, decisions, resource fit, manifests, scheduler config
+cd microservices && go vet ./...
+```
+
+`netaware/pkg/cluster/manifests_test.go` decodes every manifest strictly
+with the Kubernetes scheme, and `netaware/pkg/plugin/config_test.go` decodes
+the deployed `KubeSchedulerConfiguration` with the scheduler's own scheme.
+
+## Experimental application
+
+Chain `abc`: `service-a → service-b` (1 call) and `service-b → service-c`
+(2 calls), SLO 200 ms. One image (`thesis-microservice`) configured by
+environment variables. Callers resolve the headless Service `<name>-hl`
+and pick a ready replica per request (keep-alive), so traffic follows the
+replica shares `π_j`. `service-c` has 2 replicas with a required
+anti-affinity. The entry service reports end-to-end durations (R95, λ),
+every service reports calls per edge (r_e). Faults for RQ5 (`sleep_ms`,
+`work_ms`) are stored in the collector and polled by the services, so a
+replacement Pod inherits them.
+
+## Notes
+
+* Images are built locally and need no Docker Hub or PyPI access: Go
+  images are `FROM scratch` (static binaries), the collector uses only the
+  Python standard library, the agent installs `iputils-ping` with apt on
+  the local `python:3.12-slim`. Docker Desktop's kind nodes pull local
+  images through its registry mirror (`registry-mirror:1273`), so the
+  manifests use `imagePullPolicy: Always`: a rebuilt image with the same
+  tag is picked up when a Pod restarts.
+* The scenario delays are added to RTTs between worker pairs with `tc`
+  inside the kind node containers (`docker exec <node> tc ...`); shaping
+  matches both node IPs and Pod CIDRs, because kindnet routes Pod traffic
+  without encapsulation.
+* The collector, scheduler, controller and load generator run on the
+  control-plane node, outside the worker paths under study.
+* Make-before-break pinning requires that the moved Deployment uses a
+  NetworkAware profile.

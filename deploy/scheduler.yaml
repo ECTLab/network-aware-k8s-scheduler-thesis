@@ -1,0 +1,200 @@
+# NetworkAware scheduler (Algorithm 1). One kube-scheduler instance with
+# three profiles that differ ONLY in the edge-delay estimator:
+#   netaware-p95   proposed method (P95 of the replica-weighted mixture)
+#   netaware-mean  window-mean baseline
+#   netaware-last  last-value baseline
+# plus the placement of the Marchese-Tomarchio redeployment baseline:
+#   netaware-marchese  their communication cost (mean latency x (r_e+1)/S_c,
+#                      summed over the replicas of the dependent Pods)
+# The default scoring plugins stay enabled; NetworkAware is added with
+# weight w_net (multiPoint enables PreFilter, Filter, PreScore and Score).
+# The reference method "default Kubernetes scheduler" is default-scheduler.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: netaware-scheduler
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: netaware-scheduler-as-kube-scheduler
+subjects:
+  - {kind: ServiceAccount, name: netaware-scheduler, namespace: kube-system}
+roleRef: {kind: ClusterRole, name: "system:kube-scheduler", apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: netaware-scheduler-as-volume-scheduler
+subjects:
+  - {kind: ServiceAccount, name: netaware-scheduler, namespace: kube-system}
+roleRef: {kind: ClusterRole, name: "system:volume-scheduler", apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: netaware-scheduler-auth-reader
+  namespace: kube-system
+subjects:
+  - {kind: ServiceAccount, name: netaware-scheduler, namespace: kube-system}
+roleRef: {kind: Role, name: extension-apiserver-authentication-reader, apiGroup: rbac.authorization.k8s.io}
+---
+# The plugin reads the app graph and the active move from ConfigMaps.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: netaware-scheduler-configmaps
+  namespace: thesis
+rules:
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: netaware-scheduler-configmaps
+  namespace: thesis
+subjects:
+  - {kind: ServiceAccount, name: netaware-scheduler, namespace: kube-system}
+roleRef: {kind: Role, name: netaware-scheduler-configmaps, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: netaware-scheduler-config
+  namespace: kube-system
+data:
+  scheduler-config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    leaderElection:
+      leaderElect: false
+    percentageOfNodesToScore: 100
+    profiles:
+      - schedulerName: netaware-p95
+        plugins:
+          multiPoint:
+            enabled:
+              - name: NetworkAware
+                weight: 5            # w_net
+        pluginConfig:
+          - name: NetworkAware
+            args:
+              estimator: p95
+              percentile: 0.95
+              collectorURL: http://collector.thesis.svc.cluster.local:8000
+              namespace: thesis
+              appGraphConfigMap: netaware-appgraph
+              operationConfigMap: netaware-operation
+              windowSeconds: 120     # T_W
+              freshSeconds: 10       # T_fresh
+              minSamples: 100        # N_min
+              jRef: 0.05             # J_ref
+              waitTimeoutSeconds: 60 # T_wait
+              enableOrdering: true
+              rateWindowSeconds: 60
+      - schedulerName: netaware-mean
+        plugins:
+          multiPoint:
+            enabled:
+              - name: NetworkAware
+                weight: 5
+        pluginConfig:
+          - name: NetworkAware
+            args:
+              estimator: mean
+              percentile: 0.95
+              collectorURL: http://collector.thesis.svc.cluster.local:8000
+              namespace: thesis
+              appGraphConfigMap: netaware-appgraph
+              operationConfigMap: netaware-operation
+              windowSeconds: 120
+              freshSeconds: 10
+              minSamples: 100
+              jRef: 0.05
+              waitTimeoutSeconds: 60
+              enableOrdering: true
+              rateWindowSeconds: 60
+      - schedulerName: netaware-last
+        plugins:
+          multiPoint:
+            enabled:
+              - name: NetworkAware
+                weight: 5
+        pluginConfig:
+          - name: NetworkAware
+            args:
+              estimator: last
+              percentile: 0.95
+              collectorURL: http://collector.thesis.svc.cluster.local:8000
+              namespace: thesis
+              appGraphConfigMap: netaware-appgraph
+              operationConfigMap: netaware-operation
+              windowSeconds: 120
+              freshSeconds: 10
+              minSamples: 100
+              jRef: 0.05
+              waitTimeoutSeconds: 60
+              enableOrdering: true
+              rateWindowSeconds: 60
+      - schedulerName: netaware-marchese
+        plugins:
+          multiPoint:
+            enabled:
+              - name: NetworkAware
+                weight: 5
+        pluginConfig:
+          - name: NetworkAware
+            args:
+              estimator: marchese    # Marchese-Tomarchio cost: mean latency x (r_e+1)/S_c, summed over peer replicas
+              percentile: 0.95
+              collectorURL: http://collector.thesis.svc.cluster.local:8000
+              namespace: thesis
+              appGraphConfigMap: netaware-appgraph
+              operationConfigMap: netaware-operation
+              windowSeconds: 120
+              freshSeconds: 10
+              minSamples: 100
+              jRef: 0                # plain min-max normalisation of -cost (no floor)
+              waitTimeoutSeconds: 60
+              enableOrdering: true
+              rateWindowSeconds: 60
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netaware-scheduler
+  namespace: kube-system
+  labels: {app: netaware-scheduler}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: netaware-scheduler}
+  template:
+    metadata:
+      labels: {app: netaware-scheduler}
+    spec:
+      serviceAccountName: netaware-scheduler
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: scheduler
+          image: thesis-netaware:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          command: [/usr/local/bin/netaware-scheduler]
+          args:
+            - --config=/etc/netaware/scheduler-config.yaml
+            - --v=2
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: config, mountPath: /etc/netaware, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: netaware-scheduler-config}

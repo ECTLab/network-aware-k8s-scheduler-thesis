@@ -1,0 +1,49 @@
+{
+  "name": "non-network-cpu",
+  "description": "Variant of non-network with a CPU-bound violation: at 180 s service-b busy time becomes WORK_MS. Calibrate work_ms so that R95 exceeds the SLO while the error rate stays near zero (20 req/s x 20 ms = 0.4 CPU against a 0.5 CPU limit).",
+  "warmup_s": 150,
+  "settle_s": 30,
+  "rate": 20,
+  "loadgen_warmup_s": 30,
+  "duration_s": 900,
+  "pin": {
+    "service-a": "worker1"
+  },
+  "network": [
+    {
+      "a": "worker1",
+      "b": "worker2",
+      "delay_ms": 10
+    },
+    {
+      "a": "worker1",
+      "b": "worker3",
+      "delay_ms": 30
+    },
+    {
+      "a": "worker2",
+      "b": "worker3",
+      "delay_ms": 20
+    }
+  ],
+  "pulses": [],
+  "events": [
+    {
+      "at_s": 120,
+      "type": "net",
+      "pairs": [
+        {
+          "a": "worker1",
+          "b": "worker3",
+          "delay_ms": 8
+        }
+      ]
+    },
+    {
+      "at_s": 180,
+      "type": "service",
+      "service": "service-b",
+      "work_ms": 20
+    }
+  ]
+}

@@ -14,21 +14,22 @@
 \input{commands}
 
 % تنظیم عمق فهرست مطالب
-\setcounter{tocdepth}{1}
+\setcounter{tocdepth}{2}
 
 % شماره‌گذاری subsectionها در متن
 \setcounter{secnumdepth}{2}
+\setlength{\headheight}{16pt}
 
 \begin{document}
 \baselineskip=.75cm
 \linespread{1.75}
 \input{fa_title}
 % تاییدیه دفاع
-%\input{taid}
+\input{taid}
 % نیایش خود را در فایل زیر بنویسید.
-%\input{Chant}
+\input{Chant}
 % سپاسگزاری را در فایل زیر بنویسید.
-%\input{acknowledgement}
+\input{acknowledgement}
 % دستور زیر برای شماره گذاری صفحات قبل از فصل اول با حروف ابجد است.
 \pagenumbering{alph}
 %-----------------------------------------------------------------------------
@@ -49,12 +50,72 @@
 \include{chapter5}
 
 %--------------------------------------------------------------------------appendix( مراجع و پیوست ها)
-\chapterfont{\vspace*{-2em}\centering\LARGE}%
+%\chapterfont{\vspace*{-2em}\centering\LARGE}%
 
-\appendix
-\bibliographystyle{plain-fa}
-\bibliography{references}
+%\appendix
+%\bibliographystyle{plain-fa}
+%\bibliography{references}
 %\include{appendix1}
+
+%------------------------------------------------------
+% Bibliography - IEEE Style
+%------------------------------------------------------
+
+\clearpage
+
+\begingroup
+
+% تنظیم عنوان کتاب‌نامه در بالای صفحه
+\makeatletter
+
+\def\@makeschapterhead#1{%
+    \vspace*{0pt}%
+    {%
+        \parindent\z@
+        \centering
+        \normalfont
+        \LARGE
+        #1\par\nobreak
+    }%
+    \vskip 12pt%
+}
+
+\makeatother
+
+% جهت نمایش منابع انگلیسی
+\setLTRbibitems
+
+% تنظیم اندازه قلم و فاصله مراجع
+\makeatletter
+
+\bidi@AtBeginEnvironment{thebibliography}{%
+    \normalfont
+    \normalsize
+    \raggedright
+    \setlength{\itemsep}{4pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\parskip}{0pt}%
+}
+
+\makeatother
+
+% قالب استاندارد IEEE
+\bibliographystyle{IEEEtran}
+
+% فراخوانی فایل منابع
+\bibliography{references}
+
+\clearpage
+
+\endgroup
+
+%----------------------------------------------------------
+% Appendices
+%----------------------------------------------------------
+\appendix
+% در صورت نیاز به پیوست:
+% \include{appendix1}
+
 %--------------------------------------------------------------------------dictionary(واژه نامه ها)
 %اگر مایل به داشتن صفحه واژه‌نامه نیستید، خط زیر را غیر فعال کنید.
 \parindent=0pt
@@ -65,6 +126,6 @@
 \pagestyle{style7}
 \printindex
 \pagestyle{style7}
-%\include{en-abstract}
-%\input{en_title}
+\include{en-abstract}
+\input{en_title}
 \end{document}

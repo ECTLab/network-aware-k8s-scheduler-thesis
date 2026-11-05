@@ -1,4 +1,0 @@
-method,parameter,mae_ms,rmse_ms,test_samples
-Last Value,-,0.211627,0.423287,300
-SMA,window=10,0.162651,0.316678,300
-EWMA,alpha=0.1,0.153905,0.310787,300

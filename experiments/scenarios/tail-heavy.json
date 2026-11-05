@@ -1,0 +1,21 @@
+{
+  "name": "tail-heavy",
+  "description": "w1-w2 has a low mean but a heavy tail (+2 ms, bursts of +60 ms for 3 s every 20 s = 15% of the time); w1-w3 and w2-w3 are a constant +15 ms. Mean and last value prefer w2 for the remote replica of C, the P95 prefers w3 (RQ2).",
+  "warmup_s": 150,
+  "settle_s": 30,
+  "rate": 20,
+  "loadgen_warmup_s": 30,
+  "duration_s": 600,
+  "pin": {"service-a": "worker1"},
+  "network": [
+    {"a": "worker1", "b": "worker2", "delay_ms": 2},
+    {"a": "worker1", "b": "worker3", "delay_ms": 15},
+    {"a": "worker2", "b": "worker3", "delay_ms": 15}
+  ],
+  "pulses": [
+    {"period_s": 20, "on_s": 3,
+     "on": [{"a": "worker1", "b": "worker2", "delay_ms": 60}],
+     "off": [{"a": "worker1", "b": "worker2", "delay_ms": 2}]}
+  ],
+  "events": []
+}

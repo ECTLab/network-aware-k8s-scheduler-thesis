@@ -1,0 +1,27 @@
+# Application graph read by the scheduler plugin and the controller
+# (chains C, edges E_c with documented m_e, SLOs S_95,c). It plays the role
+# of Diktyo's AppGroup without a CRD. Chain "abc" matches the numerical
+# example of Chapter 3: A -> B (m = 1), B -> C (m = 2), S_95 = 200 ms.
+# When rate telemetry is valid, m_e = r_e / lambda_c replaces callsPerRequest.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: netaware-appgraph
+  namespace: thesis
+data:
+  appgraph.json: |
+    {
+      "serviceLabel": "app",
+      "ingressNode": "",
+      "chains": [
+        {
+          "name": "abc",
+          "slo95Ms": 200,
+          "entry": "service-a",
+          "edges": [
+            {"from": "service-a", "to": "service-b", "callsPerRequest": 1},
+            {"from": "service-b", "to": "service-c", "callsPerRequest": 2}
+          ]
+        }
+      ]
+    }

@@ -1,0 +1,61 @@
+# Latency agents: monitoring layer. One per worker node (label
+# thesis-worker=true), probing every other worker every SAMPLE_INTERVAL s.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: latency-agent
+  namespace: thesis
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: thesis-latency-agent
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: thesis-latency-agent
+subjects:
+  - {kind: ServiceAccount, name: latency-agent, namespace: thesis}
+roleRef:
+  {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: thesis-latency-agent}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: latency-agent
+  namespace: thesis
+spec:
+  selector:
+    matchLabels: {app: latency-agent}
+  template:
+    metadata:
+      labels: {app: latency-agent}
+    spec:
+      serviceAccountName: latency-agent
+      nodeSelector: {thesis-worker: "true"}
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: latency-agent
+          image: thesis-latency-agent:2.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          env:
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+            - {name: SAMPLE_INTERVAL, value: "0.5"}
+            - {name: PING_TIMEOUT, value: "1"}
+            - {name: FLUSH_INTERVAL, value: "1"}
+            - {name: TARGET_REFRESH_SECONDS, value: "30"}
+            - {name: NODE_LABEL_SELECTOR, value: "thesis-worker=true"}
+            - {name: COLLECTOR_URL, value: "http://collector.thesis.svc.cluster.local:8000"}
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 300m, memory: 128Mi}
+          securityContext:
+            capabilities:
+              add: [NET_RAW]

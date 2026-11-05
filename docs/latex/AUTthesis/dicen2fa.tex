@@ -1,15 +1,274 @@
 %%%%%%
-\chapter*{ واژه‌نامه‌ی انگلیسی به فارسی}
-\pagestyle{style9}
-\lhead{\thepage}\rhead{واژه‌نامه‌ی انگلیسی به فارسی}
-\addcontentsline{toc}{chapter}{واژه‌نامه‌ی انگلیسی به فارسی}
+%\chapter*{ واژه‌نامه‌ی انگلیسی به فارسی}
+%\pagestyle{style9}
+%\lhead{\thepage}\rhead{واژه‌نامه‌ی انگلیسی به فارسی}
+%\addcontentsline{toc}{chapter}{واژه‌نامه‌ی انگلیسی به فارسی}
 
-\LTRmulticolcolumns
-\begin{multicols}{2}
-{\hfill\bf  \lr{A}}
+%\LTRmulticolcolumns
+%\begin{multicols}{2}
+%{\hfill\bf  \lr{A}}
 %%\vspace*{1.5mm}
 
 % TODO:
 % واژه‌نامه فارسی به انگلیسی در نسخه نهایی تکمیل خواهد شد.
 
+%\end{multicols}
+
+%فایل جدید تولید شده واژه نامه 
+
+% !TeX encoding = UTF-8
+% واژه‌نامه انگلیسی به فارسی: اصطلاحات فنی سه فصل موجود پایان‌نامه
+% برای استفاده با قالب فعلی AUTthesis و بسته xepersian
+%\chapter*{واژه‌نامه‌ی انگلیسی به فارسی}
+%\pagestyle{style9}
+%\lhead{\thepage}\rhead{واژه‌نامه‌ی انگلیسی به فارسی}
+%\addcontentsline{toc}{chapter}{واژه‌نامه‌ی انگلیسی به فارسی}
+
+%------------------------------------------------------
+% English to Persian Glossary
+%------------------------------------------------------
+
+\clearpage
+
+\pagestyle{style9}
+\thispagestyle{style9}
+
+\lhead{\thepage}
+\rhead{واژه‌نامه‌ی انگلیسی به فارسی}
+
+\phantomsection
+
+\addcontentsline{toc}{chapter}
+{واژه‌نامه‌ی انگلیسی به فارسی}
+
+\markboth
+{واژه‌نامه‌ی انگلیسی به فارسی}
+{واژه‌نامه‌ی انگلیسی به فارسی}
+
+% عنوان واژه‌نامه در بالای صفحه
+\begin{center}
+    {\LARGE واژه‌نامه‌ی انگلیسی به فارسی\par}
+\end{center}
+
+\vspace{0.25cm}
+
+
+
+% هر مدخل: عبارت انگلیسی و معادل فارسی، بدون جدول و خطوط کادر
+\newcommand{\EnFaGlossaryEntry}[2]{%
+  \par\noindent
+  \parbox[t]{0.60\linewidth}{\raggedleft\lr{#1}}%
+  \hfill
+  \parbox[t]{0.38\linewidth}{\raggedleft #2}%
+  \par\vspace{0.07ex}%
+}
+
+\begingroup
+\small
+\setlength{\columnsep}{0.85cm}
+\LTRmulticolcolumns
+\begin{multicols}{2}
+
+\par\smallskip\noindent{\bfseries\lr{A}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Actor--Critic}{روش بازیگر منتقد}
+\EnFaGlossaryEntry{Adaptive Scheduling}{زمان‌بندی تطبیقی}
+\EnFaGlossaryEntry{Affinity}{وابستگی مکانی}
+\EnFaGlossaryEntry{All-Reduce}{تجمیع و تبادل مستقیم داده‌ها}
+\EnFaGlossaryEntry{Ant Colony Optimization (ACO)}{بهینه‌سازی کلونی مورچگان}
+\EnFaGlossaryEntry{Apache Spark}{چارچوب پردازش توزیع‌شده اسپارک}
+\EnFaGlossaryEntry{AppGroup}{گروه برنامه و وابستگی‌ها}
+\EnFaGlossaryEntry{Application Programming Interface (API)}{رابط برنامه‌نویسی کاربردی}
+\EnFaGlossaryEntry{Application Response Time}{زمان پاسخ‌گویی برنامه}
+\EnFaGlossaryEntry{ARM64}{معماری ۶۴بیتی آرم}
+\EnFaGlossaryEntry{Autoscaling}{مقیاس‌دهی خودکار}
+
+\par\smallskip\noindent{\bfseries\lr{B}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Bandwidth}{پهنای باند}
+\EnFaGlossaryEntry{Bind}{اتصال پاد به گره منتخب}
+\EnFaGlossaryEntry{Binding Cycle}{چرخه اتصال}
+\EnFaGlossaryEntry{Bookinfo}{برنامه بوک‌اینفو}
+
+\par\smallskip\noindent{\bfseries\lr{C}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{cgroups}{گروه‌های کنترلی}
+\EnFaGlossaryEntry{Cloud Computing}{رایانش ابری}
+\EnFaGlossaryEntry{Cluster Gateway}{دروازه خوشه}
+\EnFaGlossaryEntry{Cold Start}{شروع سرد}
+\EnFaGlossaryEntry{ConfigMap}{نقشه پیکربندی}
+\EnFaGlossaryEntry{Container}{کانتینر یا ظرف اجرایی}
+\EnFaGlossaryEntry{Container Image}{تصویر کانتینر}
+\EnFaGlossaryEntry{Container Runtime Interface (CRI)}{رابط محیط اجرای کانتینر}
+\EnFaGlossaryEntry{Containerization}{کانتینرسازی}
+\EnFaGlossaryEntry{Control Groups}{گروه‌های کنترلی}
+\EnFaGlossaryEntry{Control Plane}{صفحه کنترل}
+\EnFaGlossaryEntry{CPU}{واحد پردازش مرکزی}
+\EnFaGlossaryEntry{CRI-O}{محیط اجرای کانتینر}
+\EnFaGlossaryEntry{CronJob}{کار دوره‌ای}
+
+\par\smallskip\noindent{\bfseries\lr{D}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{DaemonSet}{مجموعه‌عامل}
+\EnFaGlossaryEntry{Data Locality}{محلی‌بودن داده}
+\EnFaGlossaryEntry{Deep Reinforcement Learning}{یادگیری تقویتی عمیق}
+\EnFaGlossaryEntry{Deployment}{استقرار}
+\EnFaGlossaryEntry{Descheduler}{مؤلفه زمان‌بندی‌زدا}
+\EnFaGlossaryEntry{Diktyo}{چارچوب دیکتیو}
+\EnFaGlossaryEntry{Docker}{داکر}
+\EnFaGlossaryEntry{Dominant Resource Fairness (DRF)}{تخصیص عادلانه منبع غالب}
+\EnFaGlossaryEntry{DoNotSchedule}{زمان‌بندی ممنوع}
+
+\par\smallskip\noindent{\bfseries\lr{E}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{EndpointSlice}{برش نقاط پایانی}
+\EnFaGlossaryEntry{Envoy}{پیشکار شبکه انووی}
+\EnFaGlossaryEntry{Eviction}{حذف کنترل‌شده پاد}
+\EnFaGlossaryEntry{Eviction API}{رابط حذف کنترل‌شده}
+\EnFaGlossaryEntry{Experience Replay}{بازپخش تجربه}
+\EnFaGlossaryEntry{Extended Resources}{منابع توسعه‌یافته}
+\EnFaGlossaryEntry{Extension Point}{نقطه توسعه}
+
+\par\smallskip\noindent{\bfseries\lr{F}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Filter}{مرحله پالایش گره‌ها}
+\EnFaGlossaryEntry{Filtering}{پالایش}
+\EnFaGlossaryEntry{Fitness Function}{تابع برازندگی}
+
+\par\smallskip\noindent{\bfseries\lr{G}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Genetic Algorithm}{الگوریتم ژنتیک}
+\EnFaGlossaryEntry{GPU}{واحد پردازش گرافیکی}
+
+\par\smallskip\noindent{\bfseries\lr{H}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Half-life}{نیمه‌عمر}
+\EnFaGlossaryEntry{Harmony}{چارچوب هارمونی}
+\EnFaGlossaryEntry{Horizontal Pod Autoscaler (HPA)}{مقیاس‌دهنده افقی پاد}
+
+\par\smallskip\noindent{\bfseries\lr{I}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Integer Linear Programming (ILP)}{برنامه‌ریزی خطی عدد صحیح}
+\EnFaGlossaryEntry{Istio}{شبکه خدمات ایستیو}
+
+\par\smallskip\noindent{\bfseries\lr{K}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Kinitos}{چارچوب کینیتوز}
+\EnFaGlossaryEntry{kube-apiserver}{کارساز رابط برنامه‌نویسی کوبرنتیز}
+\EnFaGlossaryEntry{kube-controller-manager}{مدیر کنترل‌کننده‌های کوبرنتیز}
+\EnFaGlossaryEntry{kube-proxy}{پیشکار شبکه گره در کوبرنتیز}
+\EnFaGlossaryEntry{kube-scheduler}{زمان‌بند کوبرنتیز}
+\EnFaGlossaryEntry{kubectl}{ابزار خط فرمان کوبرنتیز}
+\EnFaGlossaryEntry{kubelet}{عامل مدیریت پاد روی گره}
+\EnFaGlossaryEntry{Kubernetes}{کوبرنتیز؛ بستر ارکستراسیون کانتینرها}
+
+\par\smallskip\noindent{\bfseries\lr{L}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Latency}{تأخیر}
+\EnFaGlossaryEntry{LEAD}{چارچوب لید}
+\EnFaGlossaryEntry{Linux Namespaces}{فضاهای نام لینوکس}
+\EnFaGlossaryEntry{Live Container Migration}{مهاجرت زنده کانتینر}
+\EnFaGlossaryEntry{Load Balancer}{متعادل‌ساز بار}
+
+\par\smallskip\noindent{\bfseries\lr{M}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Machine Learning Pipeline}{خط لوله یادگیری ماشین}
+\EnFaGlossaryEntry{MaxNetworkCost}{بیشینه هزینه مجاز شبکه}
+\EnFaGlossaryEntry{Microservice}{ریزخدمت}
+\EnFaGlossaryEntry{Microservices Architecture}{معماری ریزخدمات}
+\EnFaGlossaryEntry{MinBandwidth}{کمینه پهنای باند موردنیاز}
+\EnFaGlossaryEntry{Mixed-Integer Linear Programming (MILP)}{برنامه‌ریزی خطی عدد صحیح مختلط}
+\EnFaGlossaryEntry{Morpheus}{چارچوب مورفیوس}
+\EnFaGlossaryEntry{MQTT}{پروتکل پیام‌رسانی سبک}
+\EnFaGlossaryEntry{Multi-Head Attention}{سازوکار توجه چندسری}
+
+\par\smallskip\noindent{\bfseries\lr{N}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{NetFlow}{اطلاعات جریان‌های شبکه}
+\EnFaGlossaryEntry{NetMARKS}{چارچوب نت‌مارکس}
+\EnFaGlossaryEntry{Netperf}{ابزار سنجش شبکه}
+\EnFaGlossaryEntry{Network-Aware Scheduling}{زمان‌بندی آگاه از شبکه}
+\EnFaGlossaryEntry{NetworkMinCost}{امتیازدهی هزینه شبکه}
+\EnFaGlossaryEntry{NetworkOverhead}{ارزیابی سربار شبکه}
+\EnFaGlossaryEntry{NetworkTopology}{توپولوژی شبکه}
+\EnFaGlossaryEntry{Node Affinity}{وابستگی به گره}
+\EnFaGlossaryEntry{NodeNetworkCostFit}{پالایش هزینه شبکه}
+\EnFaGlossaryEntry{NodeProfile}{نمایه گره}
+\EnFaGlossaryEntry{nodeSelector}{انتخابگر گره}
+\EnFaGlossaryEntry{NormalizeScore}{مرحله نرمال‌سازی امتیازها}
+\EnFaGlossaryEntry{NSGA-II}{الگوریتم ژنتیک چندهدفه}
+
+\par\smallskip\noindent{\bfseries\lr{O}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Online Boutique}{برنامه فروشگاه برخط}
+
+\par\smallskip\noindent{\bfseries\lr{P}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{P95}{صدک ۹۵}
+\EnFaGlossaryEntry{Parallel Greedy Algorithm (PGA)}{الگوریتم حریصانه موازی}
+\EnFaGlossaryEntry{Parameter Server}{سرور پارامتر}
+\EnFaGlossaryEntry{Pod}{پاد}
+\EnFaGlossaryEntry{Pod Affinity}{وابستگی مکانی میان پادها}
+\EnFaGlossaryEntry{Pod Anti-Affinity}{ناهم‌مکانی میان پادها}
+\EnFaGlossaryEntry{Pod Disruption Budget (PDB)}{بودجه اختلال مجاز پادها}
+\EnFaGlossaryEntry{PostBind}{مرحله پس از اتصال}
+\EnFaGlossaryEntry{PostFilter}{مرحله پس از پالایش}
+\EnFaGlossaryEntry{PreBind}{مرحله پیش از اتصال}
+\EnFaGlossaryEntry{Predictor}{پیش‌بینی‌گر}
+\EnFaGlossaryEntry{Preemption}{پیش‌دستی در زمان‌بندی}
+\EnFaGlossaryEntry{PreEnqueue}{مرحله پیش از ورود به صف}
+\EnFaGlossaryEntry{PreferNoSchedule}{ترجیح جلوگیری از زمان‌بندی}
+\EnFaGlossaryEntry{PreFilter}{مرحله پیش‌پالایش}
+\EnFaGlossaryEntry{PreScore}{مرحله پیش‌امتیازدهی}
+\EnFaGlossaryEntry{Prometheus}{سامانه گردآوری و پایش معیارها}
+\EnFaGlossaryEntry{PyTorch}{چارچوب یادگیری ماشین پای‌تورچ}
+
+\par\smallskip\noindent{\bfseries\lr{Q}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Quality of Service (QoS)}{کیفیت خدمت}
+\EnFaGlossaryEntry{QueueSort}{افزونه مرتب‌سازی صف}
+
+\par\smallskip\noindent{\bfseries\lr{R}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Racks}{رک‌های تجهیزات}
+\EnFaGlossaryEntry{Random Forest}{جنگل تصادفی}
+\EnFaGlossaryEntry{Redeployment}{بازاستقرار}
+\EnFaGlossaryEntry{Redis Cluster}{خوشه پایگاه داده ردیس}
+\EnFaGlossaryEntry{Replica}{نمونه اجرایی خدمت}
+\EnFaGlossaryEntry{ReplicaSet}{مجموعه‌نسخه‌ساز}
+\EnFaGlossaryEntry{Request Chain}{زنجیره درخواست}
+\EnFaGlossaryEntry{Rescheduling}{زمان‌بندی مجدد}
+\EnFaGlossaryEntry{Reserve}{مرحله رزرو منابع}
+\EnFaGlossaryEntry{Response Time}{زمان پاسخ‌گویی}
+\EnFaGlossaryEntry{Reward Prediction Model}{مدل پیش‌بینی پاداش}
+\EnFaGlossaryEntry{Round-Trip Time (RTT)}{زمان رفت‌وبرگشت شبکه}
+
+\par\smallskip\noindent{\bfseries\lr{S}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{ScheduleAnyway}{زمان‌بندی با ترجیح توزیع}
+\EnFaGlossaryEntry{Scheduler Extender}{گسترش‌دهنده زمان‌بند}
+\EnFaGlossaryEntry{Scheduling Cycle}{چرخه زمان‌بندی}
+\EnFaGlossaryEntry{Scheduling Framework}{چارچوب زمان‌بندی}
+\EnFaGlossaryEntry{Score}{مرحله امتیازدهی گره‌ها}
+\EnFaGlossaryEntry{Sentinel Replica}{نمونه نگهبان}
+\EnFaGlossaryEntry{Service}{خدمت در کوبرنتیز}
+\EnFaGlossaryEntry{Service Mesh}{شبکه خدمات}
+\EnFaGlossaryEntry{Service-Level Objective (SLO)}{هدف سطح خدمت}
+\EnFaGlossaryEntry{Simulated Annealing (SA)}{تبرید شبیه‌سازی‌شده}
+\EnFaGlossaryEntry{Sliding Window}{پنجره لغزان}
+\EnFaGlossaryEntry{Social Network}{برنامه شبکه اجتماعی}
+\EnFaGlossaryEntry{Stateful}{دارای حالت}
+\EnFaGlossaryEntry{Stateless}{بدون حالت}
+
+\par\smallskip\noindent{\bfseries\lr{T}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Taints and Tolerations}{نشان‌گذاری و تحمل گره}
+\EnFaGlossaryEntry{tc}{ابزار کنترل ترافیک لینوکس}
+\EnFaGlossaryEntry{TopologicalSort}{افزونه مرتب‌سازی توپولوژیکی}
+\EnFaGlossaryEntry{Topology Spread Constraints}{محدودیت‌های توزیع توپولوژیکی}
+\EnFaGlossaryEntry{TPC-H}{مجموعه محک پرس‌وجوهای تحلیلی}
+\EnFaGlossaryEntry{TraDE}{چارچوب ترید}
+\EnFaGlossaryEntry{Transformer}{معماری شبکه عصبی ترنسفورمر}
+
+\par\smallskip\noindent{\bfseries\lr{U}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Unreserve}{مرحله آزادسازی رزرو منابع}
+
+\par\smallskip\noindent{\bfseries\lr{V}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Virtual Machine (VM)}{ماشین مجازی}
+
+\par\smallskip\noindent{\bfseries\lr{W}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{WaitOnPermit}{انتظار در مرحله صدور مجوز}
+\EnFaGlossaryEntry{Workload Colocation}{هم‌مکانی بارهای کاری}
+
+\par\smallskip\noindent{\bfseries\lr{X}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{XGBoost}{روش تقویت گرادیانی درختی}
+
+\par\smallskip\noindent{\bfseries\lr{Y}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{YAML}{قالب متنی تعریف پیکربندی}
+
+\par\smallskip\noindent{\bfseries\lr{Z}}\par\vspace{0.6ex}
+\EnFaGlossaryEntry{Zeus}{سامانه زئوس}
+
 \end{multicols}
+\endgroup

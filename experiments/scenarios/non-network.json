@@ -1,0 +1,49 @@
+{
+  "name": "non-network",
+  "description": "Stable network; at 120 s w1-w3 improves slightly (+30 -> +8 ms, so a tiny positive gain of about 2*(10-8) = 4 ms becomes available for the remote C replica); at 180 s service-b gets a 250 ms non-CPU processing delay (slow backend), an SLO violation that no move can fix. The proposed rule must not move (gain < max(delta, rho*E)); a rule acting on any positive improvement moves (RQ5).",
+  "warmup_s": 150,
+  "settle_s": 30,
+  "rate": 20,
+  "loadgen_warmup_s": 30,
+  "duration_s": 900,
+  "pin": {
+    "service-a": "worker1"
+  },
+  "network": [
+    {
+      "a": "worker1",
+      "b": "worker2",
+      "delay_ms": 10
+    },
+    {
+      "a": "worker1",
+      "b": "worker3",
+      "delay_ms": 30
+    },
+    {
+      "a": "worker2",
+      "b": "worker3",
+      "delay_ms": 20
+    }
+  ],
+  "pulses": [],
+  "events": [
+    {
+      "at_s": 120,
+      "type": "net",
+      "pairs": [
+        {
+          "a": "worker1",
+          "b": "worker3",
+          "delay_ms": 8
+        }
+      ]
+    },
+    {
+      "at_s": 180,
+      "type": "service",
+      "service": "service-b",
+      "sleep_ms": 250
+    }
+  ]
+}

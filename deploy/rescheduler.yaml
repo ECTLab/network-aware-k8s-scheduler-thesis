@@ -1,0 +1,104 @@
+# Adaptive review and redeployment controller (Algorithm 2).
+# MODE: observe (log only, = no redeployment) | proposed | marchese.
+# All parameters are environment variables (see netaware/pkg/rescheduler/config.go);
+# experiments/run_experiment.py overrides them per run with `kubectl set env`.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: netaware-rescheduler
+  namespace: thesis
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: netaware-rescheduler
+rules:
+  - apiGroups: [""]
+    resources: [nodes, pods]   # nodes and all Pods for the resource-fit check of A(p,t_k)
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: netaware-rescheduler
+subjects:
+  - {kind: ServiceAccount, name: netaware-rescheduler, namespace: thesis}
+roleRef: {kind: ClusterRole, name: netaware-rescheduler, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: netaware-rescheduler
+  namespace: thesis
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list, patch, delete]
+  - apiGroups: [""]
+    resources: [configmaps]
+    verbs: [get, list, create, update]
+  - apiGroups: [apps]
+    resources: [deployments, replicasets]
+    verbs: [get, list]
+  - apiGroups: [apps]
+    resources: [deployments/scale]
+    verbs: [get, update, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: netaware-rescheduler
+  namespace: thesis
+subjects:
+  - {kind: ServiceAccount, name: netaware-rescheduler, namespace: thesis}
+roleRef: {kind: Role, name: netaware-rescheduler, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: netaware-rescheduler
+  namespace: thesis
+  labels: {app: netaware-rescheduler}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: netaware-rescheduler}
+  template:
+    metadata:
+      labels: {app: netaware-rescheduler}
+    spec:
+      serviceAccountName: netaware-rescheduler
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: rescheduler
+          image: thesis-netaware:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          command: [/usr/local/bin/netaware-rescheduler]
+          env:
+            - {name: MODE, value: observe}
+            - {name: NAMESPACE, value: thesis}
+            - {name: COLLECTOR_URL, value: "http://collector.thesis.svc.cluster.local:8000"}
+            - {name: NODE_SELECTOR, value: "thesis-worker=true"}
+            - {name: REVIEW_SECONDS, value: "15"}            # Delta_rev
+            - {name: ESTIMATOR, value: p95}
+            - {name: WINDOW_SECONDS, value: "120"}           # T_W
+            - {name: FRESH_SECONDS, value: "10"}             # T_fresh
+            - {name: MIN_SAMPLES, value: "100"}              # N_min
+            - {name: RESPONSE_WINDOW_SECONDS, value: "60"}   # T_R
+            - {name: MIN_RESPONSE_SAMPLES, value: "200"}     # N^R_min
+            - {name: DELTA_MS, value: "5"}                   # delta
+            - {name: RHO, value: "0.3"}                      # rho
+            - {name: BETA, value: "0.5"}                     # beta
+            - {name: K, value: "2"}                          # K
+            - {name: COOLDOWN_SECONDS, value: "150"}         # T_cd >= max(T_R,T_W)+T_ready
+            - {name: READY_TIMEOUT_SECONDS, value: "90"}     # T_ready^max
+            - {name: BAN_SECONDS, value: "600"}              # T_ban
+            - {name: ETA, value: "0.5"}                      # eta
+            - {name: DRY_RUN, value: "false"}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: 500m, memory: 256Mi}

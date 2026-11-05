@@ -1,0 +1,51 @@
+# Collector: gathering and validation layer (RTT windows + app telemetry).
+# Pinned to the control-plane node so that injected delays between worker
+# nodes never affect telemetry traffic.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collector
+  namespace: thesis
+  labels: {app.kubernetes.io/part-of: netaware}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: collector}
+  template:
+    metadata:
+      labels: {app: collector}
+    spec:
+      nodeSelector:
+        node-role.kubernetes.io/control-plane: ""
+      tolerations:
+        - {key: node-role.kubernetes.io/control-plane, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: collector
+          image: thesis-collector:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: DB_PATH, value: /data/collector.db}
+            - {name: RETENTION_SECONDS, value: "900"}
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          hostPath: {path: /var/lib/thesis-collector, type: DirectoryOrCreate}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: collector
+  namespace: thesis
+spec:
+  selector: {app: collector}
+  ports:
+    - {port: 8000, targetPort: 8000}

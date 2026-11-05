@@ -1,9 +1,29 @@
-%کلمات کلیدی انگلیسی
-\latinkeywords{Write a 3 to 5 KeyWords is essential. Example: AUT, M.Sc., Ph. D,..}
-%چکیده انگلیسی
+\latinkeywords{Kubernetes, Microservices, Network-Aware Scheduling,
+95th-Percentile Latency, Adaptive Redeployment}
 
 \en-abstract{
-This page is accurate translation from Persian abstract into English.
+The spread of microservice architectures and the use of Kubernetes to manage
+containerized applications have made pod placement increasingly important for
+the performance of distributed applications. In these environments, the
+dependencies among microservices and changing network conditions can affect the
+end-to-end response time of requests, while the default Kubernetes scheduler
+does not consider the cost of inter-service communication when placing pods.
+This thesis proposes a method for network-aware scheduling and adaptive
+redeployment of pods that bases both decisions on a single quantity: the
+network delay that placing a pod on a node adds to a request chain. This cost
+is expressed in milliseconds, computed from the 95th percentile of the mixture
+distribution of path delays, weighted by the number of calls on each dependency
+and by the location of ready replicas, and normalized by the response-time
+budget of the service-level objective. After a valid violation of the
+service-level objective, a pod is moved only if the predicted reduction in
+network delay compensates a sufficient fraction of the violation, does not push
+other chains toward violation, and is confirmed over several consecutive
+reviews. The move is executed as ``create first, then delete'', without
+reducing service capacity, and its actual effect is checked afterwards. The
+method will be evaluated against the default scheduler, last-value and
+windowed-mean latency baselines, and an SLO-based redeployment method, in terms
+of the 95th-percentile response time, the duration of SLO violations, the
+number of moves, and the overhead of the method.
 }
 %%%%%%%%%%%%%%%%%%%%% کدهای زیر را تغییر ندهید.
 

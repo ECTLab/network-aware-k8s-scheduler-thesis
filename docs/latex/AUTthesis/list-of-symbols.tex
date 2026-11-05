@@ -1,24 +1,130 @@
-%%%%%%%%%%%%%
-
 {\centering\LARGE\textbf{فهرست نمادها}\par}%
 
 \pagenumbering{alph}
 \setcounter{page}{\thesavepage}
-%\setcounter{page}{6}
 \vspace*{1cm}
 
 \pagestyle{style3}
-%\thispagestyle{empty}
-%\addcontentsline{toc}{chapter}{فهرست نمادها}
-%\symb{\text{ نماد}}{مفهوم}
 
-%مقادیر بالا را تغییر ندهید
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TODO:
-% واژه‌نامه فارسی به انگلیسی در نسخه نهایی تکمیل خواهد شد.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begingroup
+\normalsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{3pt}
+
+\begin{longtable}{@{}
+    >{\centering\arraybackslash}p{0.275\linewidth}
+    >{\raggedleft\arraybackslash}p{0.665\linewidth}@{}}
+
+نماد & مفهوم \tabularnewline
+\endfirsthead
+نماد & مفهوم \tabularnewline
+\endhead
+\endfoot
+\endlastfoot
+
+$\mathcal{N},\ M,\ n_i$ &
+مجموعه گره‌های کاری، تعداد آن‌ها و گره کاری با شاخص $i$. \tabularnewline
+
+$\mathcal{S},\ p,\ q$ &
+مجموعه ریزخدمات، پاد مورد بررسی و ریزخدمت وابسته. \tabularnewline
+
+$H(q),\ k_j(q)$ &
+مجموعه گره‌های متمایز میزبان نسخه‌های آماده $q$ و تعداد نسخه‌های آماده $q$ روی گره $n_j$. \tabularnewline
+
+$\pi_j(q)$ &
+سهم گره $n_j$ از نسخه‌های آماده $q$؛ برآورد سهم ترافیک ارسالی به آن گره. \tabularnewline
+
+$\mathcal{C},\ \mathcal{C}(p)$ &
+مجموعه زنجیره‌های درخواست و زنجیره‌های مرتبط با پاد $p$. \tabularnewline
+
+$\mathcal{C}_{\mathrm{eval}}(p)$ &
+زنجیره‌هایی که دست‌کم یک یال قابل ارزیابی برای پاد $p$ دارند. \tabularnewline
+
+$\mathcal{P}_c$ &
+مجموعه پادهای در حال اجرای زنجیره $c$. \tabularnewline
+
+$E_c(p),\ E_{c,\mathrm{eval}}(p)$ &
+یال‌های جهت‌دار متصل به ریزخدمت پاد $p$ در زنجیره $c$ و زیرمجموعه قابل ارزیابی آن‌ها. \tabularnewline
+
+$\lambda_c$ &
+نرخ درخواست ورودی زنجیره $c$. \tabularnewline
+
+$r_e,\ m_e$ &
+نرخ مشاهده‌شده فراخوانی یال $e$ و تعداد فراخوانی آن در هر درخواست زنجیره. \tabularnewline
+
+$\mathrm{Pred}(p)$ &
+ریزخدمات پیشین پاد $p$ در زنجیره‌های آن، برای ترتیب زمان‌بندی. \tabularnewline
+
+$\mathcal{F}(p),\ \mathcal{F}_v(p)$ &
+گره‌های عبورکرده از پالایش در جایابی اولیه و زیرمجموعه دارای شواهد کامل شبکه. \tabularnewline
+
+$n_{\mathrm{cur}}(p),\ \mathcal{A}(p,t_k)$ &
+گره فعلی پاد و مقصدهای جایگزین دارای ظرفیت یک نسخه اضافه در بازبینی $k$. \tabularnewline
+
+$\mathcal{W}_{ij}(t),\ T_W$ &
+نمونه‌های معتبر زمان رفت‌وبرگشت مسیر جهت‌دار $n_i\rightarrow n_j$ در پنجره و طول پنجره. \tabularnewline
+
+$\widehat{F}_{ij,t},\ Q^{95}_{ij}(t)$ &
+تابع توزیع تجربی و صدک ۹۵ نمونه‌های مسیر $n_i\rightarrow n_j$. \tabularnewline
+
+$T_{\mathrm{fresh}},\ N_{\min}$ &
+بیشینه سن قابل قبول داده و حداقل تعداد نمونه معتبر هر مسیر. \tabularnewline
+
+$B_e^{\min}$ &
+حداقل پهنای باند اختیاری یال $e$. \tabularnewline
+
+$D_e(p,n,t)$ &
+هزینه یال $e$ برای پاد $p$ روی گره $n$: صدک ۹۵ توزیع مخلوط تأخیر مسیرها (میلی‌ثانیه). \tabularnewline
+
+$N_c(p,n,t)$ &
+هزینه شبکه‌ای پاد $p$ روی گره $n$ در زنجیره $c$ (میلی‌ثانیه). \tabularnewline
+
+$J_c(p,n,t),\ J(p,n,t)$ &
+هزینه نرمال‌شده با بودجه زمان پاسخ زنجیره و میانگین وزنی آن روی زنجیره‌های پاد. \tabularnewline
+
+$S_{\mathrm{net}}(p,n,t),\ J_{\mathrm{ref}}$ &
+امتیاز صحیح شبکه‌ای گره در بازه صفر تا صد و کف مقیاس نگاشت امتیاز. \tabularnewline
+
+$w_{\mathrm{net}},\ T_{\mathrm{wait}}$ &
+وزن افزونه شبکه‌آگاه در امتیاز نهایی و بیشینه مدت انتظار برای ترتیب زمان‌بندی. \tabularnewline
+
+$R_{95,c}(t),\ S_{95,c}$ &
+صدک ۹۵ زمان پاسخ‌گویی واقعی زنجیره $c$ و هدف سطح خدمت آن. \tabularnewline
+
+$T_R,\ N^R_{\min}$ &
+طول پنجره و حداقل تعداد نمونه برای برآورد $R_{95,c}$. \tabularnewline
+
+$E_c(t_k)$ &
+مقدار نقض هدف زنجیره $c$ در بازبینی $k$ (میلی‌ثانیه). \tabularnewline
+
+$\Delta N_c(p,n,t_k)$ &
+کاهش پیش‌بینی‌شده تأخیر شبکه‌ای زنجیره در صورت انتقال $p$ به $n$ (میلی‌ثانیه). \tabularnewline
+
+$\delta,\ \rho,\ \beta$ &
+کف مطلق سود، کسر لازم از مقدار نقض و کسر مجاز مصرف فاصله تا هدف در سایر زنجیره‌ها. \tabularnewline
+
+$\kappa_c,\ K$ &
+شمارنده تأیید پیاپی جفت منتخب زنجیره $c$ و تعداد دوره‌های لازم برای تأیید. \tabularnewline
+
+$T_{\mathrm{cd}},\ T_{\mathrm{ready}}$ &
+مدت قفل زنجیره پس از جابه‌جایی و زمان معمول آماده‌شدن پاد. \tabularnewline
+
+$\eta,\ T_{\mathrm{ban}}$ &
+کسر لازم از سود پیش‌بینی‌شده در بررسی پس از اجرا و مدت ممنوعیت جفت ناموفق. \tabularnewline
+
+$p^{\star},\ n^{\star}$ &
+پاد منتخب برای جابه‌جایی و گره مقصد آن. \tabularnewline
+
+$\Delta_{\mathrm{rev}},\ t_k$ &
+دوره بازبینی کنترل‌کننده و زمان بازبینی شماره $k$. \tabularnewline
+
+$\Omega(p)$ &
+تعداد نمونه‌های موردنیاز برای ارزیابی هزینه یک گره نامزد در تحلیل پیچیدگی. \tabularnewline
+
+\end{longtable}
+\endgroup
 
 \thispagestyle{style3}
 \newpage
-%\pagestyle{style1}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
