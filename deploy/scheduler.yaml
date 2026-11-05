@@ -4,8 +4,9 @@
 #   netaware-mean  window-mean baseline
 #   netaware-last  last-value baseline
 # plus the placement of the Marchese-Tomarchio redeployment baseline:
-#   netaware-marchese  their communication cost (mean latency x (r_e+1)/S_c,
-#                      summed over the replicas of the dependent Pods)
+#   netaware-marchese  their communication cost (ICSOC 2024, Algorithm 1):
+#                      mean latency x (rps+1)/S_c summed over the neighbouring
+#                      Pods, rps = r_e/(K_p*K_q) under even load balancing
 # The default scoring plugins stay enabled; NetworkAware is added with
 # weight w_net (multiPoint enables PreFilter, Filter, PreScore and Score).
 # The reference method "default Kubernetes scheduler" is default-scheduler.
@@ -148,7 +149,7 @@ data:
         pluginConfig:
           - name: NetworkAware
             args:
-              estimator: marchese    # Marchese-Tomarchio cost: mean latency x (r_e+1)/S_c, summed over peer replicas
+              estimator: marchese    # Marchese-Tomarchio cost (netcost.MarcheseCost)
               percentile: 0.95
               collectorURL: http://collector.thesis.svc.cluster.local:8000
               namespace: thesis

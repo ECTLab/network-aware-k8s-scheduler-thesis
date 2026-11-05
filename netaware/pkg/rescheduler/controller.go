@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"math"
 	"os"
 	"sort"
 	"time"
@@ -361,7 +362,9 @@ func (c *Controller) makeBeforeBreak(ctx context.Context, ch *Choice, rBefore fl
 		c.emit(ctx, "move_failed", map[string]any{"op": op, "reason": "scale-up: " + err.Error()})
 		return 0, err
 	}
+	tScaleUp := nowSec()
 	newPod, err := c.waitNewReady(ctx, dep, rs.Name, pre, ch.To, op.ExpiresAt)
+	tReadySeen := nowSec()
 	if err != nil {
 		// Step 3: roll back; the unready replica is removed first.
 		_ = c.kube.Scale(ctx, dep.Name, orig)
@@ -372,8 +375,10 @@ func (c *Controller) makeBeforeBreak(ctx context.Context, ch *Choice, rBefore fl
 	}
 	readyAt := float64(cluster.ReadySince(newPod).UnixNano()) / 1e9
 	if readyAt <= 0 {
-		readyAt = nowSec()
+		readyAt = tReadySeen
 	}
+	// the Ready condition has a 1 s resolution: it cannot precede the scale-up
+	readyAt = math.Min(math.Max(readyAt, tScaleUp), tReadySeen)
 
 	// Step 4: lowest deletion cost on the old Pod, then scale down.
 	op.Phase, op.NewPod = "scale-down", newPod.Name
@@ -386,14 +391,19 @@ func (c *Controller) makeBeforeBreak(ctx context.Context, ch *Choice, rBefore fl
 		c.emit(ctx, "move_failed", map[string]any{"op": op, "reason": "scale-down: " + err.Error()})
 		return 0, err
 	}
+	tScaleDown := nowSec()
 	removed := c.waitGone(ctx, pod.Name, 90*time.Second)
+	tGone := nowSec()
 	_ = c.kube.ClearOperation(ctx)
 
-	// Step 5: record the outcome.
+	// Step 5: record the outcome (phase times are Unix seconds, used to draw
+	// the anatomy of a move in Chapter 4).
 	c.emit(ctx, "move_done", map[string]any{
 		"op": op, "new_pod": newPod.Name, "new_node": newPod.Spec.NodeName,
-		"ready_s": readyAt - start, "total_s": nowSec() - start, "old_pod_removed": removed,
+		"ready_s": readyAt - start, "total_s": tGone - start, "old_pod_removed": removed,
 		"n_before_ms": ch.NCurMs, "n_after_ms": ch.NNewMs,
+		"t_start": start, "t_scale_up": tScaleUp, "t_new_ready": readyAt, "t_new_ready_seen": tReadySeen,
+		"t_scale_down": tScaleDown, "t_old_gone": tGone,
 	})
 	return readyAt, nil
 }
@@ -460,6 +470,7 @@ func (c *Controller) evict(ctx context.Context, ch *Choice) error {
 	if err := c.kube.DeletePod(ctx, pod.Name); err != nil {
 		return err
 	}
+	tDeleted := nowSec()
 	deadline := start + c.cfg.ReadyTimeoutSeconds
 	for nowSec() < deadline {
 		pods, err := c.kube.DeploymentPods(ctx, dep)
@@ -478,8 +489,12 @@ func (c *Controller) evict(ctx context.Context, ch *Choice) error {
 				}
 			}
 			if ready >= int(want) && replacement != nil {
+				seen := nowSec()
+				readyAt := float64(cluster.ReadySince(replacement).UnixNano()) / 1e9
+				readyAt = math.Min(math.Max(readyAt, tDeleted), seen)
 				c.emit(ctx, "evict_done", map[string]any{"choice": ch, "new_pod": replacement.Name,
-					"new_node": replacement.Spec.NodeName, "ready_s": nowSec() - start})
+					"new_node": replacement.Spec.NodeName, "ready_s": readyAt - start,
+					"t_start": start, "t_deleted": tDeleted, "t_new_ready": readyAt, "t_new_ready_seen": seen})
 				return nil
 			}
 		}

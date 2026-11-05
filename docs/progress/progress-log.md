@@ -40,7 +40,7 @@ runs, then final repetitions.
   predicted, 0 errors.
 - Marchese–Tomarchio baseline aligned with the papers (ICSOC 2024 base
   paper, IEEE CLOUD 2025 descheduler): own cost
-  `Σ k_j · mean RTT · (r_e + 1) / S_c` (profile `netaware-marchese`,
+  `Σ k_j · mean RTT · (r_e/(K_p·K_q) + 1) / S_c` (ICSOC Algorithm 1) (profile `netaware-marchese`,
   `netcost.MarcheseCost`), eviction of the Pod with the largest positive
   improvement, at most one per review, `minReplicas` = 2, chains ordered by
   absolute excess.

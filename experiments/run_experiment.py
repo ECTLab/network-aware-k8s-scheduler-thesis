@@ -408,6 +408,8 @@ def main():
     ap.add_argument("--work-ms", default="1")
     ap.add_argument("--ready-timeout", type=int, default=300)
     ap.add_argument("--results", type=Path, default=ROOT / "results")
+    ap.add_argument("--resume", action="store_true",
+                    help="skip repetitions that already have a run.json (and no FAILED.txt)")
     args = ap.parse_args()
     args.set_env = kv_list(args.set_env)
     args.scheduler_args = kv_list(args.scheduler_args)
@@ -427,6 +429,11 @@ def main():
         for m in methods:
             label = m.replace(":", "+") + (f"+{args.tag}" if args.tag else "")
             out = args.results / scenario["name"] / label / f"rep{rep}"
+            if args.resume and (out / "run.json").exists() and not (out / "FAILED.txt").exists():
+                log(f"skip {out} (done)")
+                continue
+            if (out / "FAILED.txt").exists():
+                (out / "FAILED.txt").unlink()
             try:
                 Repetition(args, scenario, m, rep, out).run()
             except Exception as exc:  # noqa: BLE001 - keep the remaining runs going

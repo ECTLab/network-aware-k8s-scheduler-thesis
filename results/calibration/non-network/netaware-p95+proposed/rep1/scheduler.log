@@ -1,0 +1,769 @@
+I1105 12:24:14.016311       1 flags.go:64] FLAG: --allow-metric-labels="[]"
+I1105 12:24:14.016370       1 flags.go:64] FLAG: --allow-metric-labels-manifest=""
+I1105 12:24:14.016375       1 flags.go:64] FLAG: --authentication-kubeconfig=""
+I1105 12:24:14.016377       1 flags.go:64] FLAG: --authentication-skip-lookup="false"
+I1105 12:24:14.016380       1 flags.go:64] FLAG: --authentication-token-webhook-cache-ttl="10s"
+I1105 12:24:14.016394       1 flags.go:64] FLAG: --authentication-tolerate-lookup-failure="true"
+I1105 12:24:14.016397       1 flags.go:64] FLAG: --authorization-always-allow-paths="[/healthz,/readyz,/livez]"
+I1105 12:24:14.016403       1 flags.go:64] FLAG: --authorization-kubeconfig=""
+I1105 12:24:14.016405       1 flags.go:64] FLAG: --authorization-webhook-cache-authorized-ttl="10s"
+I1105 12:24:14.016407       1 flags.go:64] FLAG: --authorization-webhook-cache-unauthorized-ttl="10s"
+I1105 12:24:14.016409       1 flags.go:64] FLAG: --bind-address="0.0.0.0"
+I1105 12:24:14.016413       1 flags.go:64] FLAG: --cert-dir=""
+I1105 12:24:14.016415       1 flags.go:64] FLAG: --client-ca-file=""
+I1105 12:24:14.016417       1 flags.go:64] FLAG: --config="/etc/netaware/scheduler-config.yaml"
+I1105 12:24:14.016419       1 flags.go:64] FLAG: --contention-profiling="true"
+I1105 12:24:14.016421       1 flags.go:64] FLAG: --disable-http2-serving="false"
+I1105 12:24:14.016429       1 flags.go:64] FLAG: --disabled-metrics="[]"
+I1105 12:24:14.016433       1 flags.go:64] FLAG: --emulated-version="[]"
+I1105 12:24:14.016437       1 flags.go:64] FLAG: --feature-gates=""
+I1105 12:24:14.016441       1 flags.go:64] FLAG: --help="false"
+I1105 12:24:14.016456       1 flags.go:64] FLAG: --http2-max-streams-per-connection="0"
+I1105 12:24:14.016471       1 flags.go:64] FLAG: --kube-api-burst="100"
+I1105 12:24:14.016513       1 flags.go:64] FLAG: --kube-api-content-type="application/vnd.kubernetes.protobuf"
+I1105 12:24:14.016516       1 flags.go:64] FLAG: --kube-api-qps="50"
+I1105 12:24:14.016520       1 flags.go:64] FLAG: --kubeconfig=""
+I1105 12:24:14.016523       1 flags.go:64] FLAG: --leader-elect="true"
+I1105 12:24:14.016525       1 flags.go:64] FLAG: --leader-elect-lease-duration="15s"
+I1105 12:24:14.016528       1 flags.go:64] FLAG: --leader-elect-renew-deadline="10s"
+I1105 12:24:14.016529       1 flags.go:64] FLAG: --leader-elect-resource-lock="leases"
+I1105 12:24:14.016531       1 flags.go:64] FLAG: --leader-elect-resource-name="kube-scheduler"
+I1105 12:24:14.016533       1 flags.go:64] FLAG: --leader-elect-resource-namespace="kube-system"
+I1105 12:24:14.016535       1 flags.go:64] FLAG: --leader-elect-retry-period="2s"
+I1105 12:24:14.016537       1 flags.go:64] FLAG: --log-flush-frequency="5s"
+I1105 12:24:14.016539       1 flags.go:64] FLAG: --log-text-info-buffer-size="0"
+I1105 12:24:14.016543       1 flags.go:64] FLAG: --log-text-split-stream="false"
+I1105 12:24:14.016545       1 flags.go:64] FLAG: --logging-format="text"
+I1105 12:24:14.016547       1 flags.go:64] FLAG: --master=""
+I1105 12:24:14.016549       1 flags.go:64] FLAG: --min-compatibility-version="[]"
+I1105 12:24:14.016556       1 flags.go:64] FLAG: --permit-address-sharing="false"
+I1105 12:24:14.016557       1 flags.go:64] FLAG: --permit-port-sharing="false"
+I1105 12:24:14.016559       1 flags.go:64] FLAG: --pod-max-in-unschedulable-pods-duration="5m0s"
+I1105 12:24:14.016561       1 flags.go:64] FLAG: --profiling="true"
+I1105 12:24:14.016563       1 flags.go:64] FLAG: --requestheader-allowed-names="[]"
+I1105 12:24:14.016574       1 flags.go:64] FLAG: --requestheader-client-ca-file=""
+I1105 12:24:14.016577       1 flags.go:64] FLAG: --requestheader-extra-headers-prefix="[x-remote-extra-]"
+I1105 12:24:14.016582       1 flags.go:64] FLAG: --requestheader-group-headers="[x-remote-group]"
+I1105 12:24:14.016585       1 flags.go:64] FLAG: --requestheader-uid-headers="[]"
+I1105 12:24:14.016590       1 flags.go:64] FLAG: --requestheader-username-headers="[x-remote-user]"
+I1105 12:24:14.016594       1 flags.go:64] FLAG: --secure-port="10259"
+I1105 12:24:14.016596       1 flags.go:64] FLAG: --show-hidden-metrics-for-version=""
+I1105 12:24:14.016598       1 flags.go:64] FLAG: --tls-cert-file=""
+I1105 12:24:14.016600       1 flags.go:64] FLAG: --tls-cipher-suites="[]"
+I1105 12:24:14.016605       1 flags.go:64] FLAG: --tls-curve-preferences="[]"
+I1105 12:24:14.016608       1 flags.go:64] FLAG: --tls-min-version=""
+I1105 12:24:14.016610       1 flags.go:64] FLAG: --tls-private-key-file=""
+I1105 12:24:14.016612       1 flags.go:64] FLAG: --tls-sni-cert-key="[]"
+I1105 12:24:14.016616       1 flags.go:64] FLAG: --v="2"
+I1105 12:24:14.016620       1 flags.go:64] FLAG: --version="false"
+I1105 12:24:14.016623       1 flags.go:64] FLAG: --vmodule=""
+I1105 12:24:14.016625       1 flags.go:64] FLAG: --write-config-to=""
+I1105 12:24:14.344489       1 serving.go:411] Generated self-signed cert in-memory
+W1105 12:24:14.345712       1 client_config.go:683] Neither --kubeconfig nor --master was specified.  Using the inClusterConfig.  This might not work.
+I1105 12:24:14.360769       1 requestheader_controller.go:255] Loaded a new request header values for RequestHeaderAuthRequestController
+E1105 12:24:14.362221       1 options.go:205] The manifest file is empty, ignoring.
+I1105 12:24:14.371832       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.468858       1 plugin.go:105] "NetworkAware plugin initialized" estimator="p95" collector="http://collector.thesis.svc.cluster.local:8000" namespace="thesis" windowSeconds=120 freshSeconds=10 minSamples=100 jRef=0.05 waitTimeoutSeconds=60 ordering=true
+I1105 12:24:14.470495       1 framework.go:862] "Disabling signatures for profile because plugins do not support it." profile="netaware-p95" plugins=["NetworkAware"]
+I1105 12:24:14.470649       1 framework.go:502] "the scheduler starts to work with those plugins" Plugins={"PreEnqueue":{"Enabled":[{"Name":"SchedulingGates","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"QueueSort":{"Enabled":[{"Name":"PrioritySort","Weight":0}],"Disabled":null},"PreFilter":{"Enabled":[{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Filter":{"Enabled":[{"Name":"NodeUnschedulable","Weight":0},{"Name":"NodeName","Weight":0},{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"PostFilter":{"Enabled":[{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"PreScore":{"Enabled":[{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"NodeResourcesBalancedAllocation","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Score":{"Enabled":[{"Name":"TaintToleration","Weight":3},{"Name":"NodeAffinity","Weight":2},{"Name":"NodeResourcesFit","Weight":1},{"Name":"VolumeBinding","Weight":1},{"Name":"PodTopologySpread","Weight":2},{"Name":"InterPodAffinity","Weight":2},{"Name":"DynamicResources","Weight":2},{"Name":"NodeResourcesBalancedAllocation","Weight":1},{"Name":"ImageLocality","Weight":1},{"Name":"NetworkAware","Weight":5}],"Disabled":null},"Reserve":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Permit":{"Enabled":null,"Disabled":null},"PreBind":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Bind":{"Enabled":[{"Name":"DefaultBinder","Weight":0}],"Disabled":null},"PostBind":{"Enabled":null,"Disabled":null},"MultiPoint":{"Enabled":null,"Disabled":null},"PlacementGenerate":{"Enabled":null,"Disabled":null},"PlacementScore":{"Enabled":[{"Name":"NodeResourcesFit","Weight":1}],"Disabled":null}}
+I1105 12:24:14.479120       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.571474       1 plugin.go:105] "NetworkAware plugin initialized" estimator="mean" collector="http://collector.thesis.svc.cluster.local:8000" namespace="thesis" windowSeconds=120 freshSeconds=10 minSamples=100 jRef=0.05 waitTimeoutSeconds=60 ordering=true
+I1105 12:24:14.571977       1 framework.go:862] "Disabling signatures for profile because plugins do not support it." profile="netaware-mean" plugins=["NetworkAware"]
+I1105 12:24:14.572104       1 framework.go:502] "the scheduler starts to work with those plugins" Plugins={"PreEnqueue":{"Enabled":[{"Name":"SchedulingGates","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"QueueSort":{"Enabled":[{"Name":"PrioritySort","Weight":0}],"Disabled":null},"PreFilter":{"Enabled":[{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Filter":{"Enabled":[{"Name":"NodeUnschedulable","Weight":0},{"Name":"NodeName","Weight":0},{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"PostFilter":{"Enabled":[{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"PreScore":{"Enabled":[{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"NodeResourcesBalancedAllocation","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Score":{"Enabled":[{"Name":"TaintToleration","Weight":3},{"Name":"NodeAffinity","Weight":2},{"Name":"NodeResourcesFit","Weight":1},{"Name":"VolumeBinding","Weight":1},{"Name":"PodTopologySpread","Weight":2},{"Name":"InterPodAffinity","Weight":2},{"Name":"DynamicResources","Weight":2},{"Name":"NodeResourcesBalancedAllocation","Weight":1},{"Name":"ImageLocality","Weight":1},{"Name":"NetworkAware","Weight":5}],"Disabled":null},"Reserve":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Permit":{"Enabled":null,"Disabled":null},"PreBind":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Bind":{"Enabled":[{"Name":"DefaultBinder","Weight":0}],"Disabled":null},"PostBind":{"Enabled":null,"Disabled":null},"MultiPoint":{"Enabled":null,"Disabled":null},"PlacementGenerate":{"Enabled":null,"Disabled":null},"PlacementScore":{"Enabled":[{"Name":"NodeResourcesFit","Weight":1}],"Disabled":null}}
+I1105 12:24:14.579937       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.672731       1 plugin.go:105] "NetworkAware plugin initialized" estimator="last" collector="http://collector.thesis.svc.cluster.local:8000" namespace="thesis" windowSeconds=120 freshSeconds=10 minSamples=100 jRef=0.05 waitTimeoutSeconds=60 ordering=true
+I1105 12:24:14.673170       1 framework.go:862] "Disabling signatures for profile because plugins do not support it." profile="netaware-last" plugins=["NetworkAware"]
+I1105 12:24:14.673251       1 framework.go:502] "the scheduler starts to work with those plugins" Plugins={"PreEnqueue":{"Enabled":[{"Name":"SchedulingGates","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"QueueSort":{"Enabled":[{"Name":"PrioritySort","Weight":0}],"Disabled":null},"PreFilter":{"Enabled":[{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Filter":{"Enabled":[{"Name":"NodeUnschedulable","Weight":0},{"Name":"NodeName","Weight":0},{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"PostFilter":{"Enabled":[{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"PreScore":{"Enabled":[{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"NodeResourcesBalancedAllocation","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Score":{"Enabled":[{"Name":"TaintToleration","Weight":3},{"Name":"NodeAffinity","Weight":2},{"Name":"NodeResourcesFit","Weight":1},{"Name":"VolumeBinding","Weight":1},{"Name":"PodTopologySpread","Weight":2},{"Name":"InterPodAffinity","Weight":2},{"Name":"DynamicResources","Weight":2},{"Name":"NodeResourcesBalancedAllocation","Weight":1},{"Name":"ImageLocality","Weight":1},{"Name":"NetworkAware","Weight":5}],"Disabled":null},"Reserve":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Permit":{"Enabled":null,"Disabled":null},"PreBind":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Bind":{"Enabled":[{"Name":"DefaultBinder","Weight":0}],"Disabled":null},"PostBind":{"Enabled":null,"Disabled":null},"MultiPoint":{"Enabled":null,"Disabled":null},"PlacementGenerate":{"Enabled":null,"Disabled":null},"PlacementScore":{"Enabled":[{"Name":"NodeResourcesFit","Weight":1}],"Disabled":null}}
+I1105 12:24:14.680811       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.773814       1 plugin.go:105] "NetworkAware plugin initialized" estimator="marchese" collector="http://collector.thesis.svc.cluster.local:8000" namespace="thesis" windowSeconds=120 freshSeconds=10 minSamples=100 jRef=0 waitTimeoutSeconds=60 ordering=true
+I1105 12:24:14.774006       1 framework.go:862] "Disabling signatures for profile because plugins do not support it." profile="netaware-marchese" plugins=["NetworkAware"]
+I1105 12:24:14.774048       1 framework.go:502] "the scheduler starts to work with those plugins" Plugins={"PreEnqueue":{"Enabled":[{"Name":"SchedulingGates","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"QueueSort":{"Enabled":[{"Name":"PrioritySort","Weight":0}],"Disabled":null},"PreFilter":{"Enabled":[{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Filter":{"Enabled":[{"Name":"NodeUnschedulable","Weight":0},{"Name":"NodeName","Weight":0},{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodePorts","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeRestrictions","Weight":0},{"Name":"NodeVolumeLimits","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"VolumeZone","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"DynamicResources","Weight":0},{"Name":"NodeDeclaredFeatures","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"PostFilter":{"Enabled":[{"Name":"DynamicResources","Weight":0},{"Name":"DefaultPreemption","Weight":0}],"Disabled":null},"PreScore":{"Enabled":[{"Name":"TaintToleration","Weight":0},{"Name":"NodeAffinity","Weight":0},{"Name":"NodeResourcesFit","Weight":0},{"Name":"VolumeBinding","Weight":0},{"Name":"PodTopologySpread","Weight":0},{"Name":"InterPodAffinity","Weight":0},{"Name":"NodeResourcesBalancedAllocation","Weight":0},{"Name":"NetworkAware","Weight":0}],"Disabled":null},"Score":{"Enabled":[{"Name":"TaintToleration","Weight":3},{"Name":"NodeAffinity","Weight":2},{"Name":"NodeResourcesFit","Weight":1},{"Name":"VolumeBinding","Weight":1},{"Name":"PodTopologySpread","Weight":2},{"Name":"InterPodAffinity","Weight":2},{"Name":"DynamicResources","Weight":2},{"Name":"NodeResourcesBalancedAllocation","Weight":1},{"Name":"ImageLocality","Weight":1},{"Name":"NetworkAware","Weight":5}],"Disabled":null},"Reserve":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Permit":{"Enabled":null,"Disabled":null},"PreBind":{"Enabled":[{"Name":"VolumeBinding","Weight":0},{"Name":"DynamicResources","Weight":0}],"Disabled":null},"Bind":{"Enabled":[{"Name":"DefaultBinder","Weight":0}],"Disabled":null},"PostBind":{"Enabled":null,"Disabled":null},"MultiPoint":{"Enabled":null,"Disabled":null},"PlacementGenerate":{"Enabled":null,"Disabled":null},"PlacementScore":{"Enabled":[{"Name":"NodeResourcesFit","Weight":1}],"Disabled":null}}
+I1105 12:24:14.779484       1 configfile.go:94] "Using component config" config=<
+	apiVersion: kubescheduler.config.k8s.io/v1
+	clientConnection:
+	  acceptContentTypes: ""
+	  burst: 100
+	  contentType: application/vnd.kubernetes.protobuf
+	  kubeconfig: ""
+	  qps: 50
+	enableContentionProfiling: true
+	enableProfiling: true
+	kind: KubeSchedulerConfiguration
+	leaderElection:
+	  leaderElect: false
+	  leaseDuration: 15s
+	  renewDeadline: 10s
+	  resourceLock: leases
+	  resourceName: kube-scheduler
+	  resourceNamespace: kube-system
+	  retryPeriod: 2s
+	parallelism: 16
+	percentageOfNodesToScore: 100
+	podInitialBackoffSeconds: 1
+	podMaxBackoffSeconds: 10
+	profiles:
+	- pluginConfig:
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: DefaultPreemptionArgs
+	      minCandidateNodesAbsolute: 100
+	      minCandidateNodesPercentage: 10
+	    name: DefaultPreemption
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindingTimeout: 10m0s
+	      filterTimeout: 10s
+	      kind: DynamicResourcesArgs
+	    name: DynamicResources
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      hardPodAffinityWeight: 1
+	      ignorePreferredTermsOfExistingPods: false
+	      kind: InterPodAffinityArgs
+	    name: InterPodAffinity
+	  - args:
+	      appGraphConfigMap: netaware-appgraph
+	      collectorURL: http://collector.thesis.svc.cluster.local:8000
+	      enableOrdering: true
+	      estimator: p95
+	      freshSeconds: 10
+	      jRef: 0.05
+	      minSamples: 100
+	      namespace: thesis
+	      operationConfigMap: netaware-operation
+	      percentile: 0.95
+	      rateWindowSeconds: 60
+	      waitTimeoutSeconds: 60
+	      windowSeconds: 120
+	    name: NetworkAware
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeAffinityArgs
+	    name: NodeAffinity
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesBalancedAllocationArgs
+	      resources:
+	      - name: cpu
+	        weight: 1
+	      - name: memory
+	        weight: 1
+	    name: NodeResourcesBalancedAllocation
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesFitArgs
+	      scoringStrategy:
+	        resources:
+	        - name: cpu
+	          weight: 1
+	        - name: memory
+	          weight: 1
+	        type: LeastAllocated
+	    name: NodeResourcesFit
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      defaultingType: System
+	      kind: PodTopologySpreadArgs
+	    name: PodTopologySpread
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindTimeoutSeconds: 600
+	      kind: VolumeBindingArgs
+	    name: VolumeBinding
+	  plugins:
+	    bind: {}
+	    filter: {}
+	    multiPoint:
+	      enabled:
+	      - name: SchedulingGates
+	        weight: 0
+	      - name: PrioritySort
+	        weight: 0
+	      - name: NodeUnschedulable
+	        weight: 0
+	      - name: NodeName
+	        weight: 0
+	      - name: TaintToleration
+	        weight: 3
+	      - name: NodeAffinity
+	        weight: 2
+	      - name: NodePorts
+	        weight: 0
+	      - name: NodeResourcesFit
+	        weight: 1
+	      - name: VolumeRestrictions
+	        weight: 0
+	      - name: NodeVolumeLimits
+	        weight: 0
+	      - name: VolumeBinding
+	        weight: 0
+	      - name: VolumeZone
+	        weight: 0
+	      - name: PodTopologySpread
+	        weight: 2
+	      - name: InterPodAffinity
+	        weight: 2
+	      - name: DynamicResources
+	        weight: 2
+	      - name: DefaultPreemption
+	        weight: 0
+	      - name: NodeResourcesBalancedAllocation
+	        weight: 1
+	      - name: ImageLocality
+	        weight: 1
+	      - name: DefaultBinder
+	        weight: 0
+	      - name: NodeDeclaredFeatures
+	        weight: 0
+	      - name: NetworkAware
+	        weight: 5
+	    permit: {}
+	    placementGenerate: {}
+	    placementScore: {}
+	    postBind: {}
+	    postFilter: {}
+	    preBind: {}
+	    preEnqueue: {}
+	    preFilter: {}
+	    preScore: {}
+	    queueSort: {}
+	    reserve: {}
+	    score: {}
+	  schedulerName: netaware-p95
+	- pluginConfig:
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: DefaultPreemptionArgs
+	      minCandidateNodesAbsolute: 100
+	      minCandidateNodesPercentage: 10
+	    name: DefaultPreemption
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindingTimeout: 10m0s
+	      filterTimeout: 10s
+	      kind: DynamicResourcesArgs
+	    name: DynamicResources
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      hardPodAffinityWeight: 1
+	      ignorePreferredTermsOfExistingPods: false
+	      kind: InterPodAffinityArgs
+	    name: InterPodAffinity
+	  - args:
+	      appGraphConfigMap: netaware-appgraph
+	      collectorURL: http://collector.thesis.svc.cluster.local:8000
+	      enableOrdering: true
+	      estimator: mean
+	      freshSeconds: 10
+	      jRef: 0.05
+	      minSamples: 100
+	      namespace: thesis
+	      operationConfigMap: netaware-operation
+	      percentile: 0.95
+	      rateWindowSeconds: 60
+	      waitTimeoutSeconds: 60
+	      windowSeconds: 120
+	    name: NetworkAware
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeAffinityArgs
+	    name: NodeAffinity
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesBalancedAllocationArgs
+	      resources:
+	      - name: cpu
+	        weight: 1
+	      - name: memory
+	        weight: 1
+	    name: NodeResourcesBalancedAllocation
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesFitArgs
+	      scoringStrategy:
+	        resources:
+	        - name: cpu
+	          weight: 1
+	        - name: memory
+	          weight: 1
+	        type: LeastAllocated
+	    name: NodeResourcesFit
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      defaultingType: System
+	      kind: PodTopologySpreadArgs
+	    name: PodTopologySpread
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindTimeoutSeconds: 600
+	      kind: VolumeBindingArgs
+	    name: VolumeBinding
+	  plugins:
+	    bind: {}
+	    filter: {}
+	    multiPoint:
+	      enabled:
+	      - name: SchedulingGates
+	        weight: 0
+	      - name: PrioritySort
+	        weight: 0
+	      - name: NodeUnschedulable
+	        weight: 0
+	      - name: NodeName
+	        weight: 0
+	      - name: TaintToleration
+	        weight: 3
+	      - name: NodeAffinity
+	        weight: 2
+	      - name: NodePorts
+	        weight: 0
+	      - name: NodeResourcesFit
+	        weight: 1
+	      - name: VolumeRestrictions
+	        weight: 0
+	      - name: NodeVolumeLimits
+	        weight: 0
+	      - name: VolumeBinding
+	        weight: 0
+	      - name: VolumeZone
+	        weight: 0
+	      - name: PodTopologySpread
+	        weight: 2
+	      - name: InterPodAffinity
+	        weight: 2
+	      - name: DynamicResources
+	        weight: 2
+	      - name: DefaultPreemption
+	        weight: 0
+	      - name: NodeResourcesBalancedAllocation
+	        weight: 1
+	      - name: ImageLocality
+	        weight: 1
+	      - name: DefaultBinder
+	        weight: 0
+	      - name: NodeDeclaredFeatures
+	        weight: 0
+	      - name: NetworkAware
+	        weight: 5
+	    permit: {}
+	    placementGenerate: {}
+	    placementScore: {}
+	    postBind: {}
+	    postFilter: {}
+	    preBind: {}
+	    preEnqueue: {}
+	    preFilter: {}
+	    preScore: {}
+	    queueSort: {}
+	    reserve: {}
+	    score: {}
+	  schedulerName: netaware-mean
+	- pluginConfig:
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: DefaultPreemptionArgs
+	      minCandidateNodesAbsolute: 100
+	      minCandidateNodesPercentage: 10
+	    name: DefaultPreemption
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindingTimeout: 10m0s
+	      filterTimeout: 10s
+	      kind: DynamicResourcesArgs
+	    name: DynamicResources
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      hardPodAffinityWeight: 1
+	      ignorePreferredTermsOfExistingPods: false
+	      kind: InterPodAffinityArgs
+	    name: InterPodAffinity
+	  - args:
+	      appGraphConfigMap: netaware-appgraph
+	      collectorURL: http://collector.thesis.svc.cluster.local:8000
+	      enableOrdering: true
+	      estimator: last
+	      freshSeconds: 10
+	      jRef: 0.05
+	      minSamples: 100
+	      namespace: thesis
+	      operationConfigMap: netaware-operation
+	      percentile: 0.95
+	      rateWindowSeconds: 60
+	      waitTimeoutSeconds: 60
+	      windowSeconds: 120
+	    name: NetworkAware
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeAffinityArgs
+	    name: NodeAffinity
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesBalancedAllocationArgs
+	      resources:
+	      - name: cpu
+	        weight: 1
+	      - name: memory
+	        weight: 1
+	    name: NodeResourcesBalancedAllocation
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesFitArgs
+	      scoringStrategy:
+	        resources:
+	        - name: cpu
+	          weight: 1
+	        - name: memory
+	          weight: 1
+	        type: LeastAllocated
+	    name: NodeResourcesFit
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      defaultingType: System
+	      kind: PodTopologySpreadArgs
+	    name: PodTopologySpread
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindTimeoutSeconds: 600
+	      kind: VolumeBindingArgs
+	    name: VolumeBinding
+	  plugins:
+	    bind: {}
+	    filter: {}
+	    multiPoint:
+	      enabled:
+	      - name: SchedulingGates
+	        weight: 0
+	      - name: PrioritySort
+	        weight: 0
+	      - name: NodeUnschedulable
+	        weight: 0
+	      - name: NodeName
+	        weight: 0
+	      - name: TaintToleration
+	        weight: 3
+	      - name: NodeAffinity
+	        weight: 2
+	      - name: NodePorts
+	        weight: 0
+	      - name: NodeResourcesFit
+	        weight: 1
+	      - name: VolumeRestrictions
+	        weight: 0
+	      - name: NodeVolumeLimits
+	        weight: 0
+	      - name: VolumeBinding
+	        weight: 0
+	      - name: VolumeZone
+	        weight: 0
+	      - name: PodTopologySpread
+	        weight: 2
+	      - name: InterPodAffinity
+	        weight: 2
+	      - name: DynamicResources
+	        weight: 2
+	      - name: DefaultPreemption
+	        weight: 0
+	      - name: NodeResourcesBalancedAllocation
+	        weight: 1
+	      - name: ImageLocality
+	        weight: 1
+	      - name: DefaultBinder
+	        weight: 0
+	      - name: NodeDeclaredFeatures
+	        weight: 0
+	      - name: NetworkAware
+	        weight: 5
+	    permit: {}
+	    placementGenerate: {}
+	    placementScore: {}
+	    postBind: {}
+	    postFilter: {}
+	    preBind: {}
+	    preEnqueue: {}
+	    preFilter: {}
+	    preScore: {}
+	    queueSort: {}
+	    reserve: {}
+	    score: {}
+	  schedulerName: netaware-last
+	- pluginConfig:
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: DefaultPreemptionArgs
+	      minCandidateNodesAbsolute: 100
+	      minCandidateNodesPercentage: 10
+	    name: DefaultPreemption
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindingTimeout: 10m0s
+	      filterTimeout: 10s
+	      kind: DynamicResourcesArgs
+	    name: DynamicResources
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      hardPodAffinityWeight: 1
+	      ignorePreferredTermsOfExistingPods: false
+	      kind: InterPodAffinityArgs
+	    name: InterPodAffinity
+	  - args:
+	      appGraphConfigMap: netaware-appgraph
+	      collectorURL: http://collector.thesis.svc.cluster.local:8000
+	      enableOrdering: true
+	      estimator: marchese
+	      freshSeconds: 10
+	      jRef: 0
+	      minSamples: 100
+	      namespace: thesis
+	      operationConfigMap: netaware-operation
+	      percentile: 0.95
+	      rateWindowSeconds: 60
+	      waitTimeoutSeconds: 60
+	      windowSeconds: 120
+	    name: NetworkAware
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeAffinityArgs
+	    name: NodeAffinity
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesBalancedAllocationArgs
+	      resources:
+	      - name: cpu
+	        weight: 1
+	      - name: memory
+	        weight: 1
+	    name: NodeResourcesBalancedAllocation
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      kind: NodeResourcesFitArgs
+	      scoringStrategy:
+	        resources:
+	        - name: cpu
+	          weight: 1
+	        - name: memory
+	          weight: 1
+	        type: LeastAllocated
+	    name: NodeResourcesFit
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      defaultingType: System
+	      kind: PodTopologySpreadArgs
+	    name: PodTopologySpread
+	  - args:
+	      apiVersion: kubescheduler.config.k8s.io/v1
+	      bindTimeoutSeconds: 600
+	      kind: VolumeBindingArgs
+	    name: VolumeBinding
+	  plugins:
+	    bind: {}
+	    filter: {}
+	    multiPoint:
+	      enabled:
+	      - name: SchedulingGates
+	        weight: 0
+	      - name: PrioritySort
+	        weight: 0
+	      - name: NodeUnschedulable
+	        weight: 0
+	      - name: NodeName
+	        weight: 0
+	      - name: TaintToleration
+	        weight: 3
+	      - name: NodeAffinity
+	        weight: 2
+	      - name: NodePorts
+	        weight: 0
+	      - name: NodeResourcesFit
+	        weight: 1
+	      - name: VolumeRestrictions
+	        weight: 0
+	      - name: NodeVolumeLimits
+	        weight: 0
+	      - name: VolumeBinding
+	        weight: 0
+	      - name: VolumeZone
+	        weight: 0
+	      - name: PodTopologySpread
+	        weight: 2
+	      - name: InterPodAffinity
+	        weight: 2
+	      - name: DynamicResources
+	        weight: 2
+	      - name: DefaultPreemption
+	        weight: 0
+	      - name: NodeResourcesBalancedAllocation
+	        weight: 1
+	      - name: ImageLocality
+	        weight: 1
+	      - name: DefaultBinder
+	        weight: 0
+	      - name: NodeDeclaredFeatures
+	        weight: 0
+	      - name: NetworkAware
+	        weight: 5
+	    permit: {}
+	    placementGenerate: {}
+	    placementScore: {}
+	    postBind: {}
+	    postFilter: {}
+	    preBind: {}
+	    preEnqueue: {}
+	    preFilter: {}
+	    preScore: {}
+	    queueSort: {}
+	    reserve: {}
+	    score: {}
+	  schedulerName: netaware-marchese
+ >
+I1105 12:24:14.781536       1 server.go:178] "Starting Kubernetes Scheduler" version="v0.0.0-master+$Format:%H$"
+I1105 12:24:14.781567       1 server.go:180] "Golang settings" GOGC="" GOMAXPROCS="" GOTRACEBACK=""
+I1105 12:24:14.785202       1 requestheader_controller.go:180] Starting RequestHeaderAuthRequestController
+I1105 12:24:14.785224       1 shared_informer.go:402] "Waiting for caches to sync"
+I1105 12:24:14.785259       1 tlsconfig.go:203] "Loaded serving cert" certName="Generated self signed cert" certDetail="\"localhost@1793881454\" [serving] validServingFor=[127.0.0.1,localhost,localhost] issuer=\"localhost-ca@1793881454\" (2026-11-05 11:24:14 +0000 UTC to 2027-11-05 11:24:14 +0000 UTC (now=2026-11-05 12:24:14.785245377 +0000 UTC))"
+I1105 12:24:14.785276       1 secure_serving.go:214] Serving securely on [::]:10259
+I1105 12:24:14.785276       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::client-ca-file"
+I1105 12:24:14.785283       1 shared_informer.go:402] "Waiting for caches to sync"
+I1105 12:24:14.785289       1 configmap_cafile_content.go:205] "Starting controller" name="client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file"
+I1105 12:24:14.785307       1 shared_informer.go:402] "Waiting for caches to sync"
+I1105 12:24:14.785358       1 tlsconfig.go:243] "Starting DynamicServingCertificateController"
+I1105 12:24:14.793040       1 reflector.go:507] "Caches populated" type="*v1.StorageClass" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.794091       1 reflector.go:507] "Caches populated" type="*v1.CSIDriver" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.794112       1 reflector.go:507] "Caches populated" type="*v1.ResourceSlice" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.795289       1 reflector.go:507] "Caches populated" type="*v1.PersistentVolume" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.795300       1 reflector.go:507] "Caches populated" type="*v1.StatefulSet" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.795440       1 reflector.go:507] "Caches populated" type="*v1.Namespace" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.796316       1 reflector.go:507] "Caches populated" type="*v1.Service" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.796364       1 reflector.go:507] "Caches populated" type="*v1.VolumeAttachment" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.796373       1 reflector.go:507] "Caches populated" type="*v1.Node" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.796466       1 node_tree.go:65] "Added node to NodeTree" node="desktop-control-plane" zone=""
+I1105 12:24:14.796552       1 node_tree.go:65] "Added node to NodeTree" node="desktop-worker" zone=""
+I1105 12:24:14.796584       1 node_tree.go:65] "Added node to NodeTree" node="desktop-worker2" zone=""
+I1105 12:24:14.796595       1 node_tree.go:65] "Added node to NodeTree" node="desktop-worker3" zone=""
+I1105 12:24:14.798686       1 reflector.go:507] "Caches populated" type="*v1.ReplicationController" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.798856       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.798863       1 reflector.go:507] "Caches populated" type="*v1.CSIStorageCapacity" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799013       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799145       1 reflector.go:507] "Caches populated" type="*v1.ConfigMap" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799253       1 reflector.go:507] "Caches populated" type="*v1.DeviceClass" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799326       1 reflector.go:507] "Caches populated" type="*v1.ResourceClaim" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799417       1 reflector.go:507] "Caches populated" type="*v1.CSINode" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.799463       1 reflector.go:507] "Caches populated" type="*v1.PersistentVolumeClaim" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.800371       1 reflector.go:507] "Caches populated" type="*v1.ReplicaSet" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.801208       1 reflector.go:507] "Caches populated" type="*v1.PodDisruptionBudget" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.802877       1 reflector.go:507] "Caches populated" type="*v1.Pod" reflector="k8s.io/client-go@v0.36.1/tools/cache/reflector.go:343"
+I1105 12:24:14.886179       1 shared_informer.go:409] "Caches are synced"
+I1105 12:24:14.886239       1 shared_informer.go:409] "Caches are synced"
+I1105 12:24:14.886260       1 shared_informer.go:409] "Caches are synced"
+I1105 12:24:14.886402       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"front-proxy-ca\" [] validServingFor=[front-proxy-ca] issuer=\"<self>\" (2026-09-24 12:57:28 +0000 UTC to 2036-09-21 13:02:28 +0000 UTC (now=2026-11-05 12:24:14.886382979 +0000 UTC))"
+I1105 12:24:14.886652       1 tlsconfig.go:203] "Loaded serving cert" certName="Generated self signed cert" certDetail="\"localhost@1793881454\" [serving] validServingFor=[127.0.0.1,localhost,localhost] issuer=\"localhost-ca@1793881454\" (2026-11-05 11:24:14 +0000 UTC to 2027-11-05 11:24:14 +0000 UTC (now=2026-11-05 12:24:14.886646285 +0000 UTC))"
+I1105 12:24:14.886713       1 tlsconfig.go:181] "Loaded client CA" index=0 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"kubernetes\" [] validServingFor=[kubernetes] issuer=\"<self>\" (2026-09-24 12:57:28 +0000 UTC to 2036-09-21 13:02:28 +0000 UTC (now=2026-11-05 12:24:14.886709214 +0000 UTC))"
+I1105 12:24:14.886723       1 tlsconfig.go:181] "Loaded client CA" index=1 certName="client-ca::kube-system::extension-apiserver-authentication::client-ca-file,client-ca::kube-system::extension-apiserver-authentication::requestheader-client-ca-file" certDetail="\"front-proxy-ca\" [] validServingFor=[front-proxy-ca] issuer=\"<self>\" (2026-09-24 12:57:28 +0000 UTC to 2036-09-21 13:02:28 +0000 UTC (now=2026-11-05 12:24:14.886720915 +0000 UTC))"
+I1105 12:24:14.887174       1 tlsconfig.go:203] "Loaded serving cert" certName="Generated self signed cert" certDetail="\"localhost@1793881454\" [serving] validServingFor=[127.0.0.1,localhost,localhost] issuer=\"localhost-ca@1793881454\" (2026-11-05 11:24:14 +0000 UTC to 2027-11-05 11:24:14 +0000 UTC (now=2026-11-05 12:24:14.887162969 +0000 UTC))"
+I1105 12:26:52.538733       1 schedule_one.go:481] "Successfully bound pod to node" pod="thesis/service-a-787b78c6cd-g9qcl" node="desktop-worker" evaluatedNodes=4 feasibleNodes=1
+I1105 12:26:52.549708       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.549932       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:52.549997       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.576043       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.576163       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:52.576202       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.591769       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.591891       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:52.591931       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.623003       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.623104       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:52.623133       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.638330       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.638459       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:52.638498       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.656257       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.656343       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:52.656375       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:52.657557       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:52.657624       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:52.657695       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.240436       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.240586       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:53.240628       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.241086       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.241207       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:53.241245       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.241680       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.241795       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:53.241828       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (1s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.451970       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.452110       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.452135       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.698256       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.698358       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:53.698401       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.717918       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.718015       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:53.718064       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.729430       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.729568       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:53.729603       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.740212       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.740310       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:53.740347       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.741003       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.741064       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:53.741092       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:53.741397       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:53.741489       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-b-5d978cf46c-65p5g"
+I1105 12:26:53.741521       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-b-5d978cf46c-65p5g" err="0/4 nodes are available: waiting for predecessors [service-a] (2s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:54.451916       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:54.451983       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:54.452000       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.451797       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.451873       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.451883       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.692458       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.692571       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:55.692604       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.702492       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.702560       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:55.702578       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.712343       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.712761       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.724869       1 plugin.go:417] "NetworkAware PreScore" pod="thesis/service-b-5d978cf46c-65p5g" service="service-b" estimator="p95" bestNetworkNode="desktop-worker" neutralReason="" nodes="[{\"node\":\"desktop-worker\",\"complete\":true,\"J\":0,\"N_ms\":{\"abc\":0},\"score\":100},{\"node\":\"desktop-worker2\",\"complete\":true,\"J\":0.0525,\"N_ms\":{\"abc\":10.5},\"score\":65},{\"node\":\"desktop-worker3\",\"complete\":true,\"J\":0.152,\"N_ms\":{\"abc\":30.4},\"score\":0}]" durationMs=12.095
+I1105 12:26:55.725795       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.725930       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:55.725963       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.726330       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.726505       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:55.726583       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.733553       1 schedule_one.go:481] "Successfully bound pod to node" pod="thesis/service-b-5d978cf46c-65p5g" node="desktop-worker" evaluatedNodes=4 feasibleNodes=3
+I1105 12:26:55.734117       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.734191       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:55.734263       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.734664       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.734721       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:55.734744       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.752627       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.752765       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:55.752806       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:55.753351       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:55.753429       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:55.753449       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:56.451866       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.452040       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.491933       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.492043       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:56.492087       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:56.492619       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.492693       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:56.492723       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (4s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:56.875670       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.875751       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-kgd76"
+I1105 12:26:56.875786       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-kgd76" err="0/4 nodes are available: waiting for predecessors [service-b] (5s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:56.895902       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.896008       1 preemption.go:136] "No preemption candidate is found; preemption is not helpful for scheduling" pod="thesis/service-c-67d7fb4d94-bnvkn"
+I1105 12:26:56.896057       1 schedule_one.go:1239] "Unable to schedule pod; no fit; waiting" pod="thesis/service-c-67d7fb4d94-bnvkn" err="0/4 nodes are available: waiting for predecessors [service-b] (5s of T_wait=60s). no new claims to deallocate, preemption: 0/4 nodes are available: 4 Preemption is not helpful for scheduling."
+I1105 12:26:56.920367       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.927303       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.941873       1 plugin.go:417] "NetworkAware PreScore" pod="thesis/service-c-67d7fb4d94-kgd76" service="service-c" estimator="p95" bestNetworkNode="desktop-worker" neutralReason="" nodes="[{\"node\":\"desktop-worker\",\"complete\":true,\"J\":0,\"N_ms\":{\"abc\":0},\"score\":100},{\"node\":\"desktop-worker2\",\"complete\":true,\"J\":0.106,\"N_ms\":{\"abc\":21.2},\"score\":65},{\"node\":\"desktop-worker3\",\"complete\":true,\"J\":0.304,\"N_ms\":{\"abc\":60.8},\"score\":0}]" durationMs=14.574
+I1105 12:26:56.943249       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.943791       1 listers.go:78] "Warning: can not retrieve list of objects using index" err="Index with name namespace does not exist"
+I1105 12:26:56.970331       1 plugin.go:417] "NetworkAware PreScore" pod="thesis/service-c-67d7fb4d94-bnvkn" service="service-c" estimator="p95" bestNetworkNode="desktop-worker2" neutralReason="" nodes="[{\"node\":\"desktop-worker2\",\"complete\":true,\"J\":0.106,\"N_ms\":{\"abc\":21.2},\"score\":100},{\"node\":\"desktop-worker3\",\"complete\":true,\"J\":0.304,\"N_ms\":{\"abc\":60.8},\"score\":0}]" durationMs=26.56
+I1105 12:26:56.990737       1 schedule_one.go:481] "Successfully bound pod to node" pod="thesis/service-c-67d7fb4d94-kgd76" node="desktop-worker" evaluatedNodes=4 feasibleNodes=3
+I1105 12:26:57.004743       1 schedule_one.go:481] "Successfully bound pod to node" pod="thesis/service-c-67d7fb4d94-bnvkn" node="desktop-worker2" evaluatedNodes=4 feasibleNodes=2

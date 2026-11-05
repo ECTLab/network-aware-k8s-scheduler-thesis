@@ -61,7 +61,7 @@ docs/              thesis (LaTeX), presentations, progress log
 | Persistence counter `κ_c`, `K` | `rescheduler.State.UpdateKappa` |
 | Make-before-break with `pod-deletion-cost` | `Controller.makeBeforeBreak` |
 | Chain lock `T_cd`, window reset, post-check `η`, ban `T_ban` | `Controller.proposedStep`, `runPostChecks` |
-| Marchese–Tomarchio baseline: cost `Σ k_j·mean RTT·(r_e+1)/S_c`, eviction of the Pod with the largest positive improvement, at most one per review, `minReplicas`=2, delete first | `netcost.MarcheseCost`, profile `netaware-marchese`, `rescheduler.SelectMarchese`, `Controller.evict` |
+| Marchese–Tomarchio baseline: cost `Σ k_j·mean RTT·(r_e/(K_p·K_q)+1)/S_c` (ICSOC 2024, Alg. 1), eviction of the Pod with the largest positive improvement, at most one per review, `minReplicas`=2, delete first | `netcost.MarcheseCost`, profile `netaware-marchese`, `rescheduler.SelectMarchese`, `Controller.evict` |
 | Predicted chain cost vs measured `R_95` (RQ4) | `netcost.ChainTotal`, `review` events |
 
 The numerical example of Chapter 3 is reproduced by unit tests
@@ -85,7 +85,7 @@ default scoring plugins (weight `w_net` = 5). `netaware-p95`, `-mean` and
 `-last` differ only in the edge-delay estimator; `netaware-marchese` uses
 the communication cost of Marchese and Tomarchio (ICSOC 2024): mean
 latency to every replica of the dependent services weighted by
-`(r_e + 1)/S_c`, with plain min-max normalisation.
+`(rps + 1)/S_c` with the pairwise rate `rps = r_e/(K_p·K_q)`, with plain min-max normalisation.
 
 ## Running the experiments
 
