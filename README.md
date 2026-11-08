@@ -125,7 +125,6 @@ experiments/         netem.py, scenarios/, run_experiment.py, run_all.py, analyz
 scripts/             build-images.ps1, setup-cluster.ps1, run-baselines.ps1
 results/             raw data of all runs: results/<scenario>/<scheduler>+<mode>[+tag]/rep<k>/
                      plus results/<scenario>/analysis/ (tables) and the campaign logs
-datasets/            pilot RTT datasets (not used by the final pipeline; see datasets/README.md)
 docs/latex/AUTthesis LaTeX source and PDF of the thesis (AUT template, XePersian)
 docs/progress/       development log
 ```

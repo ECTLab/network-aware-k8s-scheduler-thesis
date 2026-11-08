@@ -1,2 +1,0 @@
-"scenario","source_node","destination_node","worker_with_netem","interface","start_id","end_id","start_time_utc","end_time_utc","sample_count","sampling_interval_seconds"
-"bursty","desktop-worker2","desktop-worker","desktop-worker2","eth0","89204","89644","2026-09-27T08:35:33.4667679Z","2026-09-27T08:38:04.2905108Z","72","2"

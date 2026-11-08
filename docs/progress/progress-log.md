@@ -23,7 +23,8 @@ chain lock, window reset, post-check and bans).
   cluster setup, per-path netem (node IP + Pod CIDR), scenarios per
   research question, experiment runner and analysis.
 - Pilot implementation removed (scheduler-plugin, latency-collector,
-  kubernetes, scenarios, prediction pilot); pilot RTT datasets kept.
+  kubernetes, scenarios, prediction pilot); pilot RTT datasets kept
+  (later removed as well: unused by the final pipeline and the thesis).
 - Chapter 4 LaTeX draft: implementation, setup, methods, scenarios;
   results sections pending.
 
