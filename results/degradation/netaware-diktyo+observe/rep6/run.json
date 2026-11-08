@@ -1,0 +1,146 @@
+{
+  "scenario": {
+    "name": "degradation",
+    "description": "Stable start as in 'stable'; 180 s after the load starts, every path between the node of service-b and the nodes of remote service-c replicas degrades to +150 ms. Tests adaptive redeployment (RQ3, RQ4, RQ6).",
+    "warmup_s": 150,
+    "settle_s": 30,
+    "rate": 20,
+    "loadgen_warmup_s": 30,
+    "duration_s": 900,
+    "pin": {
+      "service-a": "worker1"
+    },
+    "network": [
+      {
+        "a": "worker1",
+        "b": "worker2",
+        "delay_ms": 10
+      },
+      {
+        "a": "worker1",
+        "b": "worker3",
+        "delay_ms": 30
+      },
+      {
+        "a": "worker2",
+        "b": "worker3",
+        "delay_ms": 20
+      }
+    ],
+    "pulses": [],
+    "events": [
+      {
+        "at_s": 180,
+        "type": "net-between",
+        "from_service": "service-b",
+        "to_service": "service-c",
+        "delay_ms": 150
+      }
+    ]
+  },
+  "scheduler": "netaware-diktyo",
+  "mode": "observe",
+  "rep": 6,
+  "tag": "",
+  "rate": 20,
+  "duration_s": 900,
+  "loadgen_warmup_s": 30,
+  "t_network": 1793975551.4751854,
+  "t_job": 1793975734.4045494,
+  "t_end": 1793976671.6205156,
+  "measure_start_host": 1793975764.4045494,
+  "clock_offset_cluster_minus_host_s": -0.007112264633178711,
+  "nodes": {
+    "worker1": {
+      "name": "desktop-worker",
+      "ip": "172.18.0.5",
+      "podcidr": "10.244.2.0/24",
+      "alias": "worker1",
+      "index": 0
+    },
+    "worker2": {
+      "name": "desktop-worker2",
+      "ip": "172.18.0.4",
+      "podcidr": "10.244.4.0/24",
+      "alias": "worker2",
+      "index": 1
+    },
+    "worker3": {
+      "name": "desktop-worker3",
+      "ip": "172.18.0.2",
+      "podcidr": "10.244.1.0/24",
+      "alias": "worker3",
+      "index": 2
+    }
+  },
+  "scheduler_config_hash": "acfcd146915d9357",
+  "scheduler_args": {},
+  "w_net": null,
+  "controller_env": {
+    "MODE": "observe",
+    "NAMESPACE": "thesis",
+    "COLLECTOR_URL": "http://collector.thesis.svc.cluster.local:8000",
+    "NODE_SELECTOR": "thesis-worker=true",
+    "REVIEW_SECONDS": "15",
+    "ESTIMATOR": "p95",
+    "WINDOW_SECONDS": "120",
+    "FRESH_SECONDS": "10",
+    "MIN_SAMPLES": "100",
+    "RESPONSE_WINDOW_SECONDS": "60",
+    "MIN_RESPONSE_SAMPLES": "200",
+    "DELTA_MS": "5",
+    "RHO": "0.3",
+    "BETA": "0.5",
+    "K": "2",
+    "COOLDOWN_SECONDS": "150",
+    "READY_TIMEOUT_SECONDS": "90",
+    "BAN_SECONDS": "600",
+    "ETA": "0.5",
+    "DRY_RUN": "false"
+  },
+  "replicas": {
+    "A": 1,
+    "B": 1,
+    "C": 2
+  },
+  "events": [
+    {
+      "ts": 1793975704.295914,
+      "kind": "deployed",
+      "seconds": 2.8,
+      "placement": {
+        "service-a-855d65f844-rmp7p": "desktop-worker",
+        "service-b-67fdf75955-42djl": "desktop-worker",
+        "service-c-566bb989fb-g9tfx": "desktop-worker2",
+        "service-c-566bb989fb-wsmgz": "desktop-worker"
+      }
+    },
+    {
+      "ts": 1793975914.5975053,
+      "kind": "event-net-between",
+      "pairs": [
+        {
+          "a": "worker1",
+          "b": "worker2",
+          "delay_ms": 150,
+          "jitter_ms": 0
+        }
+      ]
+    }
+  ],
+  "loadgen_summary": {
+    "count": 18000,
+    "dropped": 0,
+    "duration_s": 900,
+    "end_unix": 1793976665.1426785,
+    "error_rate": 0,
+    "errors": 0,
+    "mean_ms": 132.98516566666723,
+    "p50_ms": 156.079,
+    "p95_ms": 306.59,
+    "p99_ms": 307.031,
+    "rate": 20,
+    "start_unix": 1793975764.9383526,
+    "url": "http://service-a:5000/work"
+  }
+}

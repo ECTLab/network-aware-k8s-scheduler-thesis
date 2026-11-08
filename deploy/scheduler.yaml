@@ -162,6 +162,29 @@ data:
               waitTimeoutSeconds: 60
               enableOrdering: true
               rateWindowSeconds: 60
+      - schedulerName: netaware-diktyo
+        plugins:
+          multiPoint:
+            enabled:
+              - name: NetworkAware
+                weight: 5
+        pluginConfig:
+          - name: NetworkAware
+            args:
+              estimator: diktyo      # Diktyo NetworkOverhead: Filter (violated > satisfied) + Score (sum of p90 costs)
+              percentile: 0.95
+              collectorURL: http://collector.thesis.svc.cluster.local:8000
+              namespace: thesis
+              appGraphConfigMap: netaware-appgraph
+              operationConfigMap: netaware-operation
+              windowSeconds: 120
+              freshSeconds: 10
+              minSamples: 100
+              jRef: 0                # unused: NormalizeScore of the upstream plugin
+              waitTimeoutSeconds: 60
+              enableOrdering: true
+              dependencyOrder: dependencies   # callees first (ReverseKahn order of TopologicalSort)
+              rateWindowSeconds: 60
 ---
 apiVersion: apps/v1
 kind: Deployment

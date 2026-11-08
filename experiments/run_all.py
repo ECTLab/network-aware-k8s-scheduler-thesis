@@ -7,7 +7,8 @@ for the scenario. Re-running the script continues where it stopped.
   python experiments/run_all.py --only rq2,rq3  # selected phases
   python experiments/run_all.py --list          # show the plan and the estimated time
 
-Repetitions per configuration: 3 (sensitivity variants: 2).
+Repetitions per configuration: 3 (sensitivity variants: 2; Diktyo-based
+baselines in stable, tail-heavy and degradation: 6, phase base6).
 """
 
 import argparse
@@ -38,6 +39,19 @@ PLAN = [
     ("rq6", "non-network", ["--methods", "netaware-p95:proposed", "--set", "RHO=0.5", "--tag", "rho0.5",
                             "--reps", "2"], 2, 19.5),
     ("rq5cpu", "non-network-cpu", ["--preset", "redeploy", "--reps", "3"], 9, 19.5),
+    # Diktyo / Kinitos baselines (added after the main campaign had started;
+    # need the images with the netaware-diktyo profile and the kinitos mode)
+    ("base", "stable", ["--preset", "placement-diktyo", "--reps", "3"], 3, 14.5),
+    ("base", "tail-heavy", ["--preset", "placement-diktyo", "--reps", "3"], 3, 14.5),
+    ("base", "degradation", ["--preset", "redeploy-kinitos", "--reps", "3"], 6, 19.5),
+    ("base", "non-network", ["--methods", "netaware-diktyo:kinitos", "--reps", "3"], 3, 19.5),
+    # Repetitions 4-6 of the Diktyo-based baselines. Their initial placement is
+    # bimodal: the leaf C has no dependencies (placed network-agnostically) and
+    # B follows the C replica that is bound first (GetScheduledList), so three
+    # repetitions estimate the frequency of the two outcomes poorly.
+    ("base6", "tail-heavy", ["--preset", "placement-diktyo", "--reps", "3", "--first-rep", "4"], 3, 14.5),
+    ("base6", "degradation", ["--preset", "redeploy-kinitos", "--reps", "3", "--first-rep", "4"], 6, 19.5),
+    ("base6", "stable", ["--preset", "placement-diktyo", "--reps", "3", "--first-rep", "4"], 3, 14.5),
 ]
 
 
@@ -47,7 +61,7 @@ def log(msg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", help="comma-separated phases (rq2,rq3,rq5,rq6,rq5cpu)")
+    ap.add_argument("--only", help="comma-separated phases (rq2,rq3,rq5,rq6,rq5cpu,base,base6)")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--results", default="results")
     args = ap.parse_args()

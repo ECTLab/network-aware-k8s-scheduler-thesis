@@ -7,6 +7,12 @@
 //	PreScore   J(p,n) for F_v(p) and min-max scores with floor J_ref,
 //	           stored in CycleState
 //	Score      returns the stored score (no NormalizeScore needed)
+//
+// With estimator "diktyo" the same extension points re-implement the
+// Diktyo baseline (upstream NetworkOverhead plugin): PreFilter computes
+// satisfied/violated maxNetworkCost requirements and the accumulated p90
+// cost per node, Filter rejects nodes with violated > satisfied, and the
+// accumulated cost is min-max normalised as in NormalizeScore.
 package plugin
 
 import (
@@ -39,6 +45,7 @@ const Name = "NetworkAware"
 const (
 	preFilterKey fwk.StateKey = Name + "/prefilter"
 	preScoreKey  fwk.StateKey = Name + "/prescore"
+	diktyoKey    fwk.StateKey = Name + "/diktyo"
 )
 
 var (
@@ -153,6 +160,38 @@ func (pl *NetworkAware) cachedRates(ctx context.Context) *netcost.Rates {
 	return r
 }
 
+func (pl *NetworkAware) isDiktyo() bool {
+	return pl.params.Estimator == netcost.EstimatorDiktyo
+}
+
+// missingOrder returns the microservices that must be scheduled before a
+// Pod of `service` but are not yet: the predecessors without a ready
+// replica (default order) or the AppGroup dependencies without a scheduled
+// Pod ("dependencies" order, Diktyo baseline).
+func (pl *NetworkAware) missingOrder(g *appgraph.Graph, service, ns string) []string {
+	if pl.args.DependencyOrder != OrderDependencies {
+		return pl.missingPredecessors(g, service, ns)
+	}
+	var missing []string
+	for _, d := range g.Dependencies(service) {
+		sel := labels.SelectorFromSet(labels.Set{g.ServiceLabel: d.Service})
+		pods, err := pl.podLister.Pods(ns).List(sel)
+		scheduled := false
+		if err == nil {
+			for _, p := range pods {
+				if p.Spec.NodeName != "" && p.DeletionTimestamp == nil {
+					scheduled = true
+					break
+				}
+			}
+		}
+		if !scheduled {
+			missing = append(missing, d.Service)
+		}
+	}
+	return missing
+}
+
 // missingPredecessors returns Pred(p) services without a ready replica.
 func (pl *NetworkAware) missingPredecessors(g *appgraph.Graph, service, ns string) []string {
 	var missing []string
@@ -203,7 +242,7 @@ func (pl *NetworkAware) activator(ctx context.Context) {
 				continue
 			}
 			timedOut := time.Since(cur.CreationTimestamp.Time) >= pl.args.waitTimeout()
-			ready := err == nil && len(pl.missingPredecessors(g, cluster.ServiceOf(cur, g.ServiceLabel), cur.Namespace)) == 0
+			ready := err == nil && len(pl.missingOrder(g, cluster.ServiceOf(cur, g.ServiceLabel), cur.Namespace)) == 0
 			if timedOut || ready || err != nil {
 				toActivate[key] = cur
 				delete(pl.waiting, key)
@@ -268,7 +307,7 @@ func (pl *NetworkAware) PreFilter(ctx context.Context, state fwk.CycleState, pod
 		klog.FromContext(ctx).Info("NetworkAware: pinning replacement replica", "pod", podKey(pod), "target", target)
 		return &fwk.PreFilterResult{NodeNames: sets.New(target)}, nil
 	}
-	if !*pl.args.EnableOrdering {
+	if !*pl.args.EnableOrdering && !pl.isDiktyo() {
 		return nil, fwk.NewStatus(fwk.Skip)
 	}
 	g, err := pl.graph()
@@ -279,21 +318,81 @@ func (pl *NetworkAware) PreFilter(ctx context.Context, state fwk.CycleState, pod
 	if !g.HasService(svc) {
 		return nil, fwk.NewStatus(fwk.Skip)
 	}
-	missing := pl.missingPredecessors(g, svc, pod.Namespace)
-	if len(missing) == 0 {
+	if *pl.args.EnableOrdering {
+		if missing := pl.missingOrder(g, svc, pod.Namespace); len(missing) > 0 {
+			waited := time.Since(pod.CreationTimestamp.Time)
+			if waited < pl.args.waitTimeout() {
+				pl.mu.Lock()
+				pl.waiting[podKey(pod)] = pod
+				pl.mu.Unlock()
+				return nil, fwk.NewStatus(fwk.UnschedulableAndUnresolvable,
+					fmt.Sprintf("waiting for %s %v (%.0fs of T_wait=%.0fs)", pl.args.DependencyOrder, missing,
+						waited.Seconds(), pl.args.WaitTimeoutSeconds))
+			}
+			klog.FromContext(ctx).Info("NetworkAware: T_wait elapsed, scheduling without the required order",
+				"pod", podKey(pod), "missing", missing)
+		}
+	}
+	if pl.isDiktyo() {
+		return pl.diktyoPreFilter(ctx, state, pod, g, svc)
+	}
+	return nil, fwk.NewStatus(fwk.Skip)
+}
+
+// diktyoState is the PreFilter state of the Diktyo baseline.
+type diktyoState struct {
+	Equal  bool // scoreEqually: no dependency scheduled or no evidence source
+	Reason string
+	Nodes  map[string]netcost.DiktyoNode
+}
+
+func (s *diktyoState) Clone() fwk.StateData {
+	c := &diktyoState{Equal: s.Equal, Reason: s.Reason, Nodes: make(map[string]netcost.DiktyoNode, len(s.Nodes))}
+	for k, v := range s.Nodes {
+		c.Nodes[k] = v
+	}
+	return c
+}
+
+// diktyoPreFilter reproduces NetworkOverhead.PreFilter: for every node,
+// the satisfied and violated maxNetworkCost requirements of the Pod's
+// dependency list and the accumulated cost to the scheduled Pods of its
+// dependencies.
+func (pl *NetworkAware) diktyoPreFilter(ctx context.Context, state fwk.CycleState, pod *v1.Pod,
+	g *appgraph.Graph, svc string) (*fwk.PreFilterResult, *fwk.Status) {
+	st := &diktyoState{Equal: true}
+	defer func() { state.Write(diktyoKey, st) }()
+	deps := g.Dependencies(svc)
+	if len(deps) == 0 {
+		st.Reason = "pod has no dependencies"
 		return nil, fwk.NewStatus(fwk.Skip)
 	}
-	waited := time.Since(pod.CreationTimestamp.Time)
-	if waited >= pl.args.waitTimeout() {
-		klog.FromContext(ctx).Info("NetworkAware: T_wait elapsed, scheduling without predecessors",
-			"pod", podKey(pod), "missing", missing)
+	pods, err := pl.podLister.Pods(pod.Namespace).List(labels.Everything())
+	if err != nil {
+		st.Reason = "pod lister: " + err.Error()
 		return nil, fwk.NewStatus(fwk.Skip)
 	}
-	pl.mu.Lock()
-	pl.waiting[podKey(pod)] = pod
-	pl.mu.Unlock()
-	return nil, fwk.NewStatus(fwk.UnschedulableAndUnresolvable,
-		fmt.Sprintf("waiting for predecessors %v (%.0fs of T_wait=%.0fs)", missing, waited.Seconds(), pl.args.WaitTimeoutSeconds))
+	scheduled := cluster.ScheduledPods(pods, g.ServiceLabel, map[string]bool{string(pod.UID): true})
+	if !netcost.DiktyoHasScheduledDependency(deps, scheduled) {
+		st.Reason = "no dependency scheduled yet"
+		return nil, fwk.NewStatus(fwk.Skip)
+	}
+	snap, err := pl.tel.Windows(ctx, pl.args.WindowSeconds)
+	if err != nil {
+		st.Reason = "collector unavailable: " + err.Error()
+		return nil, fwk.NewStatus(fwk.Skip)
+	}
+	infos, err := pl.handle.SnapshotSharedLister().NodeInfos().List()
+	if err != nil {
+		return nil, fwk.AsStatus(err)
+	}
+	st.Equal, st.Nodes = false, make(map[string]netcost.DiktyoNode, len(infos))
+	for _, ni := range infos {
+		if n := ni.Node(); n != nil {
+			st.Nodes[n.Name] = netcost.DiktyoEvaluate(snap, pl.params.Validity, n.Name, deps, scheduled)
+		}
+	}
+	return nil, nil
 }
 
 // PreFilterExtensions is not needed.
@@ -303,6 +402,15 @@ func (pl *NetworkAware) PreFilterExtensions() fwk.PreFilterExtensions { return n
 // (The optional bandwidth constraint B_e^min is disabled in the baseline
 // configuration of the thesis and therefore not implemented.)
 func (pl *NetworkAware) Filter(_ context.Context, state fwk.CycleState, _ *v1.Pod, nodeInfo fwk.NodeInfo) *fwk.Status {
+	if data, err := state.Read(diktyoKey); err == nil {
+		if s, ok := data.(*diktyoState); ok && !s.Equal && nodeInfo.Node() != nil {
+			if d, ok := s.Nodes[nodeInfo.Node().Name]; ok && !d.Feasible() {
+				return fwk.NewStatus(fwk.Unschedulable, fmt.Sprintf(
+					"node does not meet the network requirements of the dependencies: satisfied %d, violated %d",
+					d.Satisfied, d.Violated))
+			}
+		}
+	}
 	data, err := state.Read(preFilterKey)
 	if err != nil {
 		return nil
@@ -363,6 +471,10 @@ func (pl *NetworkAware) PreScore(ctx context.Context, state fwk.CycleState, pod 
 		}
 	}
 	sort.Strings(names)
+	if pl.isDiktyo() {
+		pl.diktyoPreScore(ctx, state, pod, svc, names, start)
+		return nil
+	}
 
 	pods, err := pl.podLister.Pods(pod.Namespace).List(labels.Everything())
 	if err != nil {
@@ -451,3 +563,71 @@ func (pl *NetworkAware) Score(_ context.Context, state fwk.CycleState, _ *v1.Pod
 
 // ScoreExtensions: normalisation already happens in PreScore.
 func (pl *NetworkAware) ScoreExtensions() fwk.ScoreExtensions { return nil }
+
+type diktyoLog struct {
+	Node      string  `json:"node"`
+	Complete  bool    `json:"complete"`
+	J         float64 `json:"J"` // accumulated cost (ms), for uniform logs
+	Satisfied int64   `json:"satisfied"`
+	Violated  int64   `json:"violated"`
+	Score     int64   `json:"score"`
+}
+
+// diktyoPreScore turns the accumulated costs of the feasible nodes into
+// scores (NormalizeScore of the upstream plugin) and logs them.
+func (pl *NetworkAware) diktyoPreScore(ctx context.Context, state fwk.CycleState, pod *v1.Pod, svc string,
+	names []string, start time.Time) {
+	st := &diktyoState{Equal: true, Reason: "no PreFilter state"}
+	if data, err := state.Read(diktyoKey); err == nil {
+		if s, ok := data.(*diktyoState); ok {
+			st = s
+		}
+	}
+	scores := make(map[string]int64, len(names))
+	if !st.Equal {
+		costs := map[string]int64{}
+		for _, n := range names {
+			if d, ok := st.Nodes[n]; ok {
+				costs[n] = d.Cost
+			}
+		}
+		for n, v := range netcost.DiktyoScores(costs) {
+			scores[n] = v
+		}
+	}
+	for _, n := range names {
+		if _, ok := scores[n]; !ok {
+			scores[n] = 0 // scoreEqually: framework.MinNodeScore for every node
+		}
+	}
+	state.Write(preScoreKey, &preScoreState{Scores: scores})
+
+	best, bestC := "", int64(0)
+	var details []diktyoLog
+	for _, n := range names {
+		d, ok := st.Nodes[n]
+		if ok && (best == "" || d.Cost < bestC) {
+			best, bestC = n, d.Cost
+		}
+		details = append(details, diktyoLog{Node: n, Complete: ok, J: float64(d.Cost),
+			Satisfied: d.Satisfied, Violated: d.Violated, Score: scores[n]})
+	}
+	elapsed := time.Since(start)
+	logged, _ := json.Marshal(details)
+	reason := ""
+	if st.Equal {
+		reason = st.Reason
+	}
+	klog.FromContext(ctx).Info("NetworkAware PreScore",
+		"pod", podKey(pod), "service", svc, "estimator", pl.args.Estimator,
+		"bestNetworkNode", best, "neutralReason", reason,
+		"nodes", string(logged), "durationMs", float64(elapsed.Microseconds())/1000)
+	pl.emit(telemetry.Event{
+		TS: float64(time.Now().UnixNano()) / 1e9, Source: "scheduler", Type: "prescore",
+		Data: map[string]any{
+			"pod": podKey(pod), "service": svc, "estimator": pl.args.Estimator,
+			"best_network_node": best, "neutral_reason": reason, "nodes": details,
+			"duration_ms": float64(elapsed.Microseconds()) / 1000,
+		},
+	})
+}

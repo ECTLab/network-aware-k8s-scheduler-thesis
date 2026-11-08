@@ -56,6 +56,10 @@ bin/
 *.snm
 *.vrb
 *.idx
+*.ilg
+*.ind
+*.xdv
+*.synctex(busy)
 
 # -------------------------
 # Temporary files

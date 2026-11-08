@@ -227,6 +227,8 @@ func (c *Controller) tick(ctx context.Context) {
 		c.proposedStep(ctx, o, violating, viewMap)
 	case ModeMarchese:
 		c.marcheseStep(ctx, o, SortByExcess(views))
+	case ModeKinitos:
+		c.kinitosStep(ctx, o)
 	}
 	c.save(ctx)
 }

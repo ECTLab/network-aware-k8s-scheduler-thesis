@@ -36,11 +36,17 @@ const (
 	// needed (e.g. the predicted chain cost logged for RQ4) it behaves as
 	// the window mean.
 	EstimatorMarchese Estimator = "marchese"
+	// EstimatorDiktyo is the network cost of the Diktyo baseline (p90 of
+	// each node pair, summed over the scheduled Pods of the dependencies,
+	// see DiktyoEvaluate). Where a single edge delay is needed (logs) it
+	// behaves as the window mean.
+	EstimatorDiktyo Estimator = "diktyo"
 )
 
 // Valid reports whether the estimator name is known.
 func (e Estimator) Valid() bool {
-	return e == EstimatorP95 || e == EstimatorMean || e == EstimatorLast || e == EstimatorMarchese
+	return e == EstimatorP95 || e == EstimatorMean || e == EstimatorLast || e == EstimatorMarchese ||
+		e == EstimatorDiktyo
 }
 
 // PathWindow is W_ij(t): the valid RTT samples of one directed path in the

@@ -1,0 +1,183 @@
+# Experimental application (template rendered by experiments/run_experiment.py).
+# Placeholders (Python string.Template): SCHEDULER, REPLICAS_A/B/C, WORK_MS, NODE_SELECTOR_A/B/C
+# (NODE_SELECTOR_x is {} or e.g. {thesis-node: worker1} when a scenario pins a service)
+# No nodeSelector: placement is decided by the scheduler under test.
+# service-c replicas carry a required anti-affinity (one per node), so a
+# make-before-break move of C needs a target node without a C replica.
+# Every microservice has a ClusterIP Service and a headless Service
+# "<name>-hl" used for per-request load balancing over ready replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-a
+  namespace: thesis
+  labels: {app: service-a, app.kubernetes.io/part-of: thesis-app}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: service-a}
+  template:
+    metadata:
+      labels: {app: service-a, app.kubernetes.io/part-of: thesis-app}
+    spec:
+      schedulerName: netaware-marchese
+      nodeSelector: {thesis-node: worker1}
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: service
+          image: thesis-microservice:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          ports: [{containerPort: 5000}]
+          env:
+            - {name: SERVICE_NAME, value: service-a}
+            - {name: CHAIN, value: abc}
+            - {name: CALLS, value: "service-b=1"}
+            - {name: WORK_MS, value: "1"}
+            - {name: COLLECTOR_URL, value: "http://collector.thesis.svc.cluster.local:8000"}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 5000}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-b
+  namespace: thesis
+  labels: {app: service-b, app.kubernetes.io/part-of: thesis-app}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: service-b}
+  template:
+    metadata:
+      labels: {app: service-b, app.kubernetes.io/part-of: thesis-app}
+    spec:
+      schedulerName: netaware-marchese
+      nodeSelector: {}
+      terminationGracePeriodSeconds: 20
+      containers:
+        - name: service
+          image: thesis-microservice:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          ports: [{containerPort: 5000}]
+          env:
+            - {name: SERVICE_NAME, value: service-b}
+            - {name: CALLS, value: "service-c=2"}
+            - {name: WORK_MS, value: "1"}
+            - {name: COLLECTOR_URL, value: "http://collector.thesis.svc.cluster.local:8000"}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 5000}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-c
+  namespace: thesis
+  labels: {app: service-c, app.kubernetes.io/part-of: thesis-app}
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: service-c}
+  template:
+    metadata:
+      labels: {app: service-c, app.kubernetes.io/part-of: thesis-app}
+    spec:
+      schedulerName: netaware-marchese
+      nodeSelector: {}
+      terminationGracePeriodSeconds: 20
+      # Replicas of C on different nodes (high availability). This keeps the
+      # replica mixture pi_j relevant: B always has one remote C replica.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels: {app: service-c}
+      containers:
+        - name: service
+          image: thesis-microservice:1.0
+          imagePullPolicy: Always   # resolved via the Docker Desktop registry mirror (local images)
+          ports: [{containerPort: 5000}]
+          env:
+            - {name: SERVICE_NAME, value: service-c}
+            - {name: WORK_MS, value: "1"}
+            - {name: COLLECTOR_URL, value: "http://collector.thesis.svc.cluster.local:8000"}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - name: NODE_NAME
+              valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 5000}
+            periodSeconds: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: 5000}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 32Mi}
+            limits: {cpu: 500m, memory: 128Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-a, namespace: thesis}
+spec:
+  selector: {app: service-a}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-a-hl, namespace: thesis}
+spec:
+  clusterIP: None
+  selector: {app: service-a}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-b, namespace: thesis}
+spec:
+  selector: {app: service-b}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-b-hl, namespace: thesis}
+spec:
+  clusterIP: None
+  selector: {app: service-b}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-c, namespace: thesis}
+spec:
+  selector: {app: service-c}
+  ports: [{port: 5000, targetPort: 5000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: service-c-hl, namespace: thesis}
+spec:
+  clusterIP: None
+  selector: {app: service-c}
+  ports: [{port: 5000, targetPort: 5000}]

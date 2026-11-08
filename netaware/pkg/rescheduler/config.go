@@ -24,6 +24,10 @@ const (
 	// Tomarchio: on an SLO violation, delete the Pod with the largest
 	// positive cost improvement (mean latency, rate and SLO in the cost).
 	ModeMarchese = "marchese"
+	// ModeKinitos re-implements the NetworkOverhead descheduler of Kinitos:
+	// evict every Pod whose violated maxNetworkCost requirements outnumber
+	// the satisfied ones, if a feasible node exists (no SLO involved).
+	ModeKinitos = "kinitos"
 )
 
 // Config holds every parameter of Algorithm 2. Symbols follow Chapter 3.
@@ -93,7 +97,7 @@ func envInt(key string, def int) int {
 // manifest and the experiment runner simple.
 func BindFlags(fs *flag.FlagSet) *Config {
 	c := &Config{}
-	fs.StringVar(&c.Mode, "mode", envOr("MODE", ModeObserve), "observe | proposed | marchese [MODE]")
+	fs.StringVar(&c.Mode, "mode", envOr("MODE", ModeObserve), "observe | proposed | marchese | kinitos [MODE]")
 	fs.StringVar(&c.Namespace, "namespace", envOr("NAMESPACE", "thesis"), "application namespace [NAMESPACE]")
 	fs.StringVar(&c.AppGraphConfigMap, "appgraph-configmap", envOr("APPGRAPH_CONFIGMAP", "netaware-appgraph"), "ConfigMap with appgraph.json")
 	fs.StringVar(&c.OperationConfigMap, "operation-configmap", envOr("OPERATION_CONFIGMAP", "netaware-operation"), "ConfigMap with the active move")
@@ -135,7 +139,7 @@ func BindFlags(fs *flag.FlagSet) *Config {
 func (c *Config) Validate() (warnings []string, err error) {
 	c.ReviewPeriod = time.Duration(c.ReviewSeconds * float64(time.Second))
 	switch c.Mode {
-	case ModeObserve, ModeProposed, ModeMarchese:
+	case ModeObserve, ModeProposed, ModeMarchese, ModeKinitos:
 	default:
 		return nil, fmt.Errorf("unknown mode %q", c.Mode)
 	}
@@ -165,11 +169,12 @@ func (c *Config) Validate() (warnings []string, err error) {
 	return warnings, nil
 }
 
-// Params returns the cost-model parameters. The Marchese baseline uses
-// the window mean regardless of the configured estimator.
+// Params returns the cost-model parameters. The Marchese and Kinitos
+// baselines log the predicted chain cost with the window mean regardless
+// of the configured estimator (their decisions use their own costs).
 func (c *Config) Params() netcost.Params {
 	est := netcost.Estimator(c.Estimator)
-	if c.Mode == ModeMarchese {
+	if c.Mode == ModeMarchese || c.Mode == ModeKinitos {
 		est = netcost.EstimatorMean
 	}
 	return netcost.Params{

@@ -1,0 +1,151 @@
+[2026-11-06 16:03:58] base6 started
+base6   tail-heavy        3 runs x 14.5 min  --preset placement-diktyo --reps 3 --first-rep 4
+base6   degradation       6 runs x 19.5 min  --preset redeploy-kinitos --reps 3 --first-rep 4
+base6   stable            3 runs x 14.5 min  --preset placement-diktyo --reps 3 --first-rep 4
+estimated total: 3.4 h
+[16:03:58] === base6 tail-heavy --preset placement-diktyo --reps 3 --first-rep 4
+[16:03:58] == tail-heavy | netaware-diktyo:observe | rep 4 -> results\tail-heavy\netaware-diktyo+observe\rep4
+[16:04:18]   network applied; warm-up 150 s
+[16:06:51]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-7qp4w': 'desktop-worker', 'service-b-67fdf75955-4wrqf': 'desktop-worker', 'service-c-566bb989fb-b65v5': 'desktop-worker', 'service-c-566bb989fb-h7r4c': 'desktop-worker2'}}
+[16:07:21]   load started (20 req/s, 30+600 s)
+[16:17:59]   done: p50=8.543 p95=66.931 p99=126.878 errors=0
+[16:17:59] == tail-heavy | netaware-diktyo:observe | rep 5 -> results\tail-heavy\netaware-diktyo+observe\rep5
+[16:18:19]   network applied; warm-up 150 s
+[16:20:52]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-pwzmw': 'desktop-worker', 'service-b-67fdf75955-fjjgq': 'desktop-worker2', 'service-c-566bb989fb-26bfb': 'desktop-worker2', 'service-c-566bb989fb-5cbvc': 'desktop-worker'}}
+[16:21:22]   load started (20 req/s, 30+600 s)
+[16:31:56]   done: p50=10.899 p95=127.335 p99=187.163 errors=0
+[16:31:57] == tail-heavy | netaware-diktyo:observe | rep 6 -> results\tail-heavy\netaware-diktyo+observe\rep6
+[16:32:17]   network applied; warm-up 150 s
+[16:34:50]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-fn828': 'desktop-worker', 'service-b-67fdf75955-kjhvf': 'desktop-worker', 'service-c-566bb989fb-7mtq6': 'desktop-worker', 'service-c-566bb989fb-brvz2': 'desktop-worker2'}}
+[16:35:20]   load started (20 req/s, 30+600 s)
+[16:45:58]   done: p50=8.454 p95=66.847 p99=126.866 errors=0
+[16:45:59] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 37.929 +/- 5.174 | 53.734 +/- 6.501 | 54.580 +/- 7.559 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 55.29 [55.17, 55.37] |
+| netaware-diktyo+observe | 6 | 18.347 +/- 18.038 | 70.010 +/- 32.123 | 110.006 +/- 57.832 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.055 +/- 0.020 | 66.88 [66.81, 66.96] |
+| netaware-last+observe | 3 | 9.425 +/- 4.484 | 68.116 +/- 5.158 | 128.134 +/- 5.073 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.461 +/- 10.045 | 69.59 [69.45, 69.82] |
+| netaware-mean+observe | 3 | 9.423 +/- 4.473 | 68.128 +/- 5.535 | 128.253 +/- 5.652 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.654 +/- 7.213 | 69.76 [69.52, 70.03] |
+| netaware-p95+observe | 3 | 22.419 +/- 4.246 | 38.467 +/- 5.927 | 39.303 +/- 6.879 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.606 +/- 1.451 | 39.46 [39.36, 39.61] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 125  0.786676  0.542543
+  netaware-diktyo+observe 247  0.891905  0.848273
+    netaware-last+observe 124 -0.240787  0.642563
+    netaware-mean+observe 124  0.027179 -0.570165
+     netaware-p95+observe 125  0.527562  0.429031
+
+written to results\tail-heavy\analysis
+[16:46:05] === base6 degradation --preset redeploy-kinitos --reps 3 --first-rep 4
+[16:46:05] == degradation | netaware-diktyo:observe | rep 4 -> results\degradation\netaware-diktyo+observe\rep4
+[16:46:24]   network applied; warm-up 150 s
+[16:48:57]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-sdh84': 'desktop-worker', 'service-b-67fdf75955-pd28s': 'desktop-worker', 'service-c-566bb989fb-74f8b': 'desktop-worker', 'service-c-566bb989fb-blhn6': 'desktop-worker2'}}
+[16:49:27]   load started (20 req/s, 30+900 s)
+[16:52:28]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[17:05:06]   done: p50=156.086 p95=306.639 p99=307.033 errors=0
+[17:05:06] == degradation | netaware-diktyo:kinitos | rep 4 -> results\degradation\netaware-diktyo+kinitos\rep4
+[17:05:27]   network applied; warm-up 150 s
+[17:07:59]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-c9sww': 'desktop-worker', 'service-b-67fdf75955-jc974': 'desktop-worker', 'service-c-566bb989fb-mbmpj': 'desktop-worker2', 'service-c-566bb989fb-wlr8s': 'desktop-worker'}}
+[17:08:29]   load started (20 req/s, 30+900 s)
+[17:11:30]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[17:24:08]   done: p50=156.068 p95=306.617 p99=307.031 errors=0
+[17:24:08] == degradation | netaware-diktyo:observe | rep 5 -> results\degradation\netaware-diktyo+observe\rep5
+[17:24:28]   network applied; warm-up 150 s
+[17:27:01]   deployed {'seconds': 2.9, 'placement': {'service-a-855d65f844-54c6v': 'desktop-worker', 'service-b-67fdf75955-9xjxm': 'desktop-worker2', 'service-c-566bb989fb-ncxr7': 'desktop-worker2', 'service-c-566bb989fb-qrhs6': 'desktop-worker'}}
+[17:27:31]   load started (20 req/s, 30+900 s)
+[17:30:32]   event-net-between {'pairs': [{'a': 'worker2', 'b': 'worker1', 'delay_ms': 150, 'jitter_ms': 0}]}
+[17:43:09]   done: p50=326.294 p95=486.972 p99=487.41 errors=0
+[17:43:10] == degradation | netaware-diktyo:kinitos | rep 5 -> results\degradation\netaware-diktyo+kinitos\rep5
+[17:43:30]   network applied; warm-up 150 s
+[17:46:03]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-jkm97': 'desktop-worker', 'service-b-67fdf75955-lfkv8': 'desktop-worker2', 'service-c-566bb989fb-9h8zf': 'desktop-worker', 'service-c-566bb989fb-rh9gn': 'desktop-worker2'}}
+[17:46:33]   load started (20 req/s, 30+900 s)
+[17:49:33]   event-net-between {'pairs': [{'a': 'worker2', 'b': 'worker1', 'delay_ms': 150, 'jitter_ms': 0}]}
+[18:02:11]   done: p50=326.324 p95=487.012 p99=487.416 errors=0
+[18:02:11] == degradation | netaware-diktyo:observe | rep 6 -> results\degradation\netaware-diktyo+observe\rep6
+[18:02:31]   network applied; warm-up 150 s
+[18:05:04]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-rmp7p': 'desktop-worker', 'service-b-67fdf75955-42djl': 'desktop-worker', 'service-c-566bb989fb-g9tfx': 'desktop-worker2', 'service-c-566bb989fb-wsmgz': 'desktop-worker'}}
+[18:05:34]   load started (20 req/s, 30+900 s)
+[18:08:34]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[18:21:12]   done: p50=156.079 p95=306.59 p99=307.031 errors=0
+[18:21:13] == degradation | netaware-diktyo:kinitos | rep 6 -> results\degradation\netaware-diktyo+kinitos\rep6
+[18:21:30]   network applied; warm-up 150 s
+[18:24:03]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-hlwdj': 'desktop-worker', 'service-b-67fdf75955-pgptx': 'desktop-worker', 'service-c-566bb989fb-jnw6w': 'desktop-worker', 'service-c-566bb989fb-tmcqm': 'desktop-worker2'}}
+[18:24:33]   load started (20 req/s, 30+900 s)
+[18:27:34]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[18:40:12]   done: p50=156.075 p95=306.641 p99=307.101 errors=0
+[18:40:13] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-diktyo+kinitos | 6 | 212.804 +/- 92.275 | 366.731 +/- 97.769 | 367.165 +/- 97.760 | 0.000 +/- 0.000 | 0.882 +/- 0.005 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.039 +/- 0.005 | 486.44 [486.42, 486.46] |
+| netaware-diktyo+observe | 6 | 212.822 +/- 92.265 | 366.730 +/- 97.782 | 367.147 +/- 97.798 | 0.000 +/- 0.000 | 0.880 +/- 0.006 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.041 +/- 0.015 | 486.43 [486.41, 486.46] |
+| netaware-marchese+marchese | 3 | 36.203 +/- 0.148 | 67.193 +/- 0.182 | 156.638 +/- 0.288 | 0.000 +/- 0.000 | 0.073 +/- 0.009 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 7.912 +/- 3.012 | 67.19 [67.17, 67.22] |
+| netaware-p95+observe | 3 | 156.165 +/- 0.433 | 306.789 +/- 0.412 | 307.363 +/- 0.467 | 0.000 +/- 0.000 | 0.875 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.982 +/- 2.159 | 306.80 [306.79, 306.81] |
+| netaware-p95+proposed | 3 | 37.169 +/- 3.787 | 68.769 +/- 6.042 | 306.590 +/- 3.554 | 0.000 +/- 0.000 | 0.091 +/- 0.009 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.540 +/- 3.954 | 70.74 [70.64, 70.85] |
+| netaware-p95+proposed+K1 | 2 | 36.139 +/- 0.470 | 66.910 +/- 0.172 | 156.579 +/- 0.699 | 0.000 +/- 0.000 | 0.071 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.061 +/- 1.520 | 66.91 [66.89, 66.93] |
+| netaware-p95+proposed+K3 | 2 | 36.166 +/- 0.451 | 67.391 +/- 0.114 | 306.130 +/- 0.013 | 0.000 +/- 0.000 | 0.107 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.885 +/- 7.638 | 67.39 [67.31, 67.52] |
+| netaware-p95+proposed+TW60 | 2 | 36.166 +/- 0.178 | 67.028 +/- 0.114 | 231.977 +/- 939.050 | 0.000 +/- 0.000 | 0.086 +/- 0.038 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.700 +/- 11.086 | 67.03 [66.99, 67.06] |
+| netaware-p95+proposed+Tcd300 | 2 | 36.192 +/- 0.737 | 67.064 +/- 0.108 | 305.820 +/- 0.051 | 0.000 +/- 0.000 | 0.089 +/- 0.076 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.162 +/- 9.140 | 67.06 [67.03, 67.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                      method   n  pearson  spearman
+     netaware-diktyo+kinitos 366 0.915435  0.807749
+     netaware-diktyo+observe 366 0.993914  0.778546
+  netaware-marchese+marchese 184 0.370796  0.448017
+        netaware-p95+observe 185 0.989111  0.183512
+       netaware-p95+proposed 184 0.916210  0.736486
+    netaware-p95+proposed+K1 122 0.859617  0.398880
+    netaware-p95+proposed+K3 122 0.939232  0.301772
+  netaware-p95+proposed+TW60 122 0.916116  0.512719
+netaware-p95+proposed+Tcd300 122 0.915900  0.396450
+
+written to results\degradation\analysis
+[18:40:44] === base6 stable --preset placement-diktyo --reps 3 --first-rep 4
+[18:40:44] == stable | netaware-diktyo:observe | rep 4 -> results\stable\netaware-diktyo+observe\rep4
+[18:41:04]   network applied; warm-up 150 s
+[18:43:37]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-xm522': 'desktop-worker', 'service-b-67fdf75955-55fhv': 'desktop-worker', 'service-c-566bb989fb-kfb7r': 'desktop-worker2', 'service-c-566bb989fb-t2b87': 'desktop-worker'}}
+[18:44:07]   load started (20 req/s, 30+600 s)
+[18:54:45]   done: p50=16.321 p95=26.82 p99=27.248 errors=0
+[18:54:45] == stable | netaware-diktyo:observe | rep 5 -> results\stable\netaware-diktyo+observe\rep5
+[18:55:05]   network applied; warm-up 150 s
+[18:57:38]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-krn8n': 'desktop-worker', 'service-b-67fdf75955-glknn': 'desktop-worker2', 'service-c-566bb989fb-5xhkb': 'desktop-worker2', 'service-c-566bb989fb-tdcvj': 'desktop-worker'}}
+[18:58:08]   load started (20 req/s, 30+600 s)
+[19:08:46]   done: p50=26.492 p95=36.984 p99=37.408 errors=0
+[19:08:46] == stable | netaware-diktyo:observe | rep 6 -> results\stable\netaware-diktyo+observe\rep6
+[19:09:06]   network applied; warm-up 150 s
+[19:11:39]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-hx8w9': 'desktop-worker', 'service-b-67fdf75955-bggcp': 'desktop-worker', 'service-c-566bb989fb-h5d6x': 'desktop-worker2', 'service-c-566bb989fb-j99r2': 'desktop-worker'}}
+[19:12:09]   load started (20 req/s, 30+600 s)
+[19:22:46]   done: p50=16.266 p95=26.826 p99=27.241 errors=0
+[19:22:47] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 56.513 +/- 0.192 | 77.191 +/- 0.110 | 77.655 +/- 0.216 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 77.19 [77.18, 77.21] |
+| netaware-diktyo+observe | 6 | 18.099 +/- 4.317 | 28.738 +/- 4.246 | 29.424 +/- 4.138 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.032 +/- 0.008 | 27.95 [27.85, 28.10] |
+| netaware-last+observe | 3 | 16.367 +/- 0.188 | 26.916 +/- 0.246 | 27.417 +/- 0.274 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.002 +/- 2.864 | 26.92 [26.90, 26.93] |
+| netaware-mean+observe | 3 | 16.407 +/- 0.405 | 26.983 +/- 0.540 | 27.659 +/- 1.319 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.166 +/- 1.209 | 26.99 [26.97, 27.00] |
+| netaware-p95+observe | 3 | 16.393 +/- 0.212 | 27.068 +/- 0.467 | 27.815 +/- 1.150 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.611 +/- 3.107 | 27.07 [27.05, 27.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 124  0.300081  0.146179
+  netaware-diktyo+observe 247  0.998338  0.681496
+    netaware-last+observe 124  0.144976  0.077357
+    netaware-mean+observe 123 -0.591302 -0.622624
+     netaware-p95+observe 123  0.589471  0.706731
+
+written to results\stable\analysis
+[19:22:57] campaign finished
+[2026-11-06 19:22:57] run_all exit 0
+results: E:\amir kabir\Fourth Semester\Final Year Projects\k8s-project\results
+out: E:\amir kabir\Fourth Semester\Final Year Projects\k8s-project\docs\latex\AUTthesis\figures\ch04
+  wrote ch04-testbed.pdf
+  wrote ch04-scenarios.pdf
+  wrote ch04-placement.pdf
+  wrote ch04-degradation-timeline.pdf
+  wrote ch04-nonnetwork-timeline.pdf
+  wrote ch04-redeploy-summary.pdf
+  wrote ch04-move-anatomy.pdf
+  wrote ch04-model-fit.pdf
+  wrote ch04-sensitivity.pdf
+  wrote ch04-overhead.pdf
+[2026-11-06 19:23:28] figures exit 0

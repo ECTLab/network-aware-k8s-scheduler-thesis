@@ -1,0 +1,10 @@
+goos: windows
+goarch: amd64
+pkg: thesis.local/netaware/pkg/netcost
+cpu: 12th Gen Intel(R) Core(TM) i7-1265U
+BenchmarkEvaluate/nodes=10-12         	    6360	    184810 ns/op	  116706 B/op	     145 allocs/op
+BenchmarkEvaluate/nodes=100-12        	     565	   2257682 ns/op	 1275520 B/op	    1405 allocs/op
+BenchmarkEvaluate/nodes=500-12        	     100	  11092011 ns/op	 6446329 B/op	    7005 allocs/op
+BenchmarkEvaluate/nodes=1000-12       	      54	  22822335 ns/op	12904941 B/op	   14009 allocs/op
+PASS
+ok  	thesis.local/netaware/pkg/netcost	8.657s

@@ -1,0 +1,126 @@
+{
+  "scenario": {
+    "name": "stable",
+    "description": "Heterogeneous but stable RTTs (w1-w2 +10 ms, w1-w3 +30 ms, w2-w3 +20 ms). Reference scenario for initial placement (RQ2).",
+    "warmup_s": 150,
+    "settle_s": 30,
+    "rate": 20,
+    "loadgen_warmup_s": 30,
+    "duration_s": 600,
+    "pin": {
+      "service-a": "worker1"
+    },
+    "network": [
+      {
+        "a": "worker1",
+        "b": "worker2",
+        "delay_ms": 10
+      },
+      {
+        "a": "worker1",
+        "b": "worker3",
+        "delay_ms": 30
+      },
+      {
+        "a": "worker2",
+        "b": "worker3",
+        "delay_ms": 20
+      }
+    ],
+    "pulses": [],
+    "events": []
+  },
+  "scheduler": "netaware-diktyo",
+  "mode": "observe",
+  "rep": 4,
+  "tag": "",
+  "rate": 20,
+  "duration_s": 600,
+  "loadgen_warmup_s": 30,
+  "t_network": 1793977864.5260668,
+  "t_job": 1793978047.4400704,
+  "t_end": 1793978684.334976,
+  "measure_start_host": 1793978077.4400704,
+  "clock_offset_cluster_minus_host_s": -0.008483171463012695,
+  "nodes": {
+    "worker1": {
+      "name": "desktop-worker",
+      "ip": "172.18.0.5",
+      "podcidr": "10.244.2.0/24",
+      "alias": "worker1",
+      "index": 0
+    },
+    "worker2": {
+      "name": "desktop-worker2",
+      "ip": "172.18.0.4",
+      "podcidr": "10.244.4.0/24",
+      "alias": "worker2",
+      "index": 1
+    },
+    "worker3": {
+      "name": "desktop-worker3",
+      "ip": "172.18.0.2",
+      "podcidr": "10.244.1.0/24",
+      "alias": "worker3",
+      "index": 2
+    }
+  },
+  "scheduler_config_hash": "acfcd146915d9357",
+  "scheduler_args": {},
+  "w_net": null,
+  "controller_env": {
+    "MODE": "observe",
+    "NAMESPACE": "thesis",
+    "COLLECTOR_URL": "http://collector.thesis.svc.cluster.local:8000",
+    "NODE_SELECTOR": "thesis-worker=true",
+    "REVIEW_SECONDS": "15",
+    "ESTIMATOR": "p95",
+    "WINDOW_SECONDS": "120",
+    "FRESH_SECONDS": "10",
+    "MIN_SAMPLES": "100",
+    "RESPONSE_WINDOW_SECONDS": "60",
+    "MIN_RESPONSE_SAMPLES": "200",
+    "DELTA_MS": "5",
+    "RHO": "0.3",
+    "BETA": "0.5",
+    "K": "2",
+    "COOLDOWN_SECONDS": "150",
+    "READY_TIMEOUT_SECONDS": "90",
+    "BAN_SECONDS": "600",
+    "ETA": "0.5",
+    "DRY_RUN": "false"
+  },
+  "replicas": {
+    "A": 1,
+    "B": 1,
+    "C": 2
+  },
+  "events": [
+    {
+      "ts": 1793978017.3314831,
+      "kind": "deployed",
+      "seconds": 2.8,
+      "placement": {
+        "service-a-855d65f844-xm522": "desktop-worker",
+        "service-b-67fdf75955-55fhv": "desktop-worker",
+        "service-c-566bb989fb-kfb7r": "desktop-worker2",
+        "service-c-566bb989fb-t2b87": "desktop-worker"
+      }
+    }
+  ],
+  "loadgen_summary": {
+    "count": 12000,
+    "dropped": 0,
+    "duration_s": 600,
+    "end_unix": 1793978677.901176,
+    "error_rate": 0,
+    "errors": 0,
+    "mean_ms": 16.236404916666633,
+    "p50_ms": 16.321,
+    "p95_ms": 26.82,
+    "p99_ms": 27.248,
+    "rate": 20,
+    "start_unix": 1793978077.9718206,
+    "url": "http://service-a:5000/work"
+  }
+}

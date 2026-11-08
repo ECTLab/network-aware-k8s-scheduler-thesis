@@ -401,3 +401,66 @@ doi         = {10.6028/NIST.SP.800-145}
   note         = {Official documentation, accessed October 28, 2026}
 }
 
+
+% =========================================================
+% Sources for the parameter choices and the evaluation design (Chapter 4)
+% =========================================================
+@article{dean2013tail,
+  author  = {Dean, Jeffrey and Barroso, Luiz Andr{\'e}},
+  title   = {The Tail at Scale},
+  journal = {Communications of the ACM},
+  volume  = {56},
+  number  = {2},
+  pages   = {74--80},
+  year    = {2013},
+  doi     = {10.1145/2408776.2408794}
+}
+
+@book{jain1991art,
+  author    = {Jain, Raj},
+  title     = {The Art of Computer Systems Performance Analysis: Techniques for Experimental Design, Measurement, Simulation, and Modeling},
+  publisher = {John Wiley \& Sons},
+  address   = {New York},
+  year      = {1991}
+}
+
+@book{conover1999practical,
+  author    = {Conover, W. J.},
+  title     = {Practical Nonparametric Statistics},
+  edition   = {3},
+  publisher = {John Wiley \& Sons},
+  address   = {New York},
+  year      = {1999}
+}
+
+@book{beyer2016sre,
+  editor    = {Beyer, Betsy and Jones, Chris and Petoff, Jennifer and Murphy, Niall Richard},
+  title     = {Site Reliability Engineering: How Google Runs Production Systems},
+  publisher = {O'Reilly Media},
+  address   = {Sebastopol, CA},
+  year      = {2016}
+}
+
+@inproceedings{hemminger2005netem,
+  author    = {Hemminger, Stephen},
+  title     = {Network Emulation with {NetEm}},
+  booktitle = {Proceedings of the Linux Conference Australia (linux.conf.au)},
+  address   = {Canberra, Australia},
+  year      = {2005}
+}
+
+@misc{kubernetesHPA2026,
+  author       = {{Kubernetes Authors}},
+  title        = {Horizontal Pod Autoscaling},
+  year         = {2026},
+  howpublished = {\url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/}},
+  note         = {Default sync period 15 s; default scale-down stabilization window 300 s. Accessed November 6, 2026}
+}
+
+@misc{schedulerPluginsNetworkAware2026,
+  author       = {{Kubernetes SIG Scheduling}},
+  title        = {Network-Aware Scheduling Plugins ({TopologicalSort}, {NetworkOverhead})},
+  year         = {2026},
+  howpublished = {\url{https://github.com/kubernetes-sigs/scheduler-plugins/blob/master/pkg/networkaware/README.md}},
+  note         = {scheduler-plugins repository; example configuration with NetworkOverhead weight 5. Accessed November 6, 2026}
+}

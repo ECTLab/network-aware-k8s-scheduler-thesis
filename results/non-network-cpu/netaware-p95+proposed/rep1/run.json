@@ -1,0 +1,161 @@
+{
+  "scenario": {
+    "name": "non-network-cpu",
+    "description": "Variant of non-network with a CPU-saturated processing violation: at 180 s service-b's busy loop becomes 230 ms per request (demand 20 req/s x 0.23 s = 4.6 CPU against its 0.5 CPU limit, so the container is throttled). Calibration (results/calibration/non-network-cpu) showed that 20 ms only adds about 19 ms (R95 46 ms): the busy loop is wall-clock based, so no queue builds up. The violation cannot be repaired by a network move (RQ5).",
+    "warmup_s": 150,
+    "settle_s": 30,
+    "rate": 20,
+    "loadgen_warmup_s": 30,
+    "duration_s": 900,
+    "pin": {
+      "service-a": "worker1"
+    },
+    "network": [
+      {
+        "a": "worker1",
+        "b": "worker2",
+        "delay_ms": 10
+      },
+      {
+        "a": "worker1",
+        "b": "worker3",
+        "delay_ms": 30
+      },
+      {
+        "a": "worker2",
+        "b": "worker3",
+        "delay_ms": 20
+      }
+    ],
+    "pulses": [],
+    "events": [
+      {
+        "at_s": 120,
+        "type": "net",
+        "pairs": [
+          {
+            "a": "worker1",
+            "b": "worker3",
+            "delay_ms": 8
+          }
+        ]
+      },
+      {
+        "at_s": 180,
+        "type": "service",
+        "service": "service-b",
+        "work_ms": 230
+      }
+    ]
+  },
+  "scheduler": "netaware-p95",
+  "mode": "proposed",
+  "rep": 1,
+  "tag": "",
+  "rate": 20,
+  "duration_s": 900,
+  "loadgen_warmup_s": 30,
+  "t_network": 1793941415.3067784,
+  "t_job": 1793941598.1965466,
+  "t_end": 1793942534.2295518,
+  "measure_start_host": 1793941628.1965466,
+  "clock_offset_cluster_minus_host_s": -0.007505893707275391,
+  "nodes": {
+    "worker1": {
+      "name": "desktop-worker",
+      "ip": "172.18.0.5",
+      "podcidr": "10.244.2.0/24",
+      "alias": "worker1",
+      "index": 0
+    },
+    "worker2": {
+      "name": "desktop-worker2",
+      "ip": "172.18.0.4",
+      "podcidr": "10.244.4.0/24",
+      "alias": "worker2",
+      "index": 1
+    },
+    "worker3": {
+      "name": "desktop-worker3",
+      "ip": "172.18.0.2",
+      "podcidr": "10.244.1.0/24",
+      "alias": "worker3",
+      "index": 2
+    }
+  },
+  "scheduler_config_hash": "a45e1d50a8ff1fee",
+  "scheduler_args": {},
+  "w_net": null,
+  "controller_env": {
+    "MODE": "proposed",
+    "NAMESPACE": "thesis",
+    "COLLECTOR_URL": "http://collector.thesis.svc.cluster.local:8000",
+    "NODE_SELECTOR": "thesis-worker=true",
+    "REVIEW_SECONDS": "15",
+    "ESTIMATOR": "p95",
+    "WINDOW_SECONDS": "120",
+    "FRESH_SECONDS": "10",
+    "MIN_SAMPLES": "100",
+    "RESPONSE_WINDOW_SECONDS": "60",
+    "MIN_RESPONSE_SAMPLES": "200",
+    "DELTA_MS": "5",
+    "RHO": "0.3",
+    "BETA": "0.5",
+    "K": "2",
+    "COOLDOWN_SECONDS": "150",
+    "READY_TIMEOUT_SECONDS": "90",
+    "BAN_SECONDS": "600",
+    "ETA": "0.5",
+    "DRY_RUN": "false"
+  },
+  "replicas": {
+    "A": 1,
+    "B": 1,
+    "C": 2
+  },
+  "events": [
+    {
+      "ts": 1793941568.0766191,
+      "kind": "deployed",
+      "seconds": 2.8,
+      "placement": {
+        "service-a-787b78c6cd-5hdxc": "desktop-worker",
+        "service-b-5d978cf46c-gf4j6": "desktop-worker",
+        "service-c-67d7fb4d94-5bfkh": "desktop-worker2",
+        "service-c-67d7fb4d94-6h8rl": "desktop-worker"
+      }
+    },
+    {
+      "ts": 1793941718.3180757,
+      "kind": "event-net",
+      "pairs": [
+        {
+          "a": "worker1",
+          "b": "worker3",
+          "delay_ms": 8
+        }
+      ]
+    },
+    {
+      "ts": 1793941778.302881,
+      "kind": "event-service",
+      "service": "service-b",
+      "work_ms": 230
+    }
+  ],
+  "loadgen_summary": {
+    "count": 18000,
+    "dropped": 0,
+    "duration_s": 900,
+    "end_unix": 1793942528.9434783,
+    "error_rate": 0,
+    "errors": 0,
+    "mean_ms": 563.6638867222244,
+    "p50_ms": 629.801,
+    "p95_ms": 860.414,
+    "p99_ms": 960.664,
+    "rate": 20,
+    "start_unix": 1793941628.7274933,
+    "url": "http://service-a:5000/work"
+  }
+}

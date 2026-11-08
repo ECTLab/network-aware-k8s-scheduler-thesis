@@ -1,0 +1,371 @@
+[2026-11-06 00:12:23] watcher started; waiting for 'campaign finished'
+[2026-11-06 10:47:45] campaign finished; starting run-baselines.ps1
+==> installing deploy\pending\scheduler.yaml
+==> go test
+?   	thesis.local/netaware/cmd/rescheduler	[no test files]
+?   	thesis.local/netaware/cmd/scheduler	[no test files]
+?   	thesis.local/netaware/pkg/appgraph	[no test files]
+ok  	thesis.local/netaware/pkg/cluster	(cached)
+ok  	thesis.local/netaware/pkg/netcost	1.632s
+ok  	thesis.local/netaware/pkg/plugin	0.505s
+ok  	thesis.local/netaware/pkg/rescheduler	(cached)
+ok  	thesis.local/netaware/pkg/telemetry	(cached)
+==> build images
+==> go build netaware-scheduler
+==> go build netaware-rescheduler
+==> go build service
+==> go build loadgen
+==> docker build thesis-netaware:1.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 411B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 60B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 66.50MB 5.0s
+#3 transferring context: 133.21MB 10.1s
+#3 transferring context: 142.15MB 10.7s done
+#3 DONE 10.7s
+
+#4 [1/1] COPY --chmod=0755 bin/netaware-scheduler bin/netaware-rescheduler /usr/local/bin/
+#4 DONE 1.0s
+
+#5 exporting to image
+#5 exporting layers
+#5 exporting layers 5.0s done
+#5 exporting manifest sha256:f7bc65fef6923c64953e3be5d4496c8f5a1bdd5f8f0b0a29a6c6ecb6862b36e0 0.0s done
+#5 exporting config sha256:9457419c995bf58e40761573f660fae8e3eb699486229bbf641677b54962e26d 0.0s done
+#5 exporting attestation manifest sha256:d96526b4f0114d7d51120fa1c8f07d41edbe757060117b89a7630f85cf45bbab 0.0s done
+#5 exporting manifest list sha256:8e27b5a88aa3261f785fe73b2fe5fda69be32781fa3b035b4f6b68c8a2464f24 0.0s done
+#5 naming to docker.io/library/thesis-netaware:1.0 done
+#5 unpacking to docker.io/library/thesis-netaware:1.0
+#5 unpacking to docker.io/library/thesis-netaware:1.0 1.8s done
+#5 DONE 7.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/rrthfdd5kulq1fv8vjvxg6ncs
+==> docker build thesis-microservice:1.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 524B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load .dockerignore
+#2 transferring context: 60B done
+#2 DONE 0.0s
+
+#3 [internal] load build context
+#3 transferring context: 20.44MB 2.0s done
+#3 DONE 2.0s
+
+#4 [1/1] COPY --chmod=0755 bin/service bin/loadgen /usr/local/bin/
+#4 DONE 0.3s
+
+#5 exporting to image
+#5 exporting layers
+#5 exporting layers 1.0s done
+#5 exporting manifest sha256:b4c8fea779bfffb2e9656bbaf76dd18f3ab135f135d76ebb30728e9ff4babcc8 0.0s done
+#5 exporting config sha256:af8a5070d0d9b4258b2ef19c5fd8d11ff04868b8122e0802cb6924943c1a7110 0.0s done
+#5 exporting attestation manifest sha256:3cead53242b59b3c33f8106fede765ca0822d97ceda6b797bf7efb2bc322d405 0.0s done
+#5 exporting manifest list sha256:3f4ab2a1e5128a8c5fe27f7296781aadb2e3270eb47aa7a778f0322ec04be574 0.0s done
+#5 naming to docker.io/library/thesis-microservice:1.0 done
+#5 unpacking to docker.io/library/thesis-microservice:1.0
+#5 unpacking to docker.io/library/thesis-microservice:1.0 0.5s done
+#5 DONE 1.7s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/2912r9fdi2f7jw2rc09nfjy2n
+==> docker build thesis-collector:1.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 339B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+#4 resolve docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 35B done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY collector.py .
+#7 CACHED
+
+#8 [4/4] RUN mkdir -p /data
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:1efbd23d62fdec23e2a21f336fb5d9b6ed71232b8854ee46168e46ca5455b25b done
+#9 exporting config sha256:38d505129e356d6b4bd3fa039f88fe8e5eff78f2b77741cb1271a2f895b8047f done
+#9 exporting attestation manifest sha256:26df0dc8071fb4f3229af24befbfbaf9ada0b67a991599446afb93aa40768345
+#9 exporting attestation manifest sha256:26df0dc8071fb4f3229af24befbfbaf9ada0b67a991599446afb93aa40768345 0.0s done
+#9 exporting manifest list sha256:b39f8a1a159a389747ec29882b1fa982368b4d785d05b9064429b9009b394b51 0.0s done
+#9 naming to docker.io/library/thesis-collector:1.0 done
+#9 unpacking to docker.io/library/thesis-collector:1.0 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/cunrskq359hflp1wun5bybvq8
+==> docker build thesis-latency-agent:2.0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 257B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 30B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f
+#5 resolve docker.io/library/python:3.12-slim@sha256:f77ac9e44ae96ef2c90b8053ea08c31f8be030f824196b0ae4db6d462c84e51f 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] RUN apt-get update     && apt-get install -y --no-install-recommends iputils-ping     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] WORKDIR /app
+#7 CACHED
+
+#8 [4/4] COPY agent.py .
+#8 CACHED
+
+#9 exporting to image
+#9 exporting layers done
+#9 exporting manifest sha256:c232daf1fef27d0c7a2b9cc8db058fb3e824055fd4ec733dff3e799a1c54781f done
+#9 exporting config sha256:fce718dfdd9ecfdcbbe92f69871c91889af88bc65dddbef5665941d247518167 done
+#9 exporting attestation manifest sha256:190c1e97cfce30a3e522084e9c4a65551b4ec437e24ed91d63746bf041c705e9 0.0s done
+#9 exporting manifest list sha256:e24622c9c1d76d10b54f9d0352d73406267bfd95af6db51ef674ba212f44fc01
+#9 exporting manifest list sha256:e24622c9c1d76d10b54f9d0352d73406267bfd95af6db51ef674ba212f44fc01 0.0s done
+#9 naming to docker.io/library/thesis-latency-agent:2.0 done
+#9 unpacking to docker.io/library/thesis-latency-agent:2.0 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/ul48echy71n6zpwi1p904qfkz
+All images built.
+==> apply app graph
+configmap/netaware-appgraph configured
+==> apply scheduler
+serviceaccount/netaware-scheduler unchanged
+clusterrolebinding.rbac.authorization.k8s.io/netaware-scheduler-as-kube-scheduler unchanged
+clusterrolebinding.rbac.authorization.k8s.io/netaware-scheduler-as-volume-scheduler unchanged
+rolebinding.rbac.authorization.k8s.io/netaware-scheduler-auth-reader unchanged
+role.rbac.authorization.k8s.io/netaware-scheduler-configmaps unchanged
+rolebinding.rbac.authorization.k8s.io/netaware-scheduler-configmaps unchanged
+configmap/netaware-scheduler-config configured
+deployment.apps/netaware-scheduler unchanged
+==> restart scheduler
+deployment.apps/netaware-scheduler restarted
+==> scheduler ready
+Waiting for deployment "netaware-scheduler" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "netaware-scheduler" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "netaware-scheduler" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "netaware-scheduler" rollout to finish: 0 of 1 updated replicas are available...
+deployment "netaware-scheduler" successfully rolled out
+==> baseline runs
+base    stable            3 runs x 14.5 min  --preset placement-diktyo --reps 3
+base    tail-heavy        3 runs x 14.5 min  --preset placement-diktyo --reps 3
+base    degradation       6 runs x 19.5 min  --preset redeploy-kinitos --reps 3
+base    non-network       3 runs x 19.5 min  --methods netaware-diktyo:kinitos --reps 3
+estimated total: 4.4 h
+[10:50:02] === base stable --preset placement-diktyo --reps 3
+[10:50:02] == stable | netaware-diktyo:observe | rep 1 -> results\stable\netaware-diktyo+observe\rep1
+[10:50:16] applying scheduler configuration acfcd146915d9357 (overrides={}, w_net=None)
+[10:50:24]   network applied; warm-up 150 s
+[10:52:57]   deployed {'seconds': 2.9, 'placement': {'service-a-855d65f844-c858r': 'desktop-worker', 'service-b-67fdf75955-fr2p9': 'desktop-worker', 'service-c-566bb989fb-2wvql': 'desktop-worker', 'service-c-566bb989fb-9gs94': 'desktop-worker2'}}
+[10:53:27]   load started (20 req/s, 30+600 s)
+[11:04:06]   done: p50=16.49 p95=27.204 p99=28 errors=0
+[11:04:07] == stable | netaware-diktyo:observe | rep 2 -> results\stable\netaware-diktyo+observe\rep2
+[11:04:28]   network applied; warm-up 150 s
+[11:07:01]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-kgdcx': 'desktop-worker', 'service-b-67fdf75955-9p8ng': 'desktop-worker', 'service-c-566bb989fb-77jdr': 'desktop-worker', 'service-c-566bb989fb-ndnxw': 'desktop-worker2'}}
+[11:07:31]   load started (20 req/s, 30+600 s)
+[11:18:05]   done: p50=16.476 p95=27.254 p99=28.236 errors=0
+[11:18:06] == stable | netaware-diktyo:observe | rep 3 -> results\stable\netaware-diktyo+observe\rep3
+[11:18:24]   network applied; warm-up 150 s
+[11:20:57]   deployed {'seconds': 2.9, 'placement': {'service-a-855d65f844-qcq7r': 'desktop-worker', 'service-b-67fdf75955-hql6j': 'desktop-worker', 'service-c-566bb989fb-6v59v': 'desktop-worker', 'service-c-566bb989fb-fm976': 'desktop-worker2'}}
+[11:21:27]   load started (20 req/s, 30+600 s)
+[11:32:02]   done: p50=16.549 p95=27.341 p99=28.409 errors=0
+[11:32:03] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 56.513 +/- 0.192 | 77.191 +/- 0.110 | 77.655 +/- 0.216 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 77.19 [77.18, 77.21] |
+| netaware-diktyo+observe | 3 | 16.505 +/- 0.096 | 27.266 +/- 0.172 | 28.215 +/- 0.510 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.036 +/- 0.025 | 27.26 [27.24, 27.28] |
+| netaware-last+observe | 3 | 16.367 +/- 0.188 | 26.916 +/- 0.246 | 27.417 +/- 0.274 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.002 +/- 2.864 | 26.92 [26.91, 26.93] |
+| netaware-mean+observe | 3 | 16.407 +/- 0.405 | 26.983 +/- 0.540 | 27.659 +/- 1.319 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.166 +/- 1.209 | 26.99 [26.97, 27.00] |
+| netaware-p95+observe | 3 | 16.393 +/- 0.212 | 27.068 +/- 0.467 | 27.815 +/- 1.150 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.611 +/- 3.107 | 27.07 [27.05, 27.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 124  0.300081  0.146179
+  netaware-diktyo+observe 124 -0.015303 -0.143075
+    netaware-last+observe 124  0.144976  0.077357
+    netaware-mean+observe 123 -0.591302 -0.622624
+     netaware-p95+observe 123  0.589471  0.706731
+
+written to results\stable\analysis
+[11:32:18] === base tail-heavy --preset placement-diktyo --reps 3
+[11:32:18] == tail-heavy | netaware-diktyo:observe | rep 1 -> results\tail-heavy\netaware-diktyo+observe\rep1
+[11:32:38]   network applied; warm-up 150 s
+[11:35:11]   deployed {'seconds': 3.3, 'placement': {'service-a-855d65f844-82lwd': 'desktop-worker', 'service-b-67fdf75955-nm62v': 'desktop-worker', 'service-c-566bb989fb-2nhk2': 'desktop-worker3', 'service-c-566bb989fb-k6q4l': 'desktop-worker'}}
+[11:35:41]   load started (20 req/s, 30+600 s)
+[11:46:20]   done: p50=21.394 p95=37.066 p99=37.686 errors=0
+[11:46:21] == tail-heavy | netaware-diktyo:observe | rep 2 -> results\tail-heavy\netaware-diktyo+observe\rep2
+[11:46:39]   network applied; warm-up 150 s
+[11:49:12]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-7kxrm': 'desktop-worker', 'service-b-67fdf75955-x297j': 'desktop-worker3', 'service-c-566bb989fb-m7spw': 'desktop-worker2', 'service-c-566bb989fb-tmzfp': 'desktop-worker'}}
+[11:49:42]   load started (20 req/s, 30+600 s)
+[12:00:21]   done: p50=51.932 p95=52.944 p99=54.094 errors=0
+[12:00:21] == tail-heavy | netaware-diktyo:observe | rep 3 -> results\tail-heavy\netaware-diktyo+observe\rep3
+[12:00:41]   network applied; warm-up 150 s
+[12:03:16]   deployed {'seconds': 5.1, 'placement': {'service-a-855d65f844-gkzvt': 'desktop-worker', 'service-b-67fdf75955-9d9rm': 'desktop-worker', 'service-c-566bb989fb-8cmk7': 'desktop-worker2', 'service-c-566bb989fb-hg8s8': 'desktop-worker'}}
+[12:03:47]   load started (20 req/s, 30+600 s)
+[12:14:21]   done: p50=8.857 p95=68.939 p99=127.349 errors=0
+[12:14:22] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 37.929 +/- 5.174 | 53.734 +/- 6.501 | 54.580 +/- 7.559 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 55.29 [55.17, 55.37] |
+| netaware-diktyo+observe | 3 | 27.394 +/- 55.042 | 52.983 +/- 39.592 | 73.043 +/- 118.604 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.065 +/- 0.051 | 53.21 [53.12, 53.36] |
+| netaware-last+observe | 3 | 9.425 +/- 4.484 | 68.116 +/- 5.158 | 128.134 +/- 5.073 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.461 +/- 10.045 | 69.59 [69.44, 69.81] |
+| netaware-mean+observe | 3 | 9.423 +/- 4.473 | 68.128 +/- 5.535 | 128.253 +/- 5.652 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.654 +/- 7.213 | 69.76 [69.53, 70.02] |
+| netaware-p95+observe | 3 | 22.419 +/- 4.246 | 38.467 +/- 5.927 | 39.303 +/- 6.879 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.606 +/- 1.451 | 39.46 [39.36, 39.60] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 125  0.786676  0.542543
+  netaware-diktyo+observe 124  0.930351  0.913141
+    netaware-last+observe 124 -0.240787  0.642563
+    netaware-mean+observe 124  0.027179 -0.570165
+     netaware-p95+observe 125  0.527562  0.429031
+
+written to results\tail-heavy\analysis
+[12:14:31] === base degradation --preset redeploy-kinitos --reps 3
+[12:14:31] == degradation | netaware-diktyo:observe | rep 1 -> results\degradation\netaware-diktyo+observe\rep1
+[12:14:52]   network applied; warm-up 150 s
+[12:17:24]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-ln5pt': 'desktop-worker', 'service-b-67fdf75955-kzqxc': 'desktop-worker2', 'service-c-566bb989fb-jm5fn': 'desktop-worker', 'service-c-566bb989fb-vdb4q': 'desktop-worker2'}}
+[12:17:54]   load started (20 req/s, 30+900 s)
+[12:20:55]   event-net-between {'pairs': [{'a': 'worker2', 'b': 'worker1', 'delay_ms': 150, 'jitter_ms': 0}]}
+[12:33:32]   done: p50=326.318 p95=487.029 p99=487.463 errors=0
+[12:33:33] == degradation | netaware-diktyo:kinitos | rep 1 -> results\degradation\netaware-diktyo+kinitos\rep1
+[12:33:53]   network applied; warm-up 150 s
+[12:36:26]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-7pfvc': 'desktop-worker', 'service-b-67fdf75955-r9k5f': 'desktop-worker', 'service-c-566bb989fb-22dkp': 'desktop-worker2', 'service-c-566bb989fb-w9z5z': 'desktop-worker'}}
+[12:36:56]   load started (20 req/s, 30+900 s)
+[12:39:56]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[12:52:33]   done: p50=156.035 p95=306.553 p99=306.941 errors=0
+[12:52:34] == degradation | netaware-diktyo:observe | rep 2 -> results\degradation\netaware-diktyo+observe\rep2
+[12:52:54]   network applied; warm-up 150 s
+[12:55:27]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-499wt': 'desktop-worker', 'service-b-67fdf75955-kgmsz': 'desktop-worker', 'service-c-566bb989fb-65657': 'desktop-worker', 'service-c-566bb989fb-lxwqs': 'desktop-worker2'}}
+[12:55:57]   load started (20 req/s, 30+900 s)
+[12:58:57]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[13:11:34]   done: p50=156.108 p95=306.637 p99=307.045 errors=0
+[13:11:35] == degradation | netaware-diktyo:kinitos | rep 2 -> results\degradation\netaware-diktyo+kinitos\rep2
+[13:11:55]   network applied; warm-up 150 s
+[13:14:27]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-j85jd': 'desktop-worker', 'service-b-67fdf75955-bwsqs': 'desktop-worker2', 'service-c-566bb989fb-685nk': 'desktop-worker', 'service-c-566bb989fb-89x8p': 'desktop-worker2'}}
+[13:14:57]   load started (20 req/s, 30+900 s)
+[13:17:58]   event-net-between {'pairs': [{'a': 'worker2', 'b': 'worker1', 'delay_ms': 150, 'jitter_ms': 0}]}
+[13:30:35]   done: p50=326.277 p95=486.957 p99=487.4 errors=0
+[13:30:36] == degradation | netaware-diktyo:observe | rep 3 -> results\degradation\netaware-diktyo+observe\rep3
+[13:30:55]   network applied; warm-up 150 s
+[13:33:28]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-tsvz4': 'desktop-worker', 'service-b-67fdf75955-c7jjd': 'desktop-worker', 'service-c-566bb989fb-92ffh': 'desktop-worker', 'service-c-566bb989fb-swbt7': 'desktop-worker2'}}
+[13:33:58]   load started (20 req/s, 30+900 s)
+[13:36:58]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[13:49:36]   done: p50=156.049 p95=306.515 p99=306.899 errors=0
+[13:49:37] == degradation | netaware-diktyo:kinitos | rep 3 -> results\degradation\netaware-diktyo+kinitos\rep3
+[13:49:56]   network applied; warm-up 150 s
+[13:52:29]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-prprs': 'desktop-worker', 'service-b-67fdf75955-sx6nk': 'desktop-worker', 'service-c-566bb989fb-62vgz': 'desktop-worker2', 'service-c-566bb989fb-m485d': 'desktop-worker'}}
+[13:52:59]   load started (20 req/s, 30+900 s)
+[13:55:59]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[14:08:38]   done: p50=156.043 p95=306.605 p99=307.099 errors=0
+[14:08:39] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-diktyo+kinitos | 3 | 212.785 +/- 244.178 | 366.705 +/- 258.722 | 367.147 +/- 258.725 | 0.000 +/- 0.000 | 0.883 +/- 0.009 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.043 +/- 0.011 | 486.42 [486.38, 486.45] |
+| netaware-diktyo+observe | 3 | 212.825 +/- 244.180 | 366.727 +/- 258.830 | 367.136 +/- 258.884 | 0.000 +/- 0.000 | 0.879 +/- 0.017 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.032 +/- 0.013 | 486.45 [486.41, 486.48] |
+| netaware-marchese+marchese | 3 | 36.203 +/- 0.148 | 67.193 +/- 0.182 | 156.638 +/- 0.288 | 0.000 +/- 0.000 | 0.073 +/- 0.009 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 7.912 +/- 3.012 | 67.19 [67.17, 67.22] |
+| netaware-p95+observe | 3 | 156.165 +/- 0.433 | 306.789 +/- 0.412 | 307.363 +/- 0.467 | 0.000 +/- 0.000 | 0.875 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.982 +/- 2.159 | 306.80 [306.79, 306.81] |
+| netaware-p95+proposed | 3 | 37.169 +/- 3.787 | 68.769 +/- 6.042 | 306.590 +/- 3.554 | 0.000 +/- 0.000 | 0.091 +/- 0.009 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.540 +/- 3.954 | 70.74 [70.64, 70.84] |
+| netaware-p95+proposed+K1 | 2 | 36.139 +/- 0.470 | 66.910 +/- 0.172 | 156.579 +/- 0.699 | 0.000 +/- 0.000 | 0.071 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.061 +/- 1.520 | 66.91 [66.89, 66.93] |
+| netaware-p95+proposed+K3 | 2 | 36.166 +/- 0.451 | 67.391 +/- 0.114 | 306.130 +/- 0.013 | 0.000 +/- 0.000 | 0.107 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.885 +/- 7.638 | 67.39 [67.31, 67.50] |
+| netaware-p95+proposed+TW60 | 2 | 36.166 +/- 0.178 | 67.028 +/- 0.114 | 231.977 +/- 939.050 | 0.000 +/- 0.000 | 0.086 +/- 0.038 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.700 +/- 11.086 | 67.03 [66.99, 67.06] |
+| netaware-p95+proposed+Tcd300 | 2 | 36.192 +/- 0.737 | 67.064 +/- 0.108 | 305.820 +/- 0.051 | 0.000 +/- 0.000 | 0.089 +/- 0.076 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.162 +/- 9.140 | 67.06 [67.03, 67.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                      method   n  pearson  spearman
+     netaware-diktyo+kinitos 183 0.915779  0.791269
+     netaware-diktyo+observe 183 0.993883  0.780273
+  netaware-marchese+marchese 184 0.370796  0.448017
+        netaware-p95+observe 185 0.989111  0.183512
+       netaware-p95+proposed 184 0.916210  0.736486
+    netaware-p95+proposed+K1 122 0.859617  0.398880
+    netaware-p95+proposed+K3 122 0.939232  0.301772
+  netaware-p95+proposed+TW60 122 0.916116  0.512719
+netaware-p95+proposed+Tcd300 122 0.915900  0.396450
+
+written to results\degradation\analysis
+[14:08:50] === base non-network --methods netaware-diktyo:kinitos --reps 3
+[14:08:50] == non-network | netaware-diktyo:kinitos | rep 1 -> results\non-network\netaware-diktyo+kinitos\rep1
+[14:09:10]   network applied; warm-up 150 s
+[14:11:43]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-vhv9d': 'desktop-worker', 'service-b-67fdf75955-7r87w': 'desktop-worker', 'service-c-566bb989fb-8sszn': 'desktop-worker2', 'service-c-566bb989fb-l2rvz': 'desktop-worker'}}
+[14:12:13]   load started (20 req/s, 30+900 s)
+[14:14:13]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[14:15:13]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[14:27:50]   done: p50=266.43 p95=277.433 p99=278.011 errors=0
+[14:27:51] == non-network | netaware-diktyo:kinitos | rep 2 -> results\non-network\netaware-diktyo+kinitos\rep2
+[14:28:11]   network applied; warm-up 150 s
+[14:30:44]   deployed {'seconds': 2.9, 'placement': {'service-a-855d65f844-s7jd9': 'desktop-worker', 'service-b-67fdf75955-tvmnj': 'desktop-worker', 'service-c-566bb989fb-q564k': 'desktop-worker', 'service-c-566bb989fb-qwdgd': 'desktop-worker2'}}
+[14:31:14]   load started (20 req/s, 30+900 s)
+[14:33:14]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[14:34:14]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[14:46:50]   done: p50=266.483 p95=277.417 p99=277.981 errors=0
+[14:46:51] == non-network | netaware-diktyo:kinitos | rep 3 -> results\non-network\netaware-diktyo+kinitos\rep3
+[14:47:11]   network applied; warm-up 150 s
+[14:49:43]   deployed {'seconds': 2.8, 'placement': {'service-a-855d65f844-nfmmg': 'desktop-worker', 'service-b-67fdf75955-qhvw4': 'desktop-worker', 'service-c-566bb989fb-l8gd6': 'desktop-worker', 'service-c-566bb989fb-r2kht': 'desktop-worker2'}}
+[14:50:13]   load started (20 req/s, 30+900 s)
+[14:52:14]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[14:53:14]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[15:05:50]   done: p50=266.456 p95=277.347 p99=277.929 errors=0
+[15:05:51] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-diktyo+kinitos | 3 | 266.456 +/- 0.066 | 277.399 +/- 0.114 | 277.974 +/- 0.103 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.034 +/- 0.010 | 277.40 [277.38, 277.42] |
+| netaware-marchese+marchese | 3 | 264.442 +/- 0.019 | 273.442 +/- 0.113 | 276.609 +/- 0.267 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 6.540 +/- 1.987 | 273.44 [273.42, 273.47] |
+| netaware-p95+observe | 3 | 266.723 +/- 1.406 | 278.461 +/- 4.844 | 279.315 +/- 6.046 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 9.969 +/- 13.144 | 277.94 [277.87, 278.01] |
+| netaware-p95+proposed | 3 | 266.444 +/- 0.062 | 277.358 +/- 0.164 | 277.952 +/- 0.173 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 50.000 +/- 0.000 | 6.779 +/- 0.894 | 277.36 [277.34, 277.38] |
+| netaware-p95+proposed+delta2-rho0.05 | 2 | 264.448 +/- 0.095 | 273.505 +/- 0.248 | 276.994 +/- 1.436 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 38.000 +/- 0.000 | 7.847 +/- 4.235 | 273.50 [273.47, 273.53] |
+| netaware-p95+proposed+rho0.5 | 2 | 266.446 +/- 0.019 | 277.332 +/- 0.133 | 277.880 +/- 0.076 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 50.000 +/- 0.000 | 6.306 +/- 3.219 | 277.33 [277.31, 277.35] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                              method   n   pearson  spearman
+             netaware-diktyo+kinitos 183  0.461769  0.114397
+          netaware-marchese+marchese 183 -0.812199 -0.345136
+                netaware-p95+observe 184 -0.043909  0.403504
+               netaware-p95+proposed 183  0.280837 -0.032265
+netaware-p95+proposed+delta2-rho0.05 122 -0.740856 -0.244345
+        netaware-p95+proposed+rho0.5 122  0.455537  0.055892
+
+written to results\non-network\analysis
+[15:05:59] campaign finished
+[2026-11-06 15:05:59] run-baselines.ps1 exit code 0
+[2026-11-06 15:06:23] benchmark done (results/bench-prescore.txt)
+[2026-11-06 15:06:23] watcher finished

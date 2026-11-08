@@ -72,6 +72,22 @@ func Placements(pods []*v1.Pod, label string, exclude map[string]bool) map[strin
 	return out
 }
 
+// ScheduledPods is Diktyo's scheduled list (GetScheduledList): Pods that
+// have a node (Spec.NodeName set, ready or not) and are not terminating.
+// Pods listed in `exclude` (by UID) are ignored.
+func ScheduledPods(pods []*v1.Pod, label string, exclude map[string]bool) []netcost.ScheduledPod {
+	var out []netcost.ScheduledPod
+	for _, p := range pods {
+		if p.Spec.NodeName == "" || p.DeletionTimestamp != nil || exclude[string(p.UID)] {
+			continue
+		}
+		if svc := ServiceOf(p, label); svc != "" {
+			out = append(out, netcost.ScheduledPod{Service: svc, Node: p.Spec.NodeName})
+		}
+	}
+	return out
+}
+
 // ParseAppGraph reads the graph stored in a ConfigMap.
 func ParseAppGraph(cm *v1.ConfigMap) (*appgraph.Graph, error) {
 	if cm == nil {

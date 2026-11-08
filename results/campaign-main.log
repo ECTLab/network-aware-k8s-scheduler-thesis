@@ -1,0 +1,512 @@
+[16:14:18] stage 2 calibration
+[16:14:18] == degradation | netaware-marchese:marchese | rep 1 -> results\calibration\degradation\netaware-marchese+marchese\rep1
+[16:14:38]   network applied; warm-up 150 s
+[16:17:11]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-lwvbt': 'desktop-worker', 'service-b-7768774f85-l5psd': 'desktop-worker', 'service-c-6b75dff5f8-m99b9': 'desktop-worker', 'service-c-6b75dff5f8-m9ncc': 'desktop-worker2'}}
+[16:17:41]   load started (20 req/s, 30+480 s)
+[16:20:41]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[16:26:15]   done: p50=35.686 p95=67.103 p99=305.772 errors=0
+[16:26:16] all runs finished
+[16:26:16] == non-network-cpu | netaware-p95:proposed | rep 1 -> results\calibration\non-network-cpu\netaware-p95+proposed\rep1
+[16:26:36]   network applied; warm-up 150 s
+[16:29:09]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-pdnjq': 'desktop-worker', 'service-b-5d978cf46c-lv9nf': 'desktop-worker', 'service-c-67d7fb4d94-r2vbd': 'desktop-worker2', 'service-c-67d7fb4d94-xswqr': 'desktop-worker'}}
+[16:29:39]   load started (20 req/s, 30+360 s)
+[16:31:39]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[16:32:39]   event-service {'service': 'service-b', 'work_ms': 20}
+[16:36:14]   done: p50=26.385 p95=45.578 p99=46.061 errors=0
+[16:36:15] all runs finished
+[16:36:15] CALIB2-DONE
+rq2     stable           12 runs x 14.5 min  --preset placement --reps 3
+rq2     tail-heavy       12 runs x 14.5 min  --preset placement --reps 3
+rq3     degradation       9 runs x 19.5 min  --preset redeploy --reps 3
+rq5     non-network       9 runs x 19.5 min  --preset redeploy --reps 3
+rq6     degradation       2 runs x 19.5 min  --methods netaware-p95:proposed --set K=1 --tag K1 --reps 2
+rq6     degradation       2 runs x 19.5 min  --methods netaware-p95:proposed --set K=3 --tag K3 --reps 2
+rq6     degradation       2 runs x 19.5 min  --methods netaware-p95:proposed --scheduler-arg windowSeconds=60 --set WINDOW_SECONDS=60 --tag TW60 --reps 2
+rq6     degradation       2 runs x 19.5 min  --methods netaware-p95:proposed --set COOLDOWN_SECONDS=300 --tag Tcd300 --reps 2
+rq6     non-network       2 runs x 19.5 min  --methods netaware-p95:proposed --set DELTA_MS=2 --set RHO=0.05 --tag delta2-rho0.05 --reps 2
+rq6     non-network       2 runs x 19.5 min  --methods netaware-p95:proposed --set RHO=0.5 --tag rho0.5 --reps 2
+rq5cpu  non-network-cpu   9 runs x 19.5 min  --preset redeploy --reps 3
+estimated total: 18.5 h
+[16:36:15] === rq2 stable --preset placement --reps 3
+[16:36:15] == stable | default-scheduler:observe | rep 1 -> results\stable\default-scheduler+observe\rep1
+[16:36:35]   network applied; warm-up 150 s
+[16:39:08]   deployed {'seconds': 2.8, 'placement': {'service-a-76cb977749-kbctb': 'desktop-worker', 'service-b-5f8969795d-lmwt9': 'desktop-worker3', 'service-c-7f46799785-6czld': 'desktop-worker3', 'service-c-7f46799785-zm2nd': 'desktop-worker2'}}
+[16:39:38]   load started (20 req/s, 30+600 s)
+[16:50:17]   done: p50=56.488 p95=77.211 p99=77.636 errors=0
+[16:50:17] == stable | netaware-last:observe | rep 1 -> results\stable\netaware-last+observe\rep1
+[16:50:37]   network applied; warm-up 150 s
+[16:53:10]   deployed {'seconds': 2.8, 'placement': {'service-a-57945844fb-gswrg': 'desktop-worker', 'service-b-845b58ffc9-mbbkr': 'desktop-worker', 'service-c-7cdcddf488-8hkd7': 'desktop-worker', 'service-c-7cdcddf488-lcrqx': 'desktop-worker2'}}
+[16:53:40]   load started (20 req/s, 30+600 s)
+[17:04:19]   done: p50=16.332 p95=26.882 p99=27.385 errors=0
+[17:04:20] == stable | netaware-mean:observe | rep 1 -> results\stable\netaware-mean+observe\rep1
+[17:04:40]   network applied; warm-up 150 s
+[17:07:13]   deployed {'seconds': 2.8, 'placement': {'service-a-7c755565bc-slt2k': 'desktop-worker', 'service-b-8f987bcfb-h5zgf': 'desktop-worker', 'service-c-75cdbd9487-66ldl': 'desktop-worker', 'service-c-75cdbd9487-wvmx9': 'desktop-worker2'}}
+[17:07:43]   load started (20 req/s, 30+600 s)
+[17:18:21]   done: p50=16.31 p95=26.887 p99=27.308 errors=0
+[17:18:22] == stable | netaware-p95:observe | rep 1 -> results\stable\netaware-p95+observe\rep1
+[17:18:42]   network applied; warm-up 150 s
+[17:21:15]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-wcg58': 'desktop-worker', 'service-b-5d978cf46c-k972g': 'desktop-worker', 'service-c-67d7fb4d94-lvgx8': 'desktop-worker2', 'service-c-67d7fb4d94-nbctm': 'desktop-worker'}}
+[17:21:45]   load started (20 req/s, 30+600 s)
+[17:32:23]   done: p50=16.295 p95=26.859 p99=27.321 errors=0
+[17:32:23] == stable | default-scheduler:observe | rep 2 -> results\stable\default-scheduler+observe\rep2
+[17:32:43]   network applied; warm-up 150 s
+[17:35:18]   deployed {'seconds': 5.0, 'placement': {'service-a-76cb977749-h52td': 'desktop-worker', 'service-b-5f8969795d-xrb7q': 'desktop-worker3', 'service-c-7f46799785-s62pr': 'desktop-worker3', 'service-c-7f46799785-sm269': 'desktop-worker2'}}
+[17:35:48]   load started (20 req/s, 30+600 s)
+[17:46:27]   done: p50=56.452 p95=77.14 p99=77.579 errors=0
+[17:46:27] == stable | netaware-last:observe | rep 2 -> results\stable\netaware-last+observe\rep2
+[17:46:47]   network applied; warm-up 150 s
+[17:49:22]   deployed {'seconds': 4.8, 'placement': {'service-a-57945844fb-4rm8d': 'desktop-worker', 'service-b-845b58ffc9-zmt6j': 'desktop-worker', 'service-c-7cdcddf488-r55kb': 'desktop-worker2', 'service-c-7cdcddf488-vnb2v': 'desktop-worker'}}
+[17:49:52]   load started (20 req/s, 30+600 s)
+[18:00:31]   done: p50=16.316 p95=26.839 p99=27.327 errors=0
+[18:00:31] == stable | netaware-mean:observe | rep 2 -> results\stable\netaware-mean+observe\rep2
+[18:00:51]   network applied; warm-up 150 s
+[18:03:24]   deployed {'seconds': 2.8, 'placement': {'service-a-7c755565bc-qzlzr': 'desktop-worker', 'service-b-8f987bcfb-lmfvh': 'desktop-worker', 'service-c-75cdbd9487-c7zlf': 'desktop-worker', 'service-c-75cdbd9487-mnqsj': 'desktop-worker2'}}
+[18:03:54]   load started (20 req/s, 30+600 s)
+[18:14:33]   done: p50=16.316 p95=26.83 p99=27.399 errors=0
+[18:14:33] == stable | netaware-p95:observe | rep 2 -> results\stable\netaware-p95+observe\rep2
+[18:14:53]   network applied; warm-up 150 s
+[18:17:26]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-58fbl': 'desktop-worker', 'service-b-5d978cf46c-tj8bp': 'desktop-worker', 'service-c-67d7fb4d94-8sfqt': 'desktop-worker2', 'service-c-67d7fb4d94-c5lbr': 'desktop-worker'}}
+[18:17:56]   load started (20 req/s, 30+600 s)
+[18:28:31]   done: p50=16.435 p95=27.224 p99=28.239 errors=0
+[18:28:32] == stable | default-scheduler:observe | rep 3 -> results\stable\default-scheduler+observe\rep3
+[18:28:54]   network applied; warm-up 150 s
+[18:31:27]   deployed {'seconds': 2.8, 'placement': {'service-a-76cb977749-fq7cf': 'desktop-worker', 'service-b-5f8969795d-ngkwj': 'desktop-worker3', 'service-c-7f46799785-ccww7': 'desktop-worker2', 'service-c-7f46799785-vpbrx': 'desktop-worker3'}}
+[18:31:57]   load started (20 req/s, 30+600 s)
+[18:42:33]   done: p50=56.6 p95=77.221 p99=77.75 errors=0
+[18:42:33] == stable | netaware-last:observe | rep 3 -> results\stable\netaware-last+observe\rep3
+[18:42:53]   network applied; warm-up 150 s
+[18:45:26]   deployed {'seconds': 2.8, 'placement': {'service-a-57945844fb-hz8sx': 'desktop-worker', 'service-b-845b58ffc9-zl6b9': 'desktop-worker', 'service-c-7cdcddf488-7k8m4': 'desktop-worker2', 'service-c-7cdcddf488-ldkdl': 'desktop-worker'}}
+[18:45:56]   load started (20 req/s, 30+600 s)
+[18:56:31]   done: p50=16.454 p95=27.028 p99=27.54 errors=0
+[18:56:31] == stable | netaware-mean:observe | rep 3 -> results\stable\netaware-mean+observe\rep3
+[18:56:50]   network applied; warm-up 150 s
+[18:59:23]   deployed {'seconds': 2.8, 'placement': {'service-a-7c755565bc-kv86f': 'desktop-worker', 'service-b-8f987bcfb-dzdvt': 'desktop-worker', 'service-c-75cdbd9487-mwj4d': 'desktop-worker2', 'service-c-75cdbd9487-qtw8f': 'desktop-worker'}}
+[18:59:53]   load started (20 req/s, 30+600 s)
+[19:10:30]   done: p50=16.595 p95=27.232 p99=28.27 errors=0
+[19:10:31] == stable | netaware-p95:observe | rep 3 -> results\stable\netaware-p95+observe\rep3
+[19:10:51]   network applied; warm-up 150 s
+[19:13:24]   deployed {'seconds': 2.9, 'placement': {'service-a-787b78c6cd-qvlkv': 'desktop-worker', 'service-b-5d978cf46c-z6fwx': 'desktop-worker', 'service-c-67d7fb4d94-hmvwd': 'desktop-worker', 'service-c-67d7fb4d94-wtthd': 'desktop-worker2'}}
+[19:13:54]   load started (20 req/s, 30+600 s)
+[19:24:31]   done: p50=16.45 p95=27.12 p99=27.886 errors=0
+[19:24:32] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 56.513 +/- 0.192 | 77.191 +/- 0.110 | 77.655 +/- 0.216 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 77.19 [77.18, 77.21] |
+| netaware-last+observe | 3 | 16.367 +/- 0.188 | 26.916 +/- 0.246 | 27.417 +/- 0.274 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.002 +/- 2.864 | 26.92 [26.90, 26.93] |
+| netaware-mean+observe | 3 | 16.407 +/- 0.405 | 26.983 +/- 0.540 | 27.659 +/- 1.319 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.166 +/- 1.209 | 26.99 [26.97, 27.00] |
+| netaware-p95+observe | 3 | 16.393 +/- 0.212 | 27.068 +/- 0.467 | 27.815 +/- 1.150 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.611 +/- 3.107 | 27.07 [27.05, 27.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 124  0.300081  0.146179
+    netaware-last+observe 124  0.144976  0.077357
+    netaware-mean+observe 123 -0.591302 -0.622624
+     netaware-p95+observe 123  0.589471  0.706731
+
+written to results\stable\analysis
+[19:24:57] === rq2 tail-heavy --preset placement --reps 3
+[19:24:57] == tail-heavy | default-scheduler:observe | rep 1 -> results\tail-heavy\default-scheduler+observe\rep1
+[19:25:18]   network applied; warm-up 150 s
+[19:27:51]   deployed {'seconds': 2.9, 'placement': {'service-a-76cb977749-kmm6n': 'desktop-worker', 'service-b-5f8969795d-fmn6l': 'desktop-worker3', 'service-c-7f46799785-gzpn4': 'desktop-worker2', 'service-c-7f46799785-h55nh': 'desktop-worker3'}}
+[19:28:21]   load started (20 req/s, 30+600 s)
+[19:38:58]   done: p50=36.729 p95=52.24 p99=52.854 errors=0
+[19:38:59] == tail-heavy | netaware-last:observe | rep 1 -> results\tail-heavy\netaware-last+observe\rep1
+[19:39:20]   network applied; warm-up 150 s
+[19:41:52]   deployed {'seconds': 2.9, 'placement': {'service-a-57945844fb-xwlmg': 'desktop-worker', 'service-b-845b58ffc9-prql6': 'desktop-worker', 'service-c-7cdcddf488-46zwr': 'desktop-worker2', 'service-c-7cdcddf488-mjqxq': 'desktop-worker'}}
+[19:42:23]   load started (20 req/s, 30+600 s)
+[19:52:59]   done: p50=8.415 p95=66.999 p99=127.073 errors=0
+[19:53:00] == tail-heavy | netaware-mean:observe | rep 1 -> results\tail-heavy\netaware-mean+observe\rep1
+[19:53:21]   network applied; warm-up 150 s
+[19:55:54]   deployed {'seconds': 2.9, 'placement': {'service-a-7c755565bc-h424m': 'desktop-worker', 'service-b-8f987bcfb-7lhjz': 'desktop-worker', 'service-c-75cdbd9487-gv4bj': 'desktop-worker2', 'service-c-75cdbd9487-kmz59': 'desktop-worker'}}
+[19:56:24]   load started (20 req/s, 30+600 s)
+[20:07:00]   done: p50=8.336 p95=66.813 p99=126.963 errors=0
+[20:07:01] == tail-heavy | netaware-p95:observe | rep 1 -> results\tail-heavy\netaware-p95+observe\rep1
+[20:07:22]   network applied; warm-up 150 s
+[20:09:55]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-lcxkb': 'desktop-worker', 'service-b-5d978cf46c-xdk9f': 'desktop-worker', 'service-c-67d7fb4d94-r8zd5': 'desktop-worker', 'service-c-67d7fb4d94-w7whv': 'desktop-worker3'}}
+[20:10:25]   load started (20 req/s, 30+600 s)
+[20:21:01]   done: p50=21.399 p95=37.09 p99=37.633 errors=0
+[20:21:02] == tail-heavy | default-scheduler:observe | rep 2 -> results\tail-heavy\default-scheduler+observe\rep2
+[20:21:22]   network applied; warm-up 150 s
+[20:23:55]   deployed {'seconds': 2.8, 'placement': {'service-a-76cb977749-2mfp8': 'desktop-worker', 'service-b-5f8969795d-tjr4w': 'desktop-worker3', 'service-c-7f46799785-czv4v': 'desktop-worker3', 'service-c-7f46799785-mk48w': 'desktop-worker2'}}
+[20:24:25]   load started (20 req/s, 30+600 s)
+[20:35:02]   done: p50=36.724 p95=52.206 p99=52.792 errors=0
+[20:35:02] == tail-heavy | netaware-last:observe | rep 2 -> results\tail-heavy\netaware-last+observe\rep2
+[20:35:23]   network applied; warm-up 150 s
+[20:37:56]   deployed {'seconds': 2.8, 'placement': {'service-a-57945844fb-lw695': 'desktop-worker', 'service-b-845b58ffc9-s59fm': 'desktop-worker', 'service-c-7cdcddf488-6gsst': 'desktop-worker2', 'service-c-7cdcddf488-t9s4k': 'desktop-worker'}}
+[20:38:26]   load started (20 req/s, 30+600 s)
+[20:49:03]   done: p50=8.351 p95=66.838 p99=126.841 errors=0
+[20:49:03] == tail-heavy | netaware-mean:observe | rep 2 -> results\tail-heavy\netaware-mean+observe\rep2
+[20:49:22]   network applied; warm-up 150 s
+[20:51:55]   deployed {'seconds': 2.8, 'placement': {'service-a-7c755565bc-skdrx': 'desktop-worker', 'service-b-8f987bcfb-2bkfp': 'desktop-worker', 'service-c-75cdbd9487-494x8': 'desktop-worker', 'service-c-75cdbd9487-x9nb4': 'desktop-worker2'}}
+[20:52:25]   load started (20 req/s, 30+600 s)
+[21:03:01]   done: p50=8.431 p95=66.87 p99=126.916 errors=0
+[21:03:02] == tail-heavy | netaware-p95:observe | rep 2 -> results\tail-heavy\netaware-p95+observe\rep2
+[21:03:23]   network applied; warm-up 150 s
+[21:05:56]   deployed {'seconds': 2.9, 'placement': {'service-a-787b78c6cd-npwf4': 'desktop-worker', 'service-b-5d978cf46c-p6qbt': 'desktop-worker', 'service-c-67d7fb4d94-jjnzh': 'desktop-worker3', 'service-c-67d7fb4d94-qls6b': 'desktop-worker'}}
+[21:06:26]   load started (20 req/s, 30+600 s)
+[21:17:06]   done: p50=24.392 p95=41.222 p99=42.499 errors=0
+[21:17:08] == tail-heavy | default-scheduler:observe | rep 3 -> results\tail-heavy\default-scheduler+observe\rep3
+[21:17:34]   network applied; warm-up 150 s
+[21:20:06]   deployed {'seconds': 2.1, 'placement': {'service-a-76cb977749-k8q76': 'desktop-worker', 'service-b-5f8969795d-tnhqj': 'desktop-worker3', 'service-c-7f46799785-8swp5': 'desktop-worker2', 'service-c-7f46799785-fqzm7': 'desktop-worker3'}}
+[21:20:36]   load started (20 req/s, 30+600 s)
+[21:31:13]   done: p50=40.334 p95=56.755 p99=58.093 errors=0
+[21:31:14] == tail-heavy | netaware-last:observe | rep 3 -> results\tail-heavy\netaware-last+observe\rep3
+[21:31:41]   network applied; warm-up 150 s
+[21:34:15]   deployed {'seconds': 4.5, 'placement': {'service-a-57945844fb-w6z5p': 'desktop-worker', 'service-b-845b58ffc9-b58rd': 'desktop-worker', 'service-c-7cdcddf488-h84pk': 'desktop-worker', 'service-c-7cdcddf488-xz2mt': 'desktop-worker2'}}
+[21:34:46]   load started (20 req/s, 30+600 s)
+[21:45:22]   done: p50=11.509 p95=70.512 p99=130.488 errors=0
+[21:45:24] == tail-heavy | netaware-mean:observe | rep 3 -> results\tail-heavy\netaware-mean+observe\rep3
+[21:45:50]   network applied; warm-up 150 s
+[21:48:24]   deployed {'seconds': 4.5, 'placement': {'service-a-7c755565bc-r7gbv': 'desktop-worker', 'service-b-8f987bcfb-2dnwx': 'desktop-worker', 'service-c-75cdbd9487-p9h96': 'desktop-worker2', 'service-c-75cdbd9487-pq7nf': 'desktop-worker'}}
+[21:48:55]   load started (20 req/s, 30+600 s)
+[21:59:32]   done: p50=11.501 p95=70.7 p99=130.88 errors=0
+[21:59:33] == tail-heavy | netaware-p95:observe | rep 3 -> results\tail-heavy\netaware-p95+observe\rep3
+[22:09:34]   network applied; warm-up 150 s
+[22:12:07]   deployed {'seconds': 2.9, 'placement': {'service-a-787b78c6cd-9tqg2': 'desktop-worker', 'service-b-5d978cf46c-b7cj7': 'desktop-worker', 'service-c-67d7fb4d94-ln57c': 'desktop-worker3', 'service-c-67d7fb4d94-xd677': 'desktop-worker'}}
+[22:12:38]   load started (20 req/s, 30+600 s)
+[22:23:14]   done: p50=21.465 p95=37.089 p99=37.777 errors=0
+[22:23:15] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| default-scheduler+observe | 3 | 37.929 +/- 5.174 | 53.734 +/- 6.501 | 54.580 +/- 7.559 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | nan | 55.29 [55.17, 55.37] |
+| netaware-last+observe | 3 | 9.425 +/- 4.484 | 68.116 +/- 5.158 | 128.134 +/- 5.073 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.461 +/- 10.045 | 69.59 [69.45, 69.81] |
+| netaware-mean+observe | 3 | 9.423 +/- 4.473 | 68.128 +/- 5.535 | 128.253 +/- 5.652 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 8.654 +/- 7.213 | 69.76 [69.54, 70.02] |
+| netaware-p95+observe | 3 | 22.419 +/- 4.246 | 38.467 +/- 5.927 | 39.303 +/- 6.879 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.606 +/- 1.451 | 39.46 [39.36, 39.60] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                   method   n   pearson  spearman
+default-scheduler+observe 125  0.786676  0.542543
+    netaware-last+observe 124 -0.240787  0.642563
+    netaware-mean+observe 124  0.027179 -0.570165
+     netaware-p95+observe 125  0.527562  0.429031
+
+written to results\tail-heavy\analysis
+[22:23:31] === rq3 degradation --preset redeploy --reps 3
+[22:23:31] == degradation | netaware-p95:observe | rep 1 -> results\degradation\netaware-p95+observe\rep1
+[22:23:52]   network applied; warm-up 150 s
+[22:26:25]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-xpcdq': 'desktop-worker', 'service-b-5d978cf46c-8wcs5': 'desktop-worker', 'service-c-67d7fb4d94-q5crw': 'desktop-worker', 'service-c-67d7fb4d94-rm95m': 'desktop-worker2'}}
+[22:26:55]   load started (20 req/s, 30+900 s)
+[22:29:55]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[22:42:33]   done: p50=156.151 p95=306.742 p99=307.224 errors=0
+[22:42:34] == degradation | netaware-marchese:marchese | rep 1 -> results\degradation\netaware-marchese+marchese\rep1
+[22:42:52]   network applied; warm-up 150 s
+[22:45:25]   deployed {'seconds': 2.9, 'placement': {'service-a-5c7765fcc8-vlff9': 'desktop-worker', 'service-b-7768774f85-pm7s5': 'desktop-worker', 'service-c-6b75dff5f8-2vbp5': 'desktop-worker2', 'service-c-6b75dff5f8-7m8l2': 'desktop-worker'}}
+[22:45:55]   load started (20 req/s, 30+900 s)
+[22:48:56]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[23:01:34]   done: p50=36.271 p95=67.274 p99=156.759 errors=0
+[23:01:34] == degradation | netaware-p95:proposed | rep 1 -> results\degradation\netaware-p95+proposed\rep1
+[23:01:55]   network applied; warm-up 150 s
+[23:04:28]   deployed {'seconds': 2.9, 'placement': {'service-a-787b78c6cd-ftjdz': 'desktop-worker', 'service-b-5d978cf46c-xmbsk': 'desktop-worker', 'service-c-67d7fb4d94-csqhv': 'desktop-worker2', 'service-c-67d7fb4d94-rprxh': 'desktop-worker'}}
+[23:04:58]   load started (20 req/s, 30+900 s)
+[23:07:58]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[23:20:35]   done: p50=36.319 p95=67.27 p99=305.802 errors=0
+[23:20:36] == degradation | netaware-p95:observe | rep 2 -> results\degradation\netaware-p95+observe\rep2
+[23:20:57]   network applied; warm-up 150 s
+[23:23:29]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-wvnwz': 'desktop-worker', 'service-b-5d978cf46c-mhmxc': 'desktop-worker', 'service-c-67d7fb4d94-c84v9': 'desktop-worker', 'service-c-67d7fb4d94-r97kh': 'desktop-worker2'}}
+[23:24:00]   load started (20 req/s, 30+900 s)
+[23:27:00]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[23:39:39]   done: p50=156.346 p95=306.973 p99=307.577 errors=0
+[23:39:40] == degradation | netaware-marchese:marchese | rep 2 -> results\degradation\netaware-marchese+marchese\rep2
+[23:39:59]   network applied; warm-up 150 s
+[23:42:32]   deployed {'seconds': 3.0, 'placement': {'service-a-5c7765fcc8-rb8tf': 'desktop-worker', 'service-b-7768774f85-tnx74': 'desktop-worker', 'service-c-6b75dff5f8-nx6zd': 'desktop-worker', 'service-c-6b75dff5f8-xgdg9': 'desktop-worker2'}}
+[23:43:02]   load started (20 req/s, 30+900 s)
+[23:46:02]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[23:58:40]   done: p50=36.161 p95=67.172 p99=156.528 errors=0
+[23:58:41] == degradation | netaware-p95:proposed | rep 2 -> results\degradation\netaware-p95+proposed\rep2
+[23:59:02]   network applied; warm-up 150 s
+[00:01:34]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-d5cwr': 'desktop-worker', 'service-b-5d978cf46c-bs2fz': 'desktop-worker', 'service-c-67d7fb4d94-sdqb2': 'desktop-worker2', 'service-c-67d7fb4d94-vqbzd': 'desktop-worker'}}
+[00:02:05]   load started (20 req/s, 30+900 s)
+[00:05:05]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[00:17:44]   done: p50=36.26 p95=67.462 p99=305.726 errors=0
+[00:17:45] == degradation | netaware-p95:observe | rep 3 -> results\degradation\netaware-p95+observe\rep3
+[00:18:04]   network applied; warm-up 150 s
+[00:20:37]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-nm5jw': 'desktop-worker', 'service-b-5d978cf46c-krnnm': 'desktop-worker', 'service-c-67d7fb4d94-lgnzd': 'desktop-worker2', 'service-c-67d7fb4d94-t46xc': 'desktop-worker'}}
+[00:21:07]   load started (20 req/s, 30+900 s)
+[00:24:08]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[00:36:46]   done: p50=155.998 p95=306.651 p99=307.289 errors=0
+[00:36:46] == degradation | netaware-marchese:marchese | rep 3 -> results\degradation\netaware-marchese+marchese\rep3
+[00:37:07]   network applied; warm-up 150 s
+[00:39:40]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-lxn7b': 'desktop-worker', 'service-b-7768774f85-kmbnf': 'desktop-worker', 'service-c-6b75dff5f8-xlmq4': 'desktop-worker2', 'service-c-6b75dff5f8-z2ch4': 'desktop-worker'}}
+[00:40:10]   load started (20 req/s, 30+900 s)
+[00:43:10]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[00:55:48]   done: p50=36.177 p95=67.132 p99=156.628 errors=0
+[00:55:49] == degradation | netaware-p95:proposed | rep 3 -> results\degradation\netaware-p95+proposed\rep3
+[00:56:10]   network applied; warm-up 150 s
+[00:58:43]   deployed {'seconds': 2.9, 'placement': {'service-a-787b78c6cd-qtthq': 'desktop-worker', 'service-b-5d978cf46c-5wzd9': 'desktop-worker', 'service-c-67d7fb4d94-2g8ss': 'desktop-worker2', 'service-c-67d7fb4d94-hjf68': 'desktop-worker'}}
+[00:59:13]   load started (20 req/s, 30+900 s)
+[01:02:14]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[01:14:49]   done: p50=38.929 p95=71.575 p99=308.241 errors=0
+[01:14:51] all runs finished
+[01:14:51] === rq5 non-network --preset redeploy --reps 3
+[01:14:51] == non-network | netaware-p95:observe | rep 1 -> results\non-network\netaware-p95+observe\rep1
+[01:15:18]   network applied; warm-up 150 s
+[01:17:53]   deployed {'seconds': 4.4, 'placement': {'service-a-787b78c6cd-69zq9': 'desktop-worker', 'service-b-5d978cf46c-42kgg': 'desktop-worker', 'service-c-67d7fb4d94-9j47t': 'desktop-worker', 'service-c-67d7fb4d94-tnr75': 'desktop-worker2'}}
+[01:18:23]   load started (20 req/s, 30+900 s)
+[01:20:23]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[01:21:23]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[01:34:00]   done: p50=267.376 p95=280.712 p99=282.125 errors=0
+[01:34:01] == non-network | netaware-marchese:marchese | rep 1 -> results\non-network\netaware-marchese+marchese\rep1
+[01:34:22]   network applied; warm-up 150 s
+[01:36:54]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-d62k2': 'desktop-worker', 'service-b-7768774f85-6mffs': 'desktop-worker', 'service-c-6b75dff5f8-9dsq6': 'desktop-worker', 'service-c-6b75dff5f8-s2nmr': 'desktop-worker2'}}
+[01:37:24]   load started (20 req/s, 30+900 s)
+[01:39:25]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[01:40:25]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[01:53:01]   done: p50=264.433 p95=273.398 p99=276.585 errors=0
+[01:53:02] == non-network | netaware-p95:proposed | rep 1 -> results\non-network\netaware-p95+proposed\rep1
+[01:53:23]   network applied; warm-up 150 s
+[01:55:55]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-lbk6p': 'desktop-worker', 'service-b-5d978cf46c-wc2zj': 'desktop-worker', 'service-c-67d7fb4d94-7p6fk': 'desktop-worker', 'service-c-67d7fb4d94-8tbhr': 'desktop-worker2'}}
+[01:56:26]   load started (20 req/s, 30+900 s)
+[01:58:26]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[01:59:26]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[02:12:02]   done: p50=266.423 p95=277.293 p99=277.88 errors=0
+[02:12:03] == non-network | netaware-p95:observe | rep 2 -> results\non-network\netaware-p95+observe\rep2
+[02:12:24]   network applied; warm-up 150 s
+[02:14:56]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-8q7hx': 'desktop-worker', 'service-b-5d978cf46c-8pnth': 'desktop-worker', 'service-c-67d7fb4d94-cjcv7': 'desktop-worker2', 'service-c-67d7fb4d94-prddl': 'desktop-worker'}}
+[02:15:26]   load started (20 req/s, 30+900 s)
+[02:17:27]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[02:18:27]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[02:31:03]   done: p50=266.392 p95=277.336 p99=277.908 errors=0
+[02:31:04] == non-network | netaware-marchese:marchese | rep 2 -> results\non-network\netaware-marchese+marchese\rep2
+[02:31:24]   network applied; warm-up 150 s
+[02:33:57]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-q9rbr': 'desktop-worker', 'service-b-7768774f85-nthpn': 'desktop-worker', 'service-c-6b75dff5f8-fkwcz': 'desktop-worker2', 'service-c-6b75dff5f8-mcqvc': 'desktop-worker'}}
+[02:34:27]   load started (20 req/s, 30+900 s)
+[02:36:27]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[02:37:27]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[02:50:04]   done: p50=264.444 p95=273.44 p99=276.515 errors=0
+[02:50:05] == non-network | netaware-p95:proposed | rep 2 -> results\non-network\netaware-p95+proposed\rep2
+[02:50:25]   network applied; warm-up 150 s
+[02:52:58]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-7kvlt': 'desktop-worker', 'service-b-5d978cf46c-8mt5f': 'desktop-worker', 'service-c-67d7fb4d94-t24n9': 'desktop-worker', 'service-c-67d7fb4d94-tqhll': 'desktop-worker2'}}
+[02:53:28]   load started (20 req/s, 30+900 s)
+[02:55:28]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[02:56:28]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[03:09:05]   done: p50=266.438 p95=277.356 p99=277.956 errors=0
+[03:09:06] == non-network | netaware-p95:observe | rep 3 -> results\non-network\netaware-p95+observe\rep3
+[03:09:26]   network applied; warm-up 150 s
+[03:11:59]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-v5r4g': 'desktop-worker', 'service-b-5d978cf46c-4bwpl': 'desktop-worker', 'service-c-67d7fb4d94-bd2ln': 'desktop-worker2', 'service-c-67d7fb4d94-sqvxt': 'desktop-worker'}}
+[03:12:29]   load started (20 req/s, 30+900 s)
+[03:14:29]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[03:15:29]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[03:28:06]   done: p50=266.4 p95=277.334 p99=277.912 errors=0
+[03:28:07] == non-network | netaware-marchese:marchese | rep 3 -> results\non-network\netaware-marchese+marchese\rep3
+[03:28:26]   network applied; warm-up 150 s
+[03:30:58]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-gs27f': 'desktop-worker', 'service-b-7768774f85-c5vjq': 'desktop-worker', 'service-c-6b75dff5f8-dxtnk': 'desktop-worker2', 'service-c-6b75dff5f8-slm8b': 'desktop-worker'}}
+[03:31:28]   load started (20 req/s, 30+900 s)
+[03:33:29]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[03:34:29]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[03:47:06]   done: p50=264.448 p95=273.489 p99=276.726 errors=0
+[03:47:06] == non-network | netaware-p95:proposed | rep 3 -> results\non-network\netaware-p95+proposed\rep3
+[03:47:27]   network applied; warm-up 150 s
+[03:50:00]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-9b5ml': 'desktop-worker', 'service-b-5d978cf46c-gctjc': 'desktop-worker', 'service-c-67d7fb4d94-4t9hd': 'desktop-worker', 'service-c-67d7fb4d94-z8zgh': 'desktop-worker2'}}
+[03:50:30]   load started (20 req/s, 30+900 s)
+[03:52:30]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[03:53:30]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[04:06:07]   done: p50=266.472 p95=277.425 p99=278.019 errors=0
+[04:06:07] all runs finished
+[04:06:08] === rq6 degradation --methods netaware-p95:proposed --set K=1 --tag K1 --reps 2
+[04:06:08] == degradation | netaware-p95:proposed | rep 1 -> results\degradation\netaware-p95+proposed+K1\rep1
+[04:06:28]   network applied; warm-up 150 s
+[04:09:01]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-9dx77': 'desktop-worker', 'service-b-5d978cf46c-tx2f9': 'desktop-worker', 'service-c-67d7fb4d94-8h22z': 'desktop-worker', 'service-c-67d7fb4d94-lxvtx': 'desktop-worker2'}}
+[04:09:31]   load started (20 req/s, 30+900 s)
+[04:12:31]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[04:25:08]   done: p50=36.176 p95=66.896 p99=156.524 errors=0
+[04:25:09] == degradation | netaware-p95:proposed | rep 2 -> results\degradation\netaware-p95+proposed+K1\rep2
+[04:25:29]   network applied; warm-up 150 s
+[04:28:02]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-7v4c5': 'desktop-worker', 'service-b-5d978cf46c-d4f9d': 'desktop-worker', 'service-c-67d7fb4d94-4g8kt': 'desktop-worker', 'service-c-67d7fb4d94-6pdk8': 'desktop-worker2'}}
+[04:28:32]   load started (20 req/s, 30+900 s)
+[04:31:32]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[04:44:09]   done: p50=36.102 p95=66.923 p99=156.634 errors=0
+[04:44:10] all runs finished
+[04:44:10] === rq6 degradation --methods netaware-p95:proposed --set K=3 --tag K3 --reps 2
+[04:44:10] == degradation | netaware-p95:proposed | rep 1 -> results\degradation\netaware-p95+proposed+K3\rep1
+[04:44:31]   network applied; warm-up 150 s
+[04:47:03]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-45k8c': 'desktop-worker', 'service-b-5d978cf46c-7kdpg': 'desktop-worker', 'service-c-67d7fb4d94-xtw7d': 'desktop-worker', 'service-c-67d7fb4d94-zcc86': 'desktop-worker2'}}
+[04:47:33]   load started (20 req/s, 30+900 s)
+[04:50:34]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[05:03:10]   done: p50=36.202 p95=67.382 p99=306.131 errors=0
+[05:03:11] == degradation | netaware-p95:proposed | rep 2 -> results\degradation\netaware-p95+proposed+K3\rep2
+[05:03:29]   network applied; warm-up 150 s
+[05:06:02]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-7wbs5': 'desktop-worker', 'service-b-5d978cf46c-2ldrn': 'desktop-worker', 'service-c-67d7fb4d94-85v9b': 'desktop-worker2', 'service-c-67d7fb4d94-ppq2r': 'desktop-worker'}}
+[05:06:32]   load started (20 req/s, 30+900 s)
+[05:09:33]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[05:22:09]   done: p50=36.131 p95=67.4 p99=306.129 errors=0
+[05:22:10] all runs finished
+[05:22:10] === rq6 degradation --methods netaware-p95:proposed --scheduler-arg windowSeconds=60 --set WINDOW_SECONDS=60 --tag TW60 --reps 2
+[05:22:10] == degradation | netaware-p95:proposed | rep 1 -> results\degradation\netaware-p95+proposed+TW60\rep1
+[05:22:23] applying scheduler configuration eaba895daffe8f17 (overrides={'windowSeconds': '60'}, w_net=None)
+[05:22:32]   network applied; warm-up 150 s
+[05:25:05]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-k8w8f': 'desktop-worker', 'service-b-5d978cf46c-fpsd5': 'desktop-worker', 'service-c-67d7fb4d94-8454t': 'desktop-worker', 'service-c-67d7fb4d94-cfghx': 'desktop-worker2'}}
+[05:25:35]   load started (20 req/s, 30+900 s)
+[05:28:35]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[05:41:11]   done: p50=36.152 p95=67.019 p99=158.071 errors=0
+[05:41:12] == degradation | netaware-p95:proposed | rep 2 -> results\degradation\netaware-p95+proposed+TW60\rep2
+[05:41:32]   network applied; warm-up 150 s
+[05:44:05]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-89m4q': 'desktop-worker', 'service-b-5d978cf46c-d4l75': 'desktop-worker', 'service-c-67d7fb4d94-6ml4z': 'desktop-worker', 'service-c-67d7fb4d94-8lf59': 'desktop-worker2'}}
+[05:44:35]   load started (20 req/s, 30+900 s)
+[05:47:36]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[06:00:12]   done: p50=36.18 p95=67.037 p99=305.883 errors=0
+[06:00:13] all runs finished
+[06:00:13] === rq6 degradation --methods netaware-p95:proposed --set COOLDOWN_SECONDS=300 --tag Tcd300 --reps 2
+[06:00:13] == degradation | netaware-p95:proposed | rep 1 -> results\degradation\netaware-p95+proposed+Tcd300\rep1
+[06:00:26] applying scheduler configuration a45e1d50a8ff1fee (overrides={}, w_net=None)
+[06:00:35]   network applied; warm-up 150 s
+[06:03:07]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-qjdnm': 'desktop-worker', 'service-b-5d978cf46c-9gssc': 'desktop-worker', 'service-c-67d7fb4d94-f78gr': 'desktop-worker', 'service-c-67d7fb4d94-j4tr4': 'desktop-worker2'}}
+[06:03:38]   load started (20 req/s, 30+900 s)
+[06:06:38]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[06:19:14]   done: p50=36.25 p95=67.072 p99=305.824 errors=0
+[06:19:14] == degradation | netaware-p95:proposed | rep 2 -> results\degradation\netaware-p95+proposed+Tcd300\rep2
+[06:19:35]   network applied; warm-up 150 s
+[06:22:08]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-nx4jb': 'desktop-worker', 'service-b-5d978cf46c-9gxj6': 'desktop-worker', 'service-c-67d7fb4d94-9z8tn': 'desktop-worker', 'service-c-67d7fb4d94-s2s24': 'desktop-worker2'}}
+[06:22:38]   load started (20 req/s, 30+900 s)
+[06:25:38]   event-net-between {'pairs': [{'a': 'worker1', 'b': 'worker2', 'delay_ms': 150, 'jitter_ms': 0}]}
+[06:38:14]   done: p50=36.134 p95=67.055 p99=305.816 errors=0
+[06:38:15] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-marchese+marchese | 3 | 36.203 +/- 0.148 | 67.193 +/- 0.182 | 156.638 +/- 0.288 | 0.000 +/- 0.000 | 0.073 +/- 0.009 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 7.912 +/- 3.012 | 67.19 [67.17, 67.22] |
+| netaware-p95+observe | 3 | 156.165 +/- 0.433 | 306.789 +/- 0.412 | 307.363 +/- 0.467 | 0.000 +/- 0.000 | 0.875 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.982 +/- 2.159 | 306.80 [306.79, 306.81] |
+| netaware-p95+proposed | 3 | 37.169 +/- 3.787 | 68.769 +/- 6.042 | 306.590 +/- 3.554 | 0.000 +/- 0.000 | 0.091 +/- 0.009 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.540 +/- 3.954 | 70.74 [70.64, 70.86] |
+| netaware-p95+proposed+K1 | 2 | 36.139 +/- 0.470 | 66.910 +/- 0.172 | 156.579 +/- 0.699 | 0.000 +/- 0.000 | 0.071 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.061 +/- 1.520 | 66.91 [66.89, 66.93] |
+| netaware-p95+proposed+K3 | 2 | 36.166 +/- 0.451 | 67.391 +/- 0.114 | 306.130 +/- 0.013 | 0.000 +/- 0.000 | 0.107 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.885 +/- 7.638 | 67.39 [67.32, 67.50] |
+| netaware-p95+proposed+TW60 | 2 | 36.166 +/- 0.178 | 67.028 +/- 0.114 | 231.977 +/- 939.050 | 0.000 +/- 0.000 | 0.086 +/- 0.038 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.700 +/- 11.086 | 67.03 [66.99, 67.06] |
+| netaware-p95+proposed+Tcd300 | 2 | 36.192 +/- 0.737 | 67.064 +/- 0.108 | 305.820 +/- 0.051 | 0.000 +/- 0.000 | 0.089 +/- 0.076 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 7.162 +/- 9.140 | 67.06 [67.03, 67.09] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                      method   n  pearson  spearman
+  netaware-marchese+marchese 184 0.370796  0.448017
+        netaware-p95+observe 185 0.989111  0.183512
+       netaware-p95+proposed 184 0.916210  0.736486
+    netaware-p95+proposed+K1 122 0.859617  0.398880
+    netaware-p95+proposed+K3 122 0.939232  0.301772
+  netaware-p95+proposed+TW60 122 0.916116  0.512719
+netaware-p95+proposed+Tcd300 122 0.915900  0.396450
+
+written to results\degradation\analysis
+[06:38:54] === rq6 non-network --methods netaware-p95:proposed --set DELTA_MS=2 --set RHO=0.05 --tag delta2-rho0.05 --reps 2
+[06:38:54] == non-network | netaware-p95:proposed | rep 1 -> results\non-network\netaware-p95+proposed+delta2-rho0.05\rep1
+[06:39:15]   network applied; warm-up 150 s
+[06:41:48]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-kgvdt': 'desktop-worker', 'service-b-5d978cf46c-v6rmc': 'desktop-worker', 'service-c-67d7fb4d94-4mmqf': 'desktop-worker2', 'service-c-67d7fb4d94-bxrxz': 'desktop-worker'}}
+[06:42:18]   load started (20 req/s, 30+900 s)
+[06:44:18]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[06:45:18]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[06:57:54]   done: p50=264.441 p95=273.485 p99=276.881 errors=0
+[06:57:55] == non-network | netaware-p95:proposed | rep 2 -> results\non-network\netaware-p95+proposed+delta2-rho0.05\rep2
+[06:58:15]   network applied; warm-up 150 s
+[07:00:48]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-j4q5t': 'desktop-worker', 'service-b-5d978cf46c-trcwv': 'desktop-worker', 'service-c-67d7fb4d94-7sjv6': 'desktop-worker', 'service-c-67d7fb4d94-qrw9c': 'desktop-worker2'}}
+[07:01:18]   load started (20 req/s, 30+900 s)
+[07:03:18]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[07:04:18]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[07:16:54]   done: p50=264.456 p95=273.524 p99=277.107 errors=0
+[07:16:55] all runs finished
+[07:16:55] === rq6 non-network --methods netaware-p95:proposed --set RHO=0.5 --tag rho0.5 --reps 2
+[07:16:55] == non-network | netaware-p95:proposed | rep 1 -> results\non-network\netaware-p95+proposed+rho0.5\rep1
+[07:17:16]   network applied; warm-up 150 s
+[07:19:48]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-vhwnk': 'desktop-worker', 'service-b-5d978cf46c-wldxt': 'desktop-worker', 'service-c-67d7fb4d94-fpllk': 'desktop-worker2', 'service-c-67d7fb4d94-k52xl': 'desktop-worker'}}
+[07:20:19]   load started (20 req/s, 30+900 s)
+[07:22:19]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[07:23:19]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[07:35:55]   done: p50=266.444 p95=277.342 p99=277.874 errors=0
+[07:35:56] == non-network | netaware-p95:proposed | rep 2 -> results\non-network\netaware-p95+proposed+rho0.5\rep2
+[07:36:16]   network applied; warm-up 150 s
+[07:38:49]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-hs2mb': 'desktop-worker', 'service-b-5d978cf46c-z6qgm': 'desktop-worker', 'service-c-67d7fb4d94-79dp4': 'desktop-worker', 'service-c-67d7fb4d94-gdb7b': 'desktop-worker2'}}
+[07:39:19]   load started (20 req/s, 30+900 s)
+[07:41:19]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[07:42:19]   event-service {'service': 'service-b', 'sleep_ms': 250}
+[07:54:56]   done: p50=266.447 p95=277.321 p99=277.886 errors=0
+[07:54:56] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-marchese+marchese | 3 | 264.442 +/- 0.019 | 273.442 +/- 0.113 | 276.609 +/- 0.267 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 6.540 +/- 1.987 | 273.44 [273.42, 273.47] |
+| netaware-p95+observe | 3 | 266.723 +/- 1.406 | 278.461 +/- 4.844 | 279.315 +/- 6.046 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 9.969 +/- 13.144 | 277.94 [277.87, 278.01] |
+| netaware-p95+proposed | 3 | 266.444 +/- 0.062 | 277.358 +/- 0.164 | 277.952 +/- 0.173 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 50.000 +/- 0.000 | 6.779 +/- 0.894 | 277.36 [277.34, 277.38] |
+| netaware-p95+proposed+delta2-rho0.05 | 2 | 264.448 +/- 0.095 | 273.505 +/- 0.248 | 276.994 +/- 1.436 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 38.000 +/- 0.000 | 7.847 +/- 4.235 | 273.50 [273.47, 273.53] |
+| netaware-p95+proposed+rho0.5 | 2 | 266.446 +/- 0.019 | 277.332 +/- 0.133 | 277.880 +/- 0.076 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 50.000 +/- 0.000 | 6.306 +/- 3.219 | 277.33 [277.31, 277.35] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                              method   n   pearson  spearman
+          netaware-marchese+marchese 183 -0.812199 -0.345136
+                netaware-p95+observe 184 -0.043909  0.403504
+               netaware-p95+proposed 183  0.280837 -0.032265
+netaware-p95+proposed+delta2-rho0.05 122 -0.740856 -0.244345
+        netaware-p95+proposed+rho0.5 122  0.455537  0.055892
+
+written to results\non-network\analysis
+[07:55:12] === rq5cpu non-network-cpu --preset redeploy --reps 3
+[07:55:12] == non-network-cpu | netaware-p95:observe | rep 1 -> results\non-network-cpu\netaware-p95+observe\rep1
+[07:55:33]   network applied; warm-up 150 s
+[07:58:05]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-5nwc7': 'desktop-worker', 'service-b-5d978cf46c-wtpzw': 'desktop-worker', 'service-c-67d7fb4d94-r875k': 'desktop-worker', 'service-c-67d7fb4d94-r8rn8': 'desktop-worker2'}}
+[07:58:35]   load started (20 req/s, 30+900 s)
+[08:00:36]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[08:01:36]   event-service {'service': 'service-b', 'work_ms': 230}
+[08:14:13]   done: p50=721.527 p95=958.249 p99=1058.289 errors=0
+[08:14:13] == non-network-cpu | netaware-marchese:marchese | rep 1 -> results\non-network-cpu\netaware-marchese+marchese\rep1
+[08:14:34]   network applied; warm-up 150 s
+[08:17:07]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-89v89': 'desktop-worker', 'service-b-7768774f85-2xlhw': 'desktop-worker', 'service-c-6b75dff5f8-f7sqh': 'desktop-worker', 'service-c-6b75dff5f8-tldgj': 'desktop-worker2'}}
+[08:17:37]   load started (20 req/s, 30+900 s)
+[08:19:37]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[08:20:37]   event-service {'service': 'service-b', 'work_ms': 230}
+[08:33:14]   done: p50=544.267 p95=694.431 p99=786.33 errors=0
+[08:33:14] == non-network-cpu | netaware-p95:proposed | rep 1 -> results\non-network-cpu\netaware-p95+proposed\rep1
+[08:33:35]   network applied; warm-up 150 s
+[08:36:08]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-5hdxc': 'desktop-worker', 'service-b-5d978cf46c-gf4j6': 'desktop-worker', 'service-c-67d7fb4d94-5bfkh': 'desktop-worker2', 'service-c-67d7fb4d94-6h8rl': 'desktop-worker'}}
+[08:36:38]   load started (20 req/s, 30+900 s)
+[08:38:38]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[08:39:38]   event-service {'service': 'service-b', 'work_ms': 230}
+[08:52:15]   done: p50=629.801 p95=860.414 p99=960.664 errors=0
+[08:52:16] == non-network-cpu | netaware-p95:observe | rep 2 -> results\non-network-cpu\netaware-p95+observe\rep2
+[08:52:34]   network applied; warm-up 150 s
+[08:55:07]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-bhr9t': 'desktop-worker', 'service-b-5d978cf46c-l64mn': 'desktop-worker', 'service-c-67d7fb4d94-22qsz': 'desktop-worker', 'service-c-67d7fb4d94-dp6kl': 'desktop-worker2'}}
+[08:55:37]   load started (20 req/s, 30+900 s)
+[08:57:37]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[08:58:37]   event-service {'service': 'service-b', 'work_ms': 230}
+[09:11:14]   done: p50=609.213 p95=854.547 p99=964.444 errors=0
+[09:11:14] == non-network-cpu | netaware-marchese:marchese | rep 2 -> results\non-network-cpu\netaware-marchese+marchese\rep2
+[09:11:35]   network applied; warm-up 150 s
+[09:14:08]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-ggmrr': 'desktop-worker', 'service-b-7768774f85-6rkq2': 'desktop-worker', 'service-c-6b75dff5f8-hdg7c': 'desktop-worker', 'service-c-6b75dff5f8-tjn4m': 'desktop-worker2'}}
+[09:14:38]   load started (20 req/s, 30+900 s)
+[09:16:38]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[09:17:38]   event-service {'service': 'service-b', 'work_ms': 230}
+[09:30:15]   done: p50=595.425 p95=795.599 p99=895.375 errors=0
+[09:30:15] == non-network-cpu | netaware-p95:proposed | rep 2 -> results\non-network-cpu\netaware-p95+proposed\rep2
+[09:30:36]   network applied; warm-up 150 s
+[09:33:09]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-vxphr': 'desktop-worker', 'service-b-5d978cf46c-85kgn': 'desktop-worker', 'service-c-67d7fb4d94-2fvs8': 'desktop-worker2', 'service-c-67d7fb4d94-l8g5c': 'desktop-worker'}}
+[09:33:39]   load started (20 req/s, 30+900 s)
+[09:35:39]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[09:36:39]   event-service {'service': 'service-b', 'work_ms': 230}
+[09:49:16]   done: p50=580.495 p95=757.888 p99=830.72 errors=0
+[09:49:16] == non-network-cpu | netaware-p95:observe | rep 3 -> results\non-network-cpu\netaware-p95+observe\rep3
+[09:49:37]   network applied; warm-up 150 s
+[09:52:10]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-st77c': 'desktop-worker', 'service-b-5d978cf46c-c6m4g': 'desktop-worker', 'service-c-67d7fb4d94-db6lf': 'desktop-worker2', 'service-c-67d7fb4d94-n6mk8': 'desktop-worker'}}
+[09:52:40]   load started (20 req/s, 30+900 s)
+[09:54:40]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[09:55:40]   event-service {'service': 'service-b', 'work_ms': 230}
+[10:08:17]   done: p50=531.108 p95=681.166 p99=766.487 errors=0
+[10:08:18] == non-network-cpu | netaware-marchese:marchese | rep 3 -> results\non-network-cpu\netaware-marchese+marchese\rep3
+[10:08:38]   network applied; warm-up 150 s
+[10:11:11]   deployed {'seconds': 2.8, 'placement': {'service-a-5c7765fcc8-xd7rw': 'desktop-worker', 'service-b-7768774f85-4jlxk': 'desktop-worker', 'service-c-6b75dff5f8-lslsx': 'desktop-worker2', 'service-c-6b75dff5f8-rq5mm': 'desktop-worker'}}
+[10:11:41]   load started (20 req/s, 30+900 s)
+[10:13:41]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[10:14:41]   event-service {'service': 'service-b', 'work_ms': 230}
+[10:27:18]   done: p50=744.45 p95=994.077 p99=1094.395 errors=0
+[10:27:19] == non-network-cpu | netaware-p95:proposed | rep 3 -> results\non-network-cpu\netaware-p95+proposed\rep3
+[10:27:39]   network applied; warm-up 150 s
+[10:30:12]   deployed {'seconds': 2.8, 'placement': {'service-a-787b78c6cd-mrv9d': 'desktop-worker', 'service-b-5d978cf46c-pz7f6': 'desktop-worker', 'service-c-67d7fb4d94-skl8f': 'desktop-worker', 'service-c-67d7fb4d94-vkk7d': 'desktop-worker2'}}
+[10:30:42]   load started (20 req/s, 30+900 s)
+[10:32:42]   event-net {'pairs': [{'a': 'worker1', 'b': 'worker3', 'delay_ms': 8}]}
+[10:33:42]   event-service {'service': 'service-b', 'work_ms': 230}
+[10:46:21]   done: p50=586.418 p95=775.24 p99=854.103 errors=0
+[10:46:21] all runs finished
+| method | reps | p50_ms | p95_ms | p99_ms | error_rate | violation_share | moves | ineffective_moves | evictions | non_network_violations | prescore_ms_mean | pooled P95 [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| netaware-marchese+marchese | 3 | 628.047 +/- 258.377 | 828.036 +/- 378.697 | 925.367 +/- 388.071 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 1.000 +/- 0.000 | 0.000 +/- 0.000 | 7.207 +/- 0.975 | 895.60 [894.83, 905.05] |
+| netaware-p95+observe | 3 | 620.616 +/- 237.802 | 831.321 +/- 347.793 | 929.740 +/- 370.078 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 6.765 +/- 0.431 | 894.85 [894.37, 907.83] |
+| netaware-p95+proposed | 3 | 598.905 +/- 66.879 | 797.847 +/- 136.327 | 881.829 +/- 172.083 | 0.000 +/- 0.000 | 0.887 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 0.000 +/- 0.000 | 50.333 +/- 1.434 | 6.992 +/- 1.432 | 810.14 [807.92, 810.22] |
+
+RQ4 correlation (predicted network cost vs measured R95):
+                    method   n   pearson  spearman
+netaware-marchese+marchese 183 -0.791866 -0.653096
+      netaware-p95+observe 183  0.290652 -0.164074
+     netaware-p95+proposed 184  0.395412  0.020377
+
+written to results\non-network-cpu\analysis
+[10:46:33] campaign finished
+[10:46:33] CAMPAIGN-DONE

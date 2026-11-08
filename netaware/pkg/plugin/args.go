@@ -17,7 +17,8 @@ import (
 // last-value / window-mean baselines with otherwise identical logic.
 type Args struct {
 	// Estimator: "p95" (proposed), "mean" or "last" (baselines), or
-	// "marchese" (cost of the Marchese-Tomarchio baseline, netcost.MarcheseCost).
+	// "marchese" (cost of the Marchese-Tomarchio baseline, netcost.MarcheseCost)
+	// or "diktyo" (Filter and Score of the Diktyo baseline, netcost.DiktyoEvaluate).
 	Estimator string `json:"estimator"`
 	// Percentile is the alpha of the mixture percentile (0.95).
 	Percentile float64 `json:"percentile"`
@@ -41,11 +42,23 @@ type Args struct {
 	WaitTimeoutSeconds float64 `json:"waitTimeoutSeconds"`
 	// EnableOrdering toggles the PreFilter dependency order.
 	EnableOrdering *bool `json:"enableOrdering"`
+	// DependencyOrder selects which Pods are scheduled first:
+	// "predecessors" (default, Chapter 3: the callers Pred(p) must have a
+	// ready replica) or "dependencies" (the callees in the AppGroup
+	// dependency list must have a scheduled Pod; this reproduces the
+	// ReverseKahn order of Diktyo's TopologicalSort for a chain).
+	DependencyOrder string `json:"dependencyOrder"`
 	// RateWindowSeconds is the window used for lambda_c and r_e.
 	RateWindowSeconds float64 `json:"rateWindowSeconds"`
 	// CollectorTimeoutSeconds bounds every collector call.
 	CollectorTimeoutSeconds float64 `json:"collectorTimeoutSeconds"`
 }
+
+// Values of Args.DependencyOrder.
+const (
+	OrderPredecessors = "predecessors"
+	OrderDependencies = "dependencies"
+)
 
 func defaultArgs() Args {
 	collector := os.Getenv("COLLECTOR_URL")
@@ -66,6 +79,7 @@ func defaultArgs() Args {
 		JRef:                    0.05,
 		WaitTimeoutSeconds:      60,
 		EnableOrdering:          &on,
+		DependencyOrder:         OrderPredecessors,
 		RateWindowSeconds:       60,
 		CollectorTimeoutSeconds: 2,
 	}
@@ -77,7 +91,7 @@ func decodeArgs(obj runtime.Object) (Args, error) {
 		return a, fmt.Errorf("invalid %s args: %w", Name, err)
 	}
 	if !netcost.Estimator(a.Estimator).Valid() {
-		return a, fmt.Errorf("%s: unknown estimator %q (want p95|mean|last|marchese)", Name, a.Estimator)
+		return a, fmt.Errorf("%s: unknown estimator %q (want p95|mean|last|marchese|diktyo)", Name, a.Estimator)
 	}
 	if a.Percentile <= 0 || a.Percentile >= 1 {
 		return a, fmt.Errorf("%s: percentile must be in (0,1)", Name)
@@ -85,8 +99,14 @@ func decodeArgs(obj runtime.Object) (Args, error) {
 	if a.WindowSeconds <= 0 || a.FreshSeconds <= 0 || a.MinSamples < 1 || a.JRef < 0 {
 		return a, fmt.Errorf("%s: windowSeconds, freshSeconds and minSamples must be positive, jRef >= 0", Name)
 	}
-	if a.JRef == 0 && a.Estimator != string(netcost.EstimatorMarchese) {
-		return a, fmt.Errorf("%s: jRef must be positive (jRef = 0, plain min-max, is reserved for the marchese baseline)", Name)
+	if a.JRef == 0 && a.Estimator != string(netcost.EstimatorMarchese) && a.Estimator != string(netcost.EstimatorDiktyo) {
+		return a, fmt.Errorf("%s: jRef must be positive (jRef = 0, plain min-max, is reserved for the baselines)", Name)
+	}
+	if a.DependencyOrder == "" {
+		a.DependencyOrder = OrderPredecessors
+	}
+	if a.DependencyOrder != OrderPredecessors && a.DependencyOrder != OrderDependencies {
+		return a, fmt.Errorf("%s: dependencyOrder must be %q or %q", Name, OrderPredecessors, OrderDependencies)
 	}
 	if a.EnableOrdering == nil {
 		on := true

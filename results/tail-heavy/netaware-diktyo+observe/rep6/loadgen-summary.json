@@ -1,0 +1,15 @@
+{
+  "count": 12000,
+  "dropped": 0,
+  "duration_s": 600,
+  "end_unix": 1793970951.3307574,
+  "error_rate": 0,
+  "errors": 0,
+  "mean_ms": 17.06847024999998,
+  "p50_ms": 8.454,
+  "p95_ms": 66.847,
+  "p99_ms": 126.866,
+  "rate": 20,
+  "start_unix": 1793970351.4116135,
+  "url": "http://service-a:5000/work"
+}

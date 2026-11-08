@@ -35,6 +35,7 @@ SLO = 200.0
 
 INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8984", "#e6e5e1", "#ffffff"
 BLUE, ORANGE, AQUA, REF = "#2a78d6", "#eb6834", "#1baf7a", "#5e5d59"
+VIOLET = "#6250d6"  # Diktyo / Kinitos baselines
 # worker-pair colours (scenario figure only, a different entity from methods)
 PAIR = {"w1-w2": "#6250d6", "w1-w3": "#008300", "w2-w3": "#e34948"}
 PAIR_LS = {"w1-w2": "-", "w1-w3": (0, (5, 2)), "w2-w3": (0, (1.5, 1.5))}
@@ -44,17 +45,20 @@ METHODS = {
     "default-scheduler+observe": ("Default scheduler", REF, (0, (5, 2)), "s"),
     "netaware-last+observe": ("Last value", AQUA, (0, (4, 1.5, 1, 1.5)), "^"),
     "netaware-mean+observe": ("Window mean", ORANGE, (0, (1.5, 1.2)), "D"),
+    "netaware-diktyo+observe": ("Diktyo", VIOLET, (0, (3, 1, 1, 1, 1, 1)), "v"),
     "netaware-p95+observe": ("Proposed (P95)", BLUE, "-", "o"),
 }
 REDEPLOY = {
     "netaware-p95+observe": ("No redeployment", REF, (0, (5, 2)), "s"),
     "netaware-marchese+marchese": ("Marchese–Tomarchio", ORANGE, (0, (1.5, 1.2)), "D"),
     "netaware-mean+marchese": ("Marchese–Tomarchio", ORANGE, (0, (1.5, 1.2)), "D"),  # calibration runs
+    "netaware-diktyo+observe": ("Diktyo, no descheduling", MUTED, (0, (1, 1.5)), "x"),
+    "netaware-diktyo+kinitos": ("Kinitos", VIOLET, (0, (3, 1, 1, 1, 1, 1)), "v"),
     "netaware-p95+proposed": ("Proposed", BLUE, "-", "o"),
 }
 PLACEMENT_ORDER = list(METHODS)
 REDEPLOY_ORDER = ["netaware-p95+observe", "netaware-marchese+marchese", "netaware-mean+marchese",
-                  "netaware-p95+proposed"]
+                  "netaware-diktyo+observe", "netaware-diktyo+kinitos", "netaware-p95+proposed"]
 
 TEXT_WIDTH_IN = 6.1  # ~15.5 cm, thesis text width
 
@@ -127,11 +131,6 @@ def events_of(run, *types):
     return ev[ev["type"].isin(types)]
 
 
-def short_node(n):
-    return {"desktop-worker": "w1", "desktop-worker2": "w2", "desktop-worker3": "w3",
-            "desktop-control-plane": "cp"}.get(n, n)
-
-
 # ---------------------------------------------------------------------------
 # 1. testbed diagram
 
@@ -152,8 +151,8 @@ def fig_testbed(out):
 
     box(1, 7, 31, 54, "control-plane", [
         ("kube-apiserver, etcd", INK2),
-        ("NetworkAware scheduler", BLUE), ("  profiles p95, mean, last,", INK2), ("  marchese", INK2),
-        ("redeployment controller", BLUE), ("  modes observe, proposed,", INK2), ("  marchese", INK2),
+        ("NetworkAware scheduler", BLUE), ("  profiles p95, mean, last,", INK2), ("  marchese, diktyo", INK2),
+        ("redeployment controller", BLUE), ("  modes observe, proposed,", INK2), ("  marchese, kinitos", INK2),
         ("collector (RTT, R95, λ, r_e)", INK2), ("load generator, 20 req/s", INK2)])
     boxes = {"1": (40, 28, 64, 53), "2": (75, 28, 99, 53), "3": (57, 2, 81, 21.5)}
     apps = {"1": [("service-a (entry)", INK), ("service-b", INK), ("service-c #1", INK)],
@@ -243,51 +242,48 @@ def fig_scenarios(out):
 # ---------------------------------------------------------------------------
 # 3. initial placement (RQ2)
 
-def method_stats(runs, method):
-    lat = np.concatenate([measured(r["req"])["latency_ms"].to_numpy() for r in runs])
-    p95 = analyze.q(lat, 0.95)
-    lo, hi = analyze.bootstrap_ci(lat, lambda v: analyze.q(v, 0.95), n=500)
-    per_rep = [analyze.q(measured(r["req"])["latency_ms"].to_numpy(), 0.95) for r in runs]
-    return lat, p95, lo, hi, per_rep
-
-
-def remote_c_node(run):
-    ev = [e for e in run["meta"].get("events", []) if e.get("kind") == "deployed"]
-    if not ev:
-        return "?"
-    nodes = [short_node(n) for p, n in ev[0]["placement"].items() if p.startswith("service-c")]
-    return "/".join(sorted(n for n in nodes if n != "w1")) or "w1"
+SHORT_LABEL = {  # two-line tick labels (five methods share one axis)
+    "default-scheduler+observe": "Default\nscheduler", "netaware-last+observe": "Last\nvalue",
+    "netaware-mean+observe": "Window\nmean", "netaware-diktyo+observe": "Diktyo",
+    "netaware-p95+observe": "Proposed\n(P95)",
+}
 
 
 def fig_placement(results, out, scenarios=("stable", "tail-heavy")):
+    """Mean of the per-repetition P95 with its t-based 95% CI (the
+    repetitions are the independent units; a bootstrap over the pooled
+    requests ignores the variance between repetitions) and the P95 of each
+    repetition (dots), and the upper half of the pooled response-time CDF.
+    The placement of each method (node of B and of the second replica of C)
+    is given in a table of the text."""
     data = {s: by_method(load_runs(results / s)) for s in scenarios}
     data = {s: d for s, d in data.items() if d}
     if not data:
         print("  skip ch04-placement (no results)")
         return
-    fig, axes = plt.subplots(2, len(data), figsize=(TEXT_WIDTH_IN, 4.6), squeeze=False)
+    fig, axes = plt.subplots(2, len(data), figsize=(TEXT_WIDTH_IN, 4.5), squeeze=False)
     for col, (scen, groups) in enumerate(data.items()):
         order = [m for m in PLACEMENT_ORDER if m in groups]
         ax = axes[0, col]
+        top = 0.0
         for i, m in enumerate(order):
             label, color, ls, mk = METHODS[m]
-            lat, p95, lo, hi, per_rep = method_stats(groups[m], m)
-            ax.bar(i, p95, width=0.62, color=color, edgecolor=SURF, linewidth=1.0, zorder=2)
-            if not math.isnan(lo):
-                ax.errorbar(i, p95, yerr=[[p95 - lo], [hi - p95]], color=INK, lw=0.8, capsize=2.5, zorder=3)
-            ax.scatter(np.full(len(per_rep), i) + np.linspace(-0.12, 0.12, len(per_rep)), per_rep, s=9,
+            per_rep = [analyze.q(measured(r["req"])["latency_ms"].to_numpy(), 0.95) for r in groups[m]]
+            mu, half = analyze.mean_ci(per_rep)
+            ax.bar(i, mu, width=0.62, color=color, edgecolor=SURF, linewidth=1.0, zorder=2)
+            if not math.isnan(half):
+                ax.errorbar(i, mu, yerr=half, color=INK, lw=0.8, capsize=2.5, zorder=3)
+            ax.scatter(np.full(len(per_rep), i) + np.linspace(-0.14, 0.14, len(per_rep)), per_rep, s=9,
                        facecolor=SURF, edgecolor=INK2, linewidth=0.6, zorder=4)
-            nodes = sorted({remote_c_node(r) for r in groups[m]})
-            ax.text(i + 0.33, p95, f"{p95:.0f} ms", ha="left", va="center", fontsize=7, color=INK)
-            ax.text(i, -0.06, "C#2: " + ",".join(nodes), transform=ax.get_xaxis_transform(), ha="center",
-                    va="top", fontsize=6.3, color=INK2)
+            y_lab = max([mu + (0 if math.isnan(half) else half)] + list(per_rep))
+            top = max(top, y_lab)
+            ax.text(i, y_lab, f"{mu:.0f}", ha="center", va="bottom", fontsize=7, color=INK)
         ax.set_xticks(range(len(order)))
-        ax.set_xticklabels([METHODS[m][0].replace(" (", "\n(") for m in order], fontsize=7)
-        ax.tick_params(axis="x", pad=11)
+        ax.set_xticklabels([SHORT_LABEL.get(m, METHODS[m][0]) for m in order], fontsize=6.8)
         ax.set_ylabel("P95 response time (ms)")
-        ax.set_title(f"({'ab'[col]}) {scen}: pooled P95, 95% CI")
+        ax.set_ylim(0, top * 1.12)
+        ax.set_title(f"({'ab'[col]}) {scen}: P95, mean of reps, 95% CI", fontsize=8.5)
         ax.grid(axis="x", visible=False)
-        ax.margins(y=0.15)
 
         ax = axes[1, col]
         for m in order:
@@ -301,7 +297,7 @@ def fig_placement(results, out, scenarios=("stable", "tail-heavy")):
         ax.set_xscale("log")
         ax.set_xlabel("response time (ms, log scale)")
         ax.set_ylabel("CDF (upper half)")
-        ax.set_title(f"({'cd'[col]}) {scen}: response-time distribution")
+        ax.set_title(f"({'cd'[col]}) {scen}: response-time CDF")
     h, lab = axes[1, 0].get_legend_handles_labels()
     fig.legend(h, lab, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.02))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
@@ -359,16 +355,20 @@ def fig_timeline(results, out, scenario, name, window=60.0):
         n_moves = sum(len(events_of(r, "move_done")) + len(events_of(r, "evict_done")) for r in runs)
         ax.set_title(f"{label}  —  {len(runs)} rep(s), {n_moves} move(s)/eviction(s) in total", fontsize=8)
         ax.set_ylabel(f"rolling P95\n({window:.0f} s, ms)")
-    for at, txt in scenario_event_marks(sc):
-        axes[0, 0].text(at + 5, 0.86, txt, transform=axes[0, 0].get_xaxis_transform(), fontsize=6.5,
-                        color=INK2, va="top", bbox=dict(boxstyle="round,pad=0.15", fc=SURF, ec="none", alpha=0.9))
+    marks = sorted(scenario_event_marks(sc))
+    for j, (at, txt) in enumerate(marks):
+        # an event followed closely by another one is labelled on the left of its line
+        left = j + 1 < len(marks) and marks[j + 1][0] - at < 120
+        axes[0, 0].text(at - 5 if left else at + 5, 0.86, txt, transform=axes[0, 0].get_xaxis_transform(),
+                        fontsize=6.5, color=INK2, va="top", ha="right" if left else "left",
+                        bbox=dict(boxstyle="round,pad=0.15", fc=SURF, ec="none", alpha=0.9))
     axes[0, 0].set_ylim(0, max(ymax * 1.08, SLO * 1.25))
     axes[-1, 0].set_xlabel("time since load start (s)   (▼ make-before-break move, ✕ eviction; first repetition bold)")
     fig.tight_layout()
     save(fig, out, name)
 
 
-def fig_redeploy_summary(results, out, scenarios=("degradation", "non-network")):
+def fig_redeploy_summary(results, out, scenarios=("degradation", "non-network", "non-network-cpu")):
     rows = []
     for scen in scenarios:
         for m, runs in by_method(load_runs(results / scen)).items():
@@ -383,8 +383,9 @@ def fig_redeploy_summary(results, out, scenarios=("degradation", "non-network"))
         return
     df = pd.DataFrame(rows)
     scens = [s for s in scenarios if s in set(df["scenario"])]
-    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH_IN, 2.5))
-    width = 0.8 / 3
+    fig, axes = plt.subplots(2, 1, figsize=(TEXT_WIDTH_IN, 4.1))
+    # one slot per method present in the most populated scenario
+    width = 0.86 / max(df[df["scenario"] == s]["method"].nunique() for s in scens)
     for ax, metric, ylab, letter in ((axes[0], "share", "SLO violation time (%)", "a"),
                                      (axes[1], "moves", "moves / evictions per run", "b")):
         seen = []
@@ -409,8 +410,8 @@ def fig_redeploy_summary(results, out, scenarios=("degradation", "non-network"))
         ax.grid(axis="x", visible=False)
         ax.margins(y=0.15)
     h, lab = axes[0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.06))
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(h, lab, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.01))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     save(fig, out, "ch04-redeploy-summary")
 
 
@@ -520,16 +521,34 @@ def fig_move_anatomy(results, out):
 # ---------------------------------------------------------------------------
 # 6. model fit (RQ4)
 
+TRANSITION_S = 75.0  # T_R (60 s) plus one review period: the R95 window still mixes old samples
+
+
 def fig_model_fit(results, out, scenarios=("stable", "tail-heavy", "degradation", "non-network")):
+    """Predicted network cost of the chain (Eq. chain-network-cost with the
+    P95 estimator, current placement) against the measured R95 at the same
+    review. Only reviews logged with the P95 estimator are used (observe and
+    proposed modes; the Marchese and Kinitos modes log the window mean).
+    Reviews less than TRANSITION_S after a scenario event or a move are
+    drawn hollow: the 60 s R95 window then still contains older samples."""
     pts = []
     for scen in scenarios:
+        sc = json.loads((SCEN_DIR / f"{scen}.json").read_text(encoding="utf-8"))
+        ev_times = [e["at_s"] for e in sc.get("events", [])]
         for r in load_runs(results / scen):
+            moves = list(events_of(r, "move_done", "evict_done")["t"]) if not r["ev"].empty else []
+            changes = ev_times + moves
+            end = r["meta"]["loadgen_warmup_s"] + r["meta"]["duration_s"]
             for _, e in events_of(r, "review").iterrows():
-                if e["t"] < r["meta"]["loadgen_warmup_s"] + 60:  # full T_R window of measured load
+                if e["data"].get("estimator") != "p95":
                     continue
+                if e["t"] < r["meta"]["loadgen_warmup_s"] + 60 or e["t"] > end:  # full T_R window of measured load
+                    continue
+                trans = any(0 <= e["t"] - c <= TRANSITION_S for c in changes)
                 for c in e["data"].get("chains", []):
                     if c.get("predicted_ok") and c.get("valid"):
-                        pts.append({"scenario": scen, "pred": c["predicted_network_ms"], "r95": c["r95_ms"]})
+                        pts.append({"scenario": scen, "pred": c["predicted_network_ms"], "r95": c["r95_ms"],
+                                    "transition": trans})
     if len(pts) < 5:
         print("  skip ch04-model-fit (not enough review points)")
         return
@@ -539,21 +558,27 @@ def fig_model_fit(results, out, scenarios=("stable", "tail-heavy", "degradation"
     if not scens:
         print("  skip ch04-model-fit (not enough review points)")
         return
-    fig, axes = plt.subplots(1, len(scens), figsize=(TEXT_WIDTH_IN, 2.35), squeeze=False, sharex=False)
+    fig, axes = plt.subplots(1, len(scens), figsize=(TEXT_WIDTH_IN, 2.45), squeeze=False, sharex=False)
     for ax, scen in zip(axes[0], scens):
         g = df[df["scenario"] == scen]
-        ax.scatter(g["pred"], g["r95"], s=8, color=BLUE, alpha=0.55, edgecolor="none")
+        st, tr = g[~g["transition"]], g[g["transition"]]
+        ax.scatter(tr["pred"], tr["r95"], s=9, facecolor="none", edgecolor=BLUE, linewidth=0.5, alpha=0.6,
+                   label="≤ 75 s after an event or a move")
+        ax.scatter(st["pred"], st["r95"], s=9, color=BLUE, alpha=0.6, edgecolor="none", label="steady state")
         lim = max(g["pred"].max(), g["r95"].max()) * 1.08
         ax.plot([0, lim], [0, lim], color=MUTED, lw=0.7, ls=(0, (2, 2)))
-        rho = g["pred"].corr(g["r95"], method="spearman") if len(g) > 2 else float("nan")
-        ax.text(0.04, 0.96, f"Spearman ρ = {rho:.2f}\nn = {len(g)}", transform=ax.transAxes, fontsize=6.8,
-                va="top", color=INK)
+        rho = st["pred"].corr(st["r95"], method="spearman") if len(st) > 2 else float("nan")
+        ax.text(0.96, 0.04, f"Spearman {rho:.2f}\nn = {len(st)}", transform=ax.transAxes, fontsize=6.5,
+                va="bottom", ha="right", color=INK,
+                bbox=dict(boxstyle="round,pad=0.2", fc=SURF, ec="none", alpha=0.85))
         ax.set_xlim(0, lim)
         ax.set_ylim(0, lim)
         ax.set_title(scen, fontsize=8)
-        ax.set_xlabel("predicted network cost (ms)")
     axes[0, 0].set_ylabel("measured R95 (ms)")
-    fig.tight_layout()
+    fig.supxlabel("predicted network cost of the chain, P95 estimator (ms)", fontsize=8, color=INK2)
+    h, lab = axes[0, -1].get_legend_handles_labels()
+    fig.legend(h[::-1], lab[::-1], loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.1))
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
     save(fig, out, "ch04-model-fit")
 
 
@@ -610,34 +635,71 @@ def fig_sensitivity(results, out):
 # ---------------------------------------------------------------------------
 # 8. scheduling overhead
 
+def read_benchmark(path):
+    """Rows of `go test -bench Evaluate -benchmem`: nodes, ns/op, B/op."""
+    rows = []
+    if not path.exists():
+        return rows
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        parts = line.split()
+        if len(parts) >= 4 and parts[0].startswith("BenchmarkEvaluate/nodes="):
+            nodes = int(parts[0].split("=")[1].split("-")[0])
+            rows.append({"nodes": nodes, "ms": float(parts[2]) / 1e6,
+                         "mb": float(parts[4]) / 1e6 if len(parts) >= 6 else float("nan")})
+    return rows
+
+
 def fig_overhead(results, out):
+    """(a) End-to-end PreScore duration in the experiments: the query of the
+    window samples from the collector (HTTP) plus the cost evaluation of all
+    nodes. The Diktyo profile is not shown: it fetches its evidence and
+    evaluates the nodes in PreFilter (as the upstream NetworkOverhead
+    plugin), so its PreScore time is not comparable. (b) Evaluation only
+    (BenchmarkEvaluate, 240 samples per path) against the number of nodes."""
     vals = {}
     for sdir in sorted(p for p in results.iterdir() if p.is_dir()) if results.exists() else []:
+        if sdir.name == "calibration":
+            continue
         for r in load_runs(sdir):
             for _, e in events_of(r, "prescore").iterrows():
                 est = e["data"].get("estimator", "?")
                 vals.setdefault(est, []).append(e["data"].get("duration_ms", np.nan))
     vals = {k: np.asarray(v, float)[~np.isnan(np.asarray(v, float))] for k, v in vals.items()}
     vals = {k: v for k, v in vals.items() if v.size}
-    if not vals:
-        print("  skip ch04-overhead (no PreScore events)")
+    bench = read_benchmark(results / "bench-prescore.txt")
+    if not vals and not bench:
+        print("  skip ch04-overhead (no PreScore events, no benchmark)")
         return
     order = [k for k in ("p95", "mean", "last", "marchese") if k in vals]
     color = {"p95": BLUE, "mean": ORANGE, "last": AQUA, "marchese": ORANGE}
-    fig, ax = plt.subplots(figsize=(TEXT_WIDTH_IN * 0.62, 2.2))
+    label = {"p95": "proposed\n(P95)", "mean": "window\nmean", "last": "last\nvalue", "marchese": "Marchese–\nTomarchio"}
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH_IN, 2.4), gridspec_kw={"width_ratios": [1.25, 1]})
+    ax = axes[0]
     for i, k in enumerate(order):
         v = vals[k]
-        ax.boxplot(v, positions=[i], widths=0.45, vert=True, showfliers=False, patch_artist=True,
+        ax.boxplot(v, positions=[i], widths=0.45, orientation="vertical", showfliers=False, patch_artist=True,
                    boxprops=dict(facecolor=color[k], edgecolor=INK2, lw=0.7, alpha=0.85),
                    medianprops=dict(color=INK, lw=1.0), whiskerprops=dict(color=INK2, lw=0.7),
                    capprops=dict(color=INK2, lw=0.7))
-        ax.text(i, np.percentile(v, 75), f"  median {np.median(v):.1f} ms\n  n = {v.size}", fontsize=6.3,
-                color=INK2, va="bottom")
+        ax.text(i, np.percentile(v, 75), f" {np.median(v):.1f}\n n={v.size}", fontsize=6.2,
+                color=INK2, va="bottom", ha="left")
     ax.set_xticks(range(len(order)))
-    ax.set_xticklabels(order)
+    ax.set_xticklabels([label[k] for k in order], fontsize=6.8)
     ax.set_ylabel("PreScore duration (ms)")
-    ax.set_xlabel("NetworkAware profile (estimator)")
+    ax.set_title("(a) PreScore in the experiments", fontsize=8)
     ax.grid(axis="x", visible=False)
+    ax = axes[1]
+    if bench:
+        b = pd.DataFrame(bench).sort_values("nodes")
+        ax.plot(b["nodes"], b["ms"], color=BLUE, marker="o", lw=1.4)
+        for _, row in b.iterrows():
+            ax.annotate(f"{row['ms']:.2f}" if row["ms"] < 1 else f"{row['ms']:.1f}", (row["nodes"], row["ms"]),
+                        textcoords="offset points", xytext=(4, -9), fontsize=6.3, color=INK)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("candidate nodes")
+        ax.set_ylabel("evaluation time (ms)")
+    ax.set_title("(b) cost evaluation only", fontsize=8)
     fig.tight_layout()
     save(fig, out, "ch04-overhead")
 

@@ -14,16 +14,21 @@ network delay that placing a pod on a node adds to a request chain. This cost
 is expressed in milliseconds, computed from the 95th percentile of the mixture
 distribution of path delays, weighted by the number of calls on each dependency
 and by the location of ready replicas, and normalized by the response-time
-budget of the service-level objective. After a valid violation of the
-service-level objective, a pod is moved only if the predicted reduction in
+budget of the service-level objective (SLO). After a valid SLO violation, a
+pod is moved only if the predicted reduction in
 network delay compensates a sufficient fraction of the violation, does not push
 other chains toward violation, and is confirmed over several consecutive
 reviews. The move is executed as ``create first, then delete'', without
-reducing service capacity, and its actual effect is checked afterwards. The
-method will be evaluated against the default scheduler, last-value and
-windowed-mean latency baselines, and an SLO-based redeployment method, in terms
-of the 95th-percentile response time, the duration of SLO violations, the
-number of moves, and the overhead of the method.
+reducing service capacity, and its actual effect is checked afterwards.
+Implemented in Kubernetes, the method was compared on a three-worker cluster
+with injected inter-node delays against the default scheduler, last-value and
+mean baselines, Diktyo, an SLO-based redeployment method, and Kinitos. It was
+not better in a stable network, but where the low-mean path had a heavy tail it
+reduced the 95th-percentile response time by 43\% relative to the last-value
+and mean baselines. After a network degradation, it shortened the SLO violation
+by about 90\% with one move (the SLO-based method, lacking multi-period
+confirmation, acted about 15 s earlier) and, unlike that method, made no move
+under non-network violations.
 }
 %%%%%%%%%%%%%%%%%%%%% کدهای زیر را تغییر ندهید.
 

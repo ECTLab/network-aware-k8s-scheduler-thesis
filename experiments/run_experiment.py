@@ -22,7 +22,8 @@ Examples
       --scheduler-arg windowSeconds=60 --set WINDOW_SECONDS=60 --tag tw60
 
 Methods are "scheduler:mode" with scheduler in {default-scheduler, netaware-p95,
-netaware-mean, netaware-last, netaware-marchese} and mode in {observe, proposed, marchese}.
+netaware-mean, netaware-last, netaware-marchese, netaware-diktyo} and mode in {observe, proposed,
+marchese, kinitos}.
 """
 
 import argparse
@@ -54,6 +55,10 @@ PRESETS = {
     # RQ3/RQ5: redeployment (placement by the corresponding profile; the
     # Marchese-Tomarchio baseline places and reschedules with its own cost)
     "redeploy": ["netaware-p95:observe", "netaware-marchese:marchese", "netaware-p95:proposed"],
+    # Diktyo (placement) and Kinitos (Diktyo placement + NetworkOverhead
+    # descheduler) baselines, run after the main campaign with the same scenarios
+    "placement-diktyo": ["netaware-diktyo:observe"],
+    "redeploy-kinitos": ["netaware-diktyo:observe", "netaware-diktyo:kinitos"],
 }
 
 
@@ -419,9 +424,9 @@ def main():
         ap.error("give --methods or --preset")
     for m in methods:
         sched, _, mode = m.partition(":")
-        if mode not in ("observe", "proposed", "marchese"):
+        if mode not in ("observe", "proposed", "marchese", "kinitos"):
             ap.error(f"invalid method {m!r}")
-        if mode in ("proposed", "marchese") and sched == "default-scheduler":
+        if mode in ("proposed", "marchese", "kinitos") and sched == "default-scheduler":
             log(f"warning: {m}: make-before-break pinning needs a NetworkAware profile")
     scenario = json.loads(args.scenario.read_text(encoding="utf-8"))
 

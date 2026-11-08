@@ -91,7 +91,7 @@ func EdgeDelay(prm Params, snap *Snapshot, candidate string, hosts Placement, di
 		w := snap.path(src, dst)
 		pi := shares[nj]
 		switch prm.Estimator {
-		case EstimatorMean, EstimatorMarchese:
+		case EstimatorMean, EstimatorMarchese, EstimatorDiktyo:
 			if w != nil {
 				weighted += pi * w.Mean
 			}
@@ -107,7 +107,8 @@ func EdgeDelay(prm Params, snap *Snapshot, candidate string, hosts Placement, di
 			comps = append(comps, Component{Weight: pi, Samples: samples})
 		}
 	}
-	if prm.Estimator == EstimatorMean || prm.Estimator == EstimatorLast || prm.Estimator == EstimatorMarchese {
+	if prm.Estimator == EstimatorMean || prm.Estimator == EstimatorLast || prm.Estimator == EstimatorMarchese ||
+		prm.Estimator == EstimatorDiktyo {
 		return weighted, true
 	}
 	q := MixtureQuantile(comps, prm.Alpha)

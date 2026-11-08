@@ -3,6 +3,10 @@
 # of Diktyo's AppGroup without a CRD. Chain "abc" matches the numerical
 # example of Chapter 3: A -> B (m = 1), B -> C (m = 2), S_95 = 200 ms.
 # When rate telemetry is valid, m_e = r_e / lambda_c replaces callsPerRequest.
+# maxNetworkCostMs is the maxNetworkCost requirement of Diktyo's AppGroup,
+# read only by the Diktyo/Kinitos baselines (p90 RTT of the node pair, ms):
+# above every pre-event path of all scenarios (<= ~62 ms) and below the
+# degraded path of "degradation" (+150 ms).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -19,8 +23,8 @@ data:
           "slo95Ms": 200,
           "entry": "service-a",
           "edges": [
-            {"from": "service-a", "to": "service-b", "callsPerRequest": 1},
-            {"from": "service-b", "to": "service-c", "callsPerRequest": 2}
+            {"from": "service-a", "to": "service-b", "callsPerRequest": 1, "maxNetworkCostMs": 100},
+            {"from": "service-b", "to": "service-c", "callsPerRequest": 2, "maxNetworkCostMs": 100}
           ]
         }
       ]

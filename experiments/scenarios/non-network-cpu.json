@@ -1,6 +1,6 @@
 {
   "name": "non-network-cpu",
-  "description": "Variant of non-network with a CPU-bound violation: at 180 s service-b busy time becomes WORK_MS. Calibrate work_ms so that R95 exceeds the SLO while the error rate stays near zero (20 req/s x 20 ms = 0.4 CPU against a 0.5 CPU limit).",
+  "description": "Variant of non-network with a CPU-saturated processing violation: at 180 s service-b's busy loop becomes 230 ms per request (demand 20 req/s x 0.23 s = 4.6 CPU against its 0.5 CPU limit, so the container is throttled). Calibration (results/calibration/non-network-cpu) showed that 20 ms only adds about 19 ms (R95 46 ms): the busy loop is wall-clock based, so no queue builds up. The violation cannot be repaired by a network move (RQ5).",
   "warmup_s": 150,
   "settle_s": 30,
   "rate": 20,
@@ -43,7 +43,7 @@
       "at_s": 180,
       "type": "service",
       "service": "service-b",
-      "work_ms": 20
+      "work_ms": 230
     }
   ]
 }

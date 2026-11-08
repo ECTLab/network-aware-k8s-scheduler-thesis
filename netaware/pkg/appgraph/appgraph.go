@@ -24,6 +24,11 @@ type Edge struct {
 	// CallsPerRequest is the documented m_e used when no valid rate
 	// telemetry exists (Eq. calls-per-request).
 	CallsPerRequest float64 `json:"callsPerRequest"`
+	// MaxNetworkCostMs is the maxNetworkCost requirement of the dependency
+	// in Diktyo's AppGroup (also used by Kinitos): the largest acceptable
+	// network cost between the two Pods. It is read only by the Diktyo and
+	// Kinitos baselines; 0 means no requirement.
+	MaxNetworkCostMs float64 `json:"maxNetworkCostMs,omitempty"`
 }
 
 // Key returns the canonical "from->to" identifier used by telemetry.
@@ -81,6 +86,9 @@ func Parse(raw []byte) (*Graph, error) {
 			}
 			if e.CallsPerRequest <= 0 {
 				e.CallsPerRequest = 1
+			}
+			if e.MaxNetworkCostMs < 0 {
+				return nil, fmt.Errorf("chain %q: edge %d: maxNetworkCostMs must be >= 0", c.Name, j)
 			}
 		}
 	}
@@ -166,5 +174,39 @@ func (g *Graph) Predecessors(service string) []string {
 		out = append(out, s)
 	}
 	sort.Strings(out)
+	return out
+}
+
+// Dependency is one entry of the dependency list of a workload in
+// Diktyo's AppGroup: a microservice called by it, with its maxNetworkCost.
+type Dependency struct {
+	Service          string
+	MaxNetworkCostMs float64 // 0 = no requirement
+}
+
+// Dependencies returns the dependency list of a microservice as defined by
+// Diktyo's AppGroup: the microservices it calls (outgoing edges of all its
+// chains), each listed once. When the same call appears in several chains,
+// the tightest positive maxNetworkCost is kept.
+func (g *Graph) Dependencies(service string) []Dependency {
+	idx := map[string]int{}
+	var out []Dependency
+	for _, c := range g.Chains {
+		for _, e := range c.Edges {
+			if e.From != service {
+				continue
+			}
+			i, ok := idx[e.To]
+			if !ok {
+				idx[e.To] = len(out)
+				out = append(out, Dependency{Service: e.To, MaxNetworkCostMs: e.MaxNetworkCostMs})
+				continue
+			}
+			if m := e.MaxNetworkCostMs; m > 0 && (out[i].MaxNetworkCostMs == 0 || m < out[i].MaxNetworkCostMs) {
+				out[i].MaxNetworkCostMs = m
+			}
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Service < out[j].Service })
 	return out
 }
