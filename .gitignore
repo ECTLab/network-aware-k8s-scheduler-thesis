@@ -90,3 +90,9 @@ tmp/
 # Published papers (copyrighted, kept locally only)
 # -------------------------
 docs/paper/
+
+# -------------------------
+# Presentations (kept locally only; the folder stays empty on GitHub)
+# -------------------------
+docs/presentations/*
+!docs/presentations/.gitkeep
