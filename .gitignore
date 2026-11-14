@@ -98,4 +98,4 @@ docs/presentations/*
 !docs/presentations/.gitkeep
 
 # Supervisor briefing note (kept locally only)
-docs/latex/supervisor-brief/
+docs/supervisor-brief/

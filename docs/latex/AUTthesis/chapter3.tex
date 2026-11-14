@@ -184,8 +184,9 @@ $\mathcal{C}$ مجموعه زنجیره‌های درخواست و
 $\mathcal{C}(p)\subseteq\mathcal{C}$ زنجیره‌هایی است که پاد
 $p$ در آن‌ها نقش دارد. برای هر زنجیره $c$، نرخ درخواست ورودی
 با $\lambda_c(t)$ و هدف صدک ۹۵ زمان پاسخ‌گویی با $S_{95,c}>0$
-نشان داده می‌شود. $E_c(p)$ مجموعه یال‌های جهت‌دار ورودی و خروجی
-ریزخدمت پاد $p$ در زنجیره $c$ است؛ یال $p\rightarrow q$ یعنی
+نشان داده می‌شود. $\mathcal{E}_c$ مجموعه یال‌های جهت‌دار زنجیره $c$ و
+$\mathcal{E}_c(p)\subseteq\mathcal{E}_c$ مجموعه یال‌های ورودی و خروجی
+ریزخدمت پاد $p$ در این زنجیره است؛ یال $p\rightarrow q$ یعنی
 $p$ ریزخدمت $q$ را فراخوانی می‌کند. اگر $r_e(t)$ نرخ مشاهده‌شده
 فراخوانی روی یال $e$ باشد، \emph{تعداد فراخوانی یال در هر درخواست}
 زنجیره چنین است:
@@ -194,12 +195,14 @@ m_e(t)=\frac{r_e(t)}{\lambda_c(t)}.
 \end{equation}
 برای مثال، اگر زنجیره‌ای ۱۰ درخواست در ثانیه دریافت کند و در همین
 مدت ۲۰ فراخوانی روی یال $e$ ثبت شود، $m_e=2$ است. در نبود داده
-معتبر نرخ، $m_e$ از گراف فراخوانی مستند برنامه تعیین می‌شود.
+معتبر نرخ، یا هنگامی که یال میان چند زنجیره مشترک است و نرخ آن به
+تفکیک زنجیره در دسترس نیست، $m_e$ از گراف فراخوانی مستند برنامه
+تعیین می‌شود.
 برخلاف وزن‌های نرمال‌شده‌ای که مجموع آن‌ها یک است، $m_e$ سهم
 واقعی هر یال را در تأخیر هر درخواست حفظ می‌کند.
 
 یالی قابل ارزیابی است که ریزخدمت طرف دیگر آن دست‌کم یک نسخه
-آماده داشته باشد؛ این زیرمجموعه با $E_{c,\mathrm{eval}}(p,t)$ و
+آماده داشته باشد؛ این زیرمجموعه با $\mathcal{E}_{c,\mathrm{eval}}(p,t)$ و
 زنجیره‌های دارای دست‌کم یک یال قابل ارزیابی با
 $\mathcal{C}_{\mathrm{eval}}(p,t)$ نشان داده می‌شوند. هزینه گره
 فعلی و گره‌های جایگزین همواره روی مجموعه یکسانی از یال‌ها محاسبه
@@ -305,11 +308,16 @@ $R_{95,c}$ شمرده می‌شوند که پس از آماده‌شدن پاد 
 \begin{equation}\label{eq:response-decomposition}
 R_c=P_c+N_c,
 \qquad
-N_c=\sum_{e\in E_c}m_e\,X_e,
+N_c=\sum_{e\in\mathcal{E}_c}m_e\,X_e,
 \end{equation}
-که در آن $P_c$ مجموع زمان پردازش و انتظار ریزخدمات، $E_c$ یال‌های
+که در آن $P_c$ مجموع زمان پردازش و انتظار ریزخدمات، $\mathcal{E}_c$ یال‌های
 زنجیره و $X_e$ تأخیر رفت‌وبرگشت مسیر میان گره‌های میزبان دو سر یال
-$e$ است. برای فراخوانی‌های موازی، به‌جای جمع، بیشینه تأخیر شاخه‌های
+$e$ است. در این رابطه، همه فراخوانی‌های یال $e$ در یک درخواست با یک
+مقدار مشترک $X_e$ نمایش داده شده‌اند؛ اگر هر فراخوانی نسخه مقصد خود را
+مستقل از دیگری انتخاب کند، تأخیر آن‌ها یکسان نیست و این ساده‌سازی بخش
+انتهایی $N_c$ را بیش از واقع برآورد می‌کند
+(بخش‌های~\ref{subsec:chain-network-cost}
+و~\ref{subsec:results-model-fit}). برای فراخوانی‌های موازی، به‌جای جمع، بیشینه تأخیر شاخه‌های
 موازی در نظر گرفته می‌شود. این حالت در پیاده‌سازی این پژوهش به کار نرفته است:
 کد هزینه، تأخیر همه یال‌ها را جمع می‌کند و برنامه آزمایشی تنها فراخوانی‌های
 ترتیبی دارد.
@@ -350,9 +358,10 @@ D_e(p,n_i,t)=
 فرض کنید $q$ دو نسخه با سهم برابر داشته باشد: یکی روی گرهی نزدیک
 با صدک ۹۵ حدود \fnum{0.6} میلی‌ثانیه و دیگری روی گرهی دور و پرنوسان با
 صدک ۹۵ حدود \fnum{16.8} میلی‌ثانیه. نیمی از درخواست‌ها از مسیر دور
-عبور می‌کنند، پس پنج درصد کندترین درخواست‌ها همگی متعلق به همین
-مسیرند و ده درصد کندترین درخواست‌های آن را تشکیل می‌دهند؛ بنابراین صدک ۹۵
-مخلوط برابر صدک ۹۰ مسیر دور است. اگر صدک ۹۰ این مسیر پرنوسان، برای نمونه،
+عبور می‌کنند؛ پس اگر همه نمونه‌های مسیر نزدیک از ده درصد کندترین
+نمونه‌های مسیر دور کوچک‌تر باشند، پنج درصد کندترین درخواست‌ها همگی
+متعلق به مسیر دورند و ده درصد کندترین درخواست‌های آن را تشکیل
+می‌دهند؛ بنابراین صدک ۹۵ مخلوط برابر صدک ۹۰ مسیر دور است. اگر صدک ۹۰ این مسیر پرنوسان، برای نمونه،
 \fnum{14.3} میلی‌ثانیه باشد، صدک ۹۵ واقعی همین مقدار است؛ درحالی‌که
 میانگین دو صدک حدود \fnum{8.7} میلی‌ثانیه است و بخش انتهایی تأخیر را
 کمتر از واقعیت نشان می‌دهد. رابطه~\eqref{eq:outgoing-mixture-p95}
@@ -364,27 +373,37 @@ D_e(p,n_i,t)=
 هزینه شبکه‌ای پاد $p$ روی گره $n$ در زنجیره $c$، مجموع تأخیر
 یال‌های متصل به آن با وزن تعداد فراخوانی است:
 \begin{equation}\label{eq:chain-network-cost}
-N_c(p,n,t)=\sum_{e\in E_{c,\mathrm{eval}}(p)}m_e(t)\,D_e(p,n,t)
+N_c(p,n,t)=\sum_{e\in\mathcal{E}_{c,\mathrm{eval}}(p)}m_e(t)\,D_e(p,n,t)
 \qquad[\mathrm{ms}].
 \end{equation}
 این کمیت تقریبی از سهم یال‌های پاد $p$ در صدک ۹۵ بخش شبکه‌ای زمان
 پاسخ است. گزاره زیر شرطی را مشخص می‌کند که در آن، این تقریب دقیق است.
 
 \begin{proposition}\label{prop:comonotone}
-اگر تأخیرهای $X_e$ یال‌های یک زنجیره هم‌یکنوا باشند، یعنی همگی
-توابعی غیرنزولی از یک متغیر تصادفی مشترک باشند، آنگاه برای هر
-$\alpha\in(0,1)$ و ضرایب نامنفی $m_e$:
+فرض کنید $Q_\alpha(X)=\inf\{x:\Pr(X\le x)\ge\alpha\}$ صدک $\alpha$ متغیر
+تصادفی $X$ باشد. اگر تأخیرهای $X_e$ یال‌های یک زنجیره هم‌یکنوا باشند،
+یعنی همگی توابعی غیرنزولی از یک متغیر تصادفی مشترک باشند، آنگاه برای
+هر $\alpha\in(0,1)$ و ضرایب نامنفی $m_e$:
 \begin{equation}\label{eq:comonotone-additivity}
 Q_\alpha\Bigl(\sum_e m_e X_e\Bigr)=\sum_e m_e\,Q_\alpha(X_e).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-اگر $X_e=g_e(U)$ با $g_e$ غیرنزولی و $U$ یکنواخت در $[0,1]$ باشد،
-مجموع $\sum_e m_e g_e(U)$ نیز تابعی غیرنزولی از $U$ است. صدک
-$\alpha$ تابع غیرنزولی $g(U)$ برابر $g(\alpha)$ است؛ بنابراین
-صدک مجموع برابر $\sum_e m_e g_e(\alpha)=\sum_e m_e Q_\alpha(X_e)$
-خواهد بود.
+توزیع توأم متغیرهای هم‌یکنوا با توزیع توأم متغیرهای $g_e(U)$ یکسان
+است، که در آن $U$ متغیری تصادفی با توزیع یکنواخت در $(0,1)$ و
+$g_e(u)=Q_u(X_e)$ تابع صدک $X_e$ است \cite{dhaene2002comonotonicity}؛
+پس $\sum_e m_e X_e$ هم‌توزیع $g(U)$ با $g(u)=\sum_e m_e\,g_e(u)$ است.
+تابع صدک غیرنزولی و از چپ پیوسته است و بنابراین $g$ نیز چنین است.
+برای چنین تابعی، $g(u)\le x$ دقیقاً هنگامی برقرار است که
+$u\le u^{\star}(x)$ باشد، که در آن
+$u^{\star}(x)=\sup\{u:g(u)\le x\}$ است؛ پس
+$\Pr\bigl(g(U)\le x\bigr)=u^{\star}(x)$ و شرط $u^{\star}(x)\ge\alpha$
+هم‌ارز $g(\alpha)\le x$ است. در نتیجه
+\[
+Q_\alpha\Bigl(\sum_e m_e X_e\Bigr)=\inf\{x:g(\alpha)\le x\}=g(\alpha)
+=\sum_e m_e\,Q_\alpha(X_e).
+\]
 \end{proof}
 
 حالت هم‌یکنوا متناظر با ازدحام مشترکی است که همه مسیرها را هم‌زمان
@@ -432,6 +451,8 @@ J(p,n,t)=
     \overline{X}_{ij}(t)$، که در آن $\overline{X}_{ij}(t)$
     میانگین نمونه‌های $\mathcal{W}_{ij}(t)$ است.
 \end{itemize}
+در هر دو مبنا، مانند رابطه~\eqref{eq:incoming-mixture-p95}، برای یال
+ورودی مسیرهای $n_j\rightarrow n_i$ به کار می‌روند.
 مقایسه روش پیشنهادی با میانگین پنجره‌ای نشان می‌دهد که آیا مزیت
 احتمالی، از توجه به بخش انتهایی توزیع ناشی می‌شود یا صرفاً از
 هموارسازی پنجره‌ای. افزون بر این، منطق جایابی و زمان‌بندی‌زدایی
@@ -527,7 +548,8 @@ $n^{*}_{\mathrm{init}}$، تنها برای ثبت در آزمایش محاسب�
 \begin{equation}\label{eq:violation-excess}
 E_c(t_k)=R_{95,c}(t_k)-S_{95,c}>0.
 \end{equation}
-زنجیره‌های ناقض به ترتیب شدت نسبی نقض، یعنی $E_c/S_{95,c}$،
+مجموعه این زنجیره‌ها در بازبینی $t_k$ با $\mathcal{C}_v(t_k)$ نشان داده
+می‌شود. زنجیره‌های ناقض به ترتیب شدت نسبی نقض، یعنی $E_c/S_{95,c}$،
 بررسی می‌شوند.
 
 \subsection{سود پیش‌بینی‌شده جابه‌جایی}
@@ -595,12 +617,13 @@ N_c\bigl(p,n_{\mathrm{cur}}(p),t_k\bigr)-N_c(p,n,t_k).
 \begin{equation}\label{eq:persistence-counter}
 \kappa_c(t_k)=
 \begin{cases}
-\kappa_c(t_{k-1})+1, & \text{اگر جفت منتخب زنجیره در } t_k
-\text{ با جفت منتخب در } t_{k-1} \text{ یکسان باشد،}\\[2pt]
-1, & \text{اگر جفت منتخب تغییر کرده باشد،}\\[2pt]
-0, & \text{اگر جفت واجد شرایطی وجود نداشته باشد.}
+\kappa_c(t_{k-1})+1, & \text{\rl{اگر جفت منتخب در $t_k$ همان جفت منتخب در $t_{k-1}$ باشد،}}\\[2pt]
+1, & \text{\rl{اگر جفت منتخب تغییر کرده باشد،}}\\[2pt]
+0, & \text{\rl{اگر $c\notin\mathcal{C}_v(t_k)$ یا جفت واجد شرایطی نباشد.}}
 \end{cases}
 \end{equation}
+بنابراین اگر در یک بازبینی نقض زنجیره برطرف شده باشد یا داده زمان پاسخ
+آن معتبر نباشد، شمارش از نو آغاز می‌شود.
 جابه‌جایی تنها زمانی اجرا می‌شود که $\kappa_c(t_k)\ge K$ باشد.
 بنابراین، تصمیم دست‌کم در $K$ بازبینی پیاپی تأیید می‌شود و، نسبت به
 اقدام در نخستین بازبینی، واکنش $K-1$ دوره بازبینی دیرتر می‌شود. مقدار
@@ -708,7 +731,7 @@ R^{\mathrm{before}}_{95,c}-R^{\mathrm{after}}_{95,c}
 \begin{algorithmic}[1]
 \Require Pod $p$, feasible nodes $\mathcal{F}(p)$, chains $\mathcal{C}(p)$
          with SLOs $S_{95,c}$ and rates $\lambda_c$
-\Require Edges $E_c(p)$ with calls per request $m_e$; replica shares $\pi_j(q)$
+\Require Edges $\mathcal{E}_c(p)$ with calls per request $m_e$; replica shares $\pi_j(q)$
 \Require Latency windows $\mathcal{W}_{ij}(t)$; parameters
          $T_{\mathrm{wait}}$, $J_{\mathrm{ref}}$
 \Ensure Integer scores $S_{\mathrm{net}}(p,n)$ for all $n\in\mathcal{F}(p)$
@@ -721,7 +744,7 @@ R^{\mathrm{before}}_{95,c}-R^{\mathrm{after}}_{95,c}
 
 \Statex \textbf{Phase 1 (PreScore): evaluable chains and evidence}
 \State $\mathcal{C}_{\mathrm{eval}}\gets
-       \{c\in\mathcal{C}(p)\mid E_{c,\mathrm{eval}}(p)\neq\varnothing\}$
+       \{c\in\mathcal{C}(p)\mid \mathcal{E}_{c,\mathrm{eval}}(p)\neq\varnothing\}$
 \State $\mathcal{F}_v\gets\{n\in\mathcal{F}(p)\mid
        \Call{CompleteEvidence}{p,n,\mathcal{C}_{\mathrm{eval}}}\}$
 \If{$\mathcal{C}_{\mathrm{eval}}=\varnothing\lor\mathcal{F}_v=\varnothing$}
@@ -732,7 +755,7 @@ R^{\mathrm{before}}_{95,c}-R^{\mathrm{after}}_{95,c}
 \Statex \textbf{Phase 2: SLO-normalized network cost}
 \ForAll{$n\in\mathcal{F}_v$}
     \ForAll{$c\in\mathcal{C}_{\mathrm{eval}}$}
-        \State $N_c(p,n)\gets\sum_{e\in E_{c,\mathrm{eval}}(p)}
+        \State $N_c(p,n)\gets\sum_{e\in\mathcal{E}_{c,\mathrm{eval}}(p)}
                m_e\cdot\Call{MixtureP95}{e,n,\mathcal{W},\pi}$
         \State $J_c(p,n)\gets N_c(p,n)/S_{95,c}$
     \EndFor
@@ -796,7 +819,7 @@ $n$ بررسی می‌کند.
 \Require Chains $\mathcal{C}$ with SLOs $S_{95,c}$; running Pods $\mathcal{P}_c$
 \Require Response percentiles $R_{95,c}(t_k)$; latency windows $\mathcal{W}(t_k)$
 \Require Parameters $\delta,\rho,\beta,K,T_{\mathrm{cd}},T_{\mathrm{ban}}$;
-         persistent state $\kappa_c$, previous selection $s_c$, locks, bans
+         persistent state $\kappa_c$, previous selection $b^{\mathrm{prev}}_c$, locks, bans
 \Ensure Executed move $(p^{\star},n^{\star})$ or \textnormal{None}
 
 \If{\Call{OperationActive}{}}
@@ -805,10 +828,11 @@ $n$ بررسی می‌کند.
 \State $\mathcal{C}_v\gets$ chains with valid, post-epoch $R_{95,c}$,
        not locked, and $E_c=R_{95,c}-S_{95,c}>0$,
        sorted by $E_c/S_{95,c}$ (descending)
+\State $\kappa_c\gets 0$ for every chain $c\notin\mathcal{C}_v$
 
 \ForAll{$c\in\mathcal{C}_v$}
     \State $(b,\Delta_b)\gets(\varnothing,0)$
-    \ForAll{eligible $p\in\mathcal{P}_c$ with $E_{c,\mathrm{eval}}(p)\neq\varnothing$}
+    \ForAll{eligible $p\in\mathcal{P}_c$ with $\mathcal{E}_{c,\mathrm{eval}}(p)\neq\varnothing$}
         \State $N^{\mathrm{cur}}\gets N_c(p,n_{\mathrm{cur}}(p))$
         \ForAll{$n\in\mathcal{A}(p,t_k)$ with complete evidence}
             \If{\Call{Banned}{$s(p),n$}}
@@ -833,7 +857,8 @@ $n$ بررسی می‌کند.
         \State $\kappa_c\gets 0$;\quad \Call{RecordNonNetworkViolation}{$c$}
         \State \textbf{continue}
     \EndIf
-    \State $\kappa_c\gets(b=s_c)\ ?\ \kappa_c+1:1$;\quad $s_c\gets b$
+    \State $\kappa_c\gets(b=b^{\mathrm{prev}}_c)\ ?\ \kappa_c+1:1$;\quad
+           $b^{\mathrm{prev}}_c\gets b$
     \If{$\kappa_c<K$}
         \State \Return \textnormal{None}
         \Comment{wait for confirmation}
@@ -920,7 +945,9 @@ $\Delta_{\mathrm{rev}}$ اجرا می‌شود، الگوریتم دوم را ف
 می‌کند؛ یعنی $m_{AB}=1$ و $m_{BC}=2$. خوشه سه گره دارد و صدک ۹۵
 تأخیر مسیرها در جدول~\ref{tab:example-latency} آمده است؛ مقدار \fnum{0.5}
 میلی‌ثانیه برای تأخیر درون یک گره نمایشی است. $A$ روی
-$n_1$ و $C$ روی $n_3$ مستقر شده‌اند و $B$ باید زمان‌بندی شود. $A$، مانند
+$n_1$ و $C$ روی $n_3$ مستقر شده‌اند و $B$ باید زمان‌بندی شود؛ این وضعیت،
+برای نمونه، هنگام ایجاد دوباره پاد $B$ پس از استقرار برنامه رخ می‌دهد و در
+آن هر دو یال ورودی و خروجی $B$ قابل ارزیابی‌اند. $A$، مانند
 آزمایش‌های فصل چهارم، به گره ورودی $n_1$ مقید است و نامزد جابه‌جایی نیست.
 
 \begin{table}[!htbp]
@@ -956,10 +983,20 @@ $\Delta N=51$ میلی‌ثانیه. با $\delta=5$ و $\rho=0.3$، هر دو �
 $51\ge 5$ و $51\ge 0.3\times 130=39$ برقرارند و در صورت تأیید در
 $K$ بازبینی پیاپی، $B$ به $n_2$ منتقل می‌شود.
 
+این جابه‌جایی ۵۱ میلی‌ثانیه از ۱۳۰ میلی‌ثانیه نقض را جبران می‌کند و نقض را
+به‌تنهایی برطرف نمی‌کند. پس از پایان دوره قفل، بازبینی با جایابی جدید ادامه
+می‌یابد: اکنون $C$ روی $n_3$ از $B$ دور است و انتقال آن به $n_2$ هزینه یال
+$B\rightarrow C$ را از $2\times 40=80$ به $2\times 0.5=1$ میلی‌ثانیه
+می‌رساند. اگر مقدار نقض به $130-51=79$ میلی‌ثانیه رسیده باشد، سود ۷۹
+میلی‌ثانیه‌ای این جابه‌جایی نیز از سود لازم، یعنی
+$\max\{5,\,0.3\times 79\}\approx 24$ میلی‌ثانیه، بیشتر است. بدین ترتیب،
+طبق مدل، دو جابه‌جایی پیاپی که هر یک جداگانه تأیید می‌شود، در مجموع همان
+۱۳۰ میلی‌ثانیه را جبران می‌کنند.
+
 \paragraph{نقض با علت غیرشبکه‌ای.}
 اگر شبکه تغییری نکرده باشد ولی $R_{95}=330$ به دلیل اشباع پردازنده
 یکی از پادها رخ دهد، $B$ روی $n_3$ همچنان کمترین هزینه شبکه‌ای را
-دارد و هر جابه‌جایی $\Delta N$ منفی می‌دهد؛ بنابراین هیچ حذفی انجام
+دارد و هر جابه‌جایی $\Delta N$ منفی می‌دهد؛ بنابراین هیچ جابه‌جایی‌ای انجام
 نمی‌شود. در روشی که هر بهبود مثبت امتیاز را برای حذف کافی بداند، در
 صورت وجود حتی بهبودی ناچیز، جابه‌جایی‌ای رخ می‌دهد که سودش کسر کوچکی از نقض است.
 
@@ -970,7 +1007,7 @@ $K$ بازبینی پیاپی، $B$ به $n_2$ منتقل می‌شود.
 چنین تعریف می‌شود:
 \begin{equation}\label{eq:sample-work}
 \Omega(p)=\sum_{c\in\mathcal{C}_{\mathrm{eval}}(p)}
-\sum_{e\in E_{c,\mathrm{eval}}(p)}
+\sum_{e\in\mathcal{E}_{c,\mathrm{eval}}(p)}
 \sum_{n_j\in H(q_e)}|\mathcal{W}_{ij}|.
 \end{equation}
 محاسبه صدک مخلوط هر یال با ادغام نمونه‌های مرتب‌شده مسیرها انجام

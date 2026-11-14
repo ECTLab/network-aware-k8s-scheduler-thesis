@@ -156,7 +156,7 @@ docs/progress/       development log
 The numerical example of Chapter 3 is reproduced by unit tests:
 
 * `netaware/pkg/netcost/netcost_test.go`: N = 120.5 / 100 / 61 ms, scores 0 / 34 / 100;
-* `netaware/pkg/rescheduler/decide_test.go`: ΔN = 51 ms, required gain = max(5, 0.3 · 130) = 39 ms.
+* `netaware/pkg/rescheduler/decide_test.go`: ΔN = 51 ms, required gain = max(5, 0.3 · 130) = 39 ms; second move of the example: C → n2 with ΔN = 79 ms.
 
 ## Methods compared
 

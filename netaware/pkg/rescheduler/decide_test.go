@@ -65,6 +65,27 @@ func TestNetworkCausedViolationMovesB(t *testing.T) {
 	}
 }
 
+// Second step of the Chapter 3 example: after B moved to n2 (C still on n3,
+// n1-n3 degraded) the remaining violation is 330 - 51 - 200 = 79 ms. The next
+// review moves C next to B: gain 2*40 - 2*0.5 = 79 >= max(5, 0.3*79) = 23.7.
+func TestSecondMoveOfExampleMovesC(t *testing.T) {
+	g := graph(t, "")
+	b := PodCandidate{Name: "b-0", Service: "b", Node: "n2",
+		Model:   netcost.BuildPodModel(g, "b", map[string]netcost.Placement{"a": {"n1": 1}, "c": {"n3": 1}}, nil),
+		Targets: []string{"n1", "n3"}}
+	c := PodCandidate{Name: "c-0", Service: "c", Node: "n3",
+		Model:   netcost.BuildPodModel(g, "c", map[string]netcost.Placement{"b": {"n2": 1}}, nil),
+		Targets: []string{"n1", "n2"}}
+	view := ChainView{Name: "abc", SLO: 200, R95: 279, Valid: true, Pods: []PodCandidate{b, c}}
+	ch, st := SelectMove(prm, snapshot(150), view, nil, Thresholds{DeltaMs: 5, Rho: 0.3, Beta: 0.5}, nil)
+	if ch == nil || ch.Pod != "c-0" || ch.To != "n2" || math.Abs(ch.GainMs-79) > 1e-9 {
+		t.Fatalf("got %+v (stats %+v), want C -> n2 with gain 79 (80 -> 1)", ch, st)
+	}
+	if math.Abs(st.RequiredGainMs-23.7) > 1e-9 {
+		t.Fatalf("required gain = %v, want max(5, 0.3*79) = 23.7", st.RequiredGainMs)
+	}
+}
+
 func TestShareConditionBlocksSmallGain(t *testing.T) {
 	g := graph(t, "")
 	view := ChainView{Name: "abc", SLO: 200, R95: 330, Valid: true, Pods: []PodCandidate{candidateB(g, nil)}}
