@@ -38,8 +38,8 @@ class Fig:
         st = f"fill:{self.c(color)};font-size:{size}px;font-weight:{weight}"
         if halo:
             st += f";paint-order:stroke;stroke:{self.c(halo)};stroke-width:4px;stroke-linejoin:round"
-        # keep Latin tokens with ★ (n★, (p★, n★)) in left-to-right order inside RTL text
-        s = re.sub(r"\([A-Za-z]★?, ?[A-Za-z]★?\)|[A-Za-z]★", lambda m: "⁦" + m.group(0) + "⁩", s)
+        # keep Latin tokens with ★ (n★, (p★, n★), (s(p★), n★)) in left-to-right order inside RTL text
+        s = re.sub(r"\([a-z]\([A-Za-z]★?\), ?[A-Za-z]★?\)|\([A-Za-z]★?, ?[A-Za-z]★?\)|[A-Za-z]★", lambda m: "⁦" + m.group(0) + "⁩", s)
         self.add(f'<text x="{x}" y="{y}" direction="rtl" text-anchor="{a}" '
                  f'font-family="{FA_FONT}" style="{st}">{html.escape(s)}</text>')
 
@@ -221,7 +221,7 @@ def fig_architecture(mode):
     f.box(bx, 670, bw, 74, [("fa", "PreFilter: ترتیب وابستگی‌ها"),
                             ("small", "انتظار تا آماده شدن ریزخدمات پیشین"),
                             ("smath", "≤ T_{wait}")])
-    f.box(bx, 774, bw, 62, [("fa", "Filter: منابع و پهنای باند"),
+    f.box(bx, 774, bw, 62, [("fa", "Filter: منابع و مقصد پاد جایگزین"),
                             ("small", "پاد جایگزین بازاستقرار فقط روی n★")])
     f.box(bx, 866, bw, 84, [("fa", "PreScore / Score: امتیاز شبکه‌ای"),
                             ("math", "S_{net} ∈ [0, 100]"),
@@ -269,7 +269,7 @@ def fig_architecture(mode):
     # post-check failure feedback
     f.arrow([(lx, 1078), (96, 1078), (96, 798), (lx, 798)], "rust", dash=True)
     f.fa(104, 944, "ناموفق: ممنوعیت", 11, anchor="left", color="rust", halo="panel")
-    f.fa(104, 960, "موقت (p, n)", 11, anchor="left", color="rust", halo="panel")
+    f.fa(104, 960, "موقت (s(p), n)", 11, anchor="left", color="rust", halo="panel")
     # legend
     ly = 1156
     f.arrow([(1010, ly - 4), (970, ly - 4)])
@@ -323,7 +323,7 @@ def fig_alg1(mode):
     f.arrow([(SC, 112), (SC, 42), (MX + 60, 42)])
     f.arrow([(MC, 180), (MC, 208)])
     yes_no(f, MC + 8, 199, "خیر")
-    f.box(MX, 208, MW, 62, [("fa", "Filter: افزونه‌های استاندارد، پهنای باند و مقصد بازاستقرار"),
+    f.box(MX, 208, MW, 62, [("fa", "Filter: افزونه‌های استاندارد و مقصد بازاستقرار"),
                             ("math", "F(p)")])
     f.arrow([(MC, 270), (MC, 298)])
     f.box(MX, 298, MW, 62, [("fa", "زنجیره‌های قابل ارزیابی و گره‌های دارای شواهد کامل"),
@@ -441,7 +441,7 @@ def fig_alg2(mode):
     f.hexa(MX, 1130, MW, 62, [("fa", "پاد جدید پیش از پایان مهلت آماده شد؟"),
                               ("smath", "≤ T_{ready}^{max}")])
     f.box(SX, 1124, SW, 74, [("fa", "حذف پاد جدید و"), ("fa", "بازگرداندن تعداد نسخه‌ها"),
-                             ("small", "ممنوعیت موقت (p★, n★)")], "rustFill", "rust")
+                             ("small", "ممنوعیت موقت (s(p★), n★)")], "rustFill", "rust")
     f.arrow([(MX, 1161), (SX + SW, 1161)], "rust")
     yes_no(f, 255, 1154, "خیر", "middle")
     f.arrow([(MC, 1192), (MC, 1220)])
@@ -455,7 +455,7 @@ def fig_alg2(mode):
     f.arrow([(MC, 1394), (MC, 1422)])
     f.hexa(MX, 1422, MW, 62, [("fa", "در پایان قفل، اثر واقعی کافی بود؟"),
                               ("math", "R_{95,c}^{before} − R_{95,c}^{after} ≥ η · ΔN_c")])
-    f.box(SX, 1422, SW, 62, [("fa", "ممنوعیت جفت (p★, n★) به مدت"), ("math", "T_{ban}")],
+    f.box(SX, 1422, SW, 62, [("fa", "ممنوعیت (s(p★), n★) به مدت"), ("math", "T_{ban}")],
           "rustFill", "rust")
     f.arrow([(MX, 1453), (SX + SW, 1453)], "rust")
     yes_no(f, 255, 1446, "خیر", "middle")

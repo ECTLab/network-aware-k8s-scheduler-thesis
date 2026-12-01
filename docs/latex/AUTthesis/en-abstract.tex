@@ -22,11 +22,12 @@ reviews. The move is executed as ``create first, then delete'', without
 reducing service capacity, and its actual effect is checked afterwards.
 Implemented in Kubernetes, the method was compared on a three-worker cluster
 with injected inter-node delays against the default scheduler, last-value and
-mean baselines, Diktyo, an SLO-based redeployment method, and Kinitos. It was
+mean baselines, Diktyo, the SLO-triggered Marchese--Tomarchio method, and
+Kinitos. It was
 not better in a stable network, but where the low-mean path had a heavy tail it
 reduced the 95th-percentile response time by 43\% relative to the last-value
 and mean baselines. After a network degradation, it shortened the SLO violation
-by about 90\% with one move (the SLO-based method, lacking multi-period
+by about 90\% with one move (the Marchese--Tomarchio method, lacking multi-period
 confirmation, acted about 15 s earlier) and, unlike that method, made no move
 under non-network violations.
 }
