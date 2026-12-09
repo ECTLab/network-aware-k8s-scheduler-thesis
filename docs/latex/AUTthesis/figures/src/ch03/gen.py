@@ -195,7 +195,7 @@ def fig_architecture(mode):
 
     # ---- Row 3: cost model ----
     f.panel(60, 440, 980, 135, "۳", "مدل هزینه مشترک (ms)", "accentFill", "accentStroke")
-    f.box(700, 484, 320, 74, [("fa", "هزینه هر یال: صدک ۹۵ توزیع مخلوط"),
+    f.box(700, 484, 320, 74, [("fa", "هزینه هر یال: صدک ۹۵ توزیع آمیخته"),
                               ("math", "D_e = inf{ x : Σ_j π_j F̂_{ij}(x) ≥ 0.95 }")],
           "box", "accentStroke", sw=1.4)
     f.box(410, 484, 255, 74, [("fa", "هزینه شبکه‌ای زنجیره"),
